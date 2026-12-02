@@ -50,13 +50,47 @@
   </div>
 </section>
 <section class="section wrap" id="lab">
-  <div class="section-title"><div><div class="eyebrow">INTERACTIVE PREVIEW</div><h2>See the logic <span>in motion.</span></h2></div><p>Try a small sorting demo. Change the values and watch the bars rearrange.</p></div>
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE SORTING PLAYGROUND</div><h2>Explore sorting <span>step by step.</span></h2></div><p>Choose an algorithm, generate an array, and watch how values move into order.</p></div>
   <div class="lab">
-    <div class="lab-head"><b><i></i> Bubble Sort <small>/ Sorting Lab</small></b><button id="shuffle">↻ Shuffle values</button></div>
-    <div class="bars" id="bars" aria-label="Sorting visualization"></div>
-    <div class="controls"><div><button class="btn primary" id="run">▶ Run sort</button><button class="btn secondary" id="reset">Reset</button></div><label>Speed <input id="speed" type="range" min="1" max="5" value="3"><b id="speedText">3×</b></label><span id="status" aria-live="polite">Ready to visualize</span></div>
+    <div class="lab-head">
+      <div><b><i></i> Sorting Lab</b><small> / Interactive Visualizer</small></div>
+      <span class="lab-ready" id="status" aria-live="polite">Ready to visualize</span>
+    </div>
+    <div class="lab-settings">
+      <label>Algorithm
+        <select id="algorithm">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+        </select>
+      </label>
+      <label>Array size <b id="sizeText">18</b>
+        <input id="arraySize" type="range" min="8" max="35" value="18">
+      </label>
+      <label>Speed <b id="speedText">3×</b>
+        <input id="speed" type="range" min="1" max="5" value="3">
+      </label>
+      <button id="shuffle" class="tool-button">↻ Generate new array</button>
+    </div>
+    <div class="bars" id="bars" aria-label="Sorting visualization bars"></div>
+    <div class="lab-controls">
+      <div class="control-buttons">
+        <button class="btn primary" id="run">▶ Run</button>
+        <button class="btn secondary" id="pause" disabled>Ⅱ Pause</button>
+        <button class="btn secondary" id="reset">↺ Reset</button>
+      </div>
+      <div class="metrics-row">
+        <div><span>COMPARISONS</span><b id="comparisons">0</b></div>
+        <div><span>MOVES</span><b id="moves">0</b></div>
+        <div><span>TIME</span><b id="elapsed">0.0s</b></div>
+      </div>
+    </div>
   </div>
-  <p class="disclaimer">This is an introductory demo. More algorithms, step controls, and code explanations will be added as the project grows.</p>
+  <div class="complexity-card">
+    <div><span class="eyebrow">ALGORITHM DETAILS</span><h3 id="algoName">Bubble Sort</h3><p id="algoDescription">Repeatedly compares adjacent values and swaps them when they are in the wrong order.</p></div>
+    <div class="complexity-values"><div><span>AVERAGE TIME</span><b id="timeComplexity">O(n²)</b></div><div><span>SPACE</span><b id="spaceComplexity">O(1)</b></div></div>
+  </div>
+  <p class="disclaimer">Tip: Try different array sizes and speeds. Green bars indicate values already in their final sorted positions.</p>
 </section>
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
 </main>

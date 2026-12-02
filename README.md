@@ -1,22 +1,23 @@
 # AlgoVerse
 **Understand Algorithms. Visualize Logic. Master Problem Solving.**
 
-AlgoVerse is an interactive learning platform for exploring algorithms and data structures visually.
+Interactive algorithm and data-structure learning platform.
 
-## Current version
-Built with HTML5, CSS3 and vanilla JavaScript.
-
-### Implemented
+## Current features
 - Responsive dark developer-style homepage
-- Algorithm category cards
-- Interactive Bubble Sort demo
-- Shuffle, reset and speed controls
-- Mobile navigation
+- Sorting Lab with Bubble Sort, Selection Sort and Insertion Sort
+- Adjustable array size and animation speed
+- Generate new arrays, run, pause/resume and reset
+- Comparison, move and elapsed-time counters
+- Time and space complexity information
 
 ## Run locally
 Open `index.html` in a browser, or use the VS Code Live Server extension. No package installation is required.
 
-## Structure
+## Technologies
+HTML5, CSS3 and vanilla JavaScript.
+
+## Project structure
 ```text
 AlgoVerse/
 ├── index.html
@@ -28,6 +29,6 @@ AlgoVerse/
 ```
 
 ## Planned
-Searching, more sorting algorithms, data structures, graph algorithms, step-by-step explanations, backend and saved learning progress.
+Merge Sort, Quick Sort, searching, data structures, graph algorithms, step-by-step code explanations, backend and saved learning progress.
 
-**Status:** Early development. Planned features are not implemented yet.
+**Status:** Early development. Only the features listed as current are implemented.
