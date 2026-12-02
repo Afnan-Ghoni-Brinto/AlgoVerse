@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoVerse | Visualize. Understand. Master.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
+  <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Visualizer</a><a href="#about">About</a></nav>
+  <a class="top-cta" href="#explore">Start Learning ↗</a>
+</header>
+<main>
+<section class="hero wrap" id="home">
+  <div>
+    <div class="eyebrow">● THE INTERACTIVE LEARNING LAB</div>
+    <h1>Make algorithms<br><span>make sense.</span></h1>
+    <p class="intro">Go beyond memorizing code. Explore data structures and algorithms through interactive visualizations that bring every step to life.</p>
+    <div class="actions"><a class="btn primary" href="#explore">Explore algorithms →</a><a class="btn secondary" href="#lab">▶ See how it works</a></div>
+    <p class="micro">— LEARN BY SEEING. MASTER BY DOING.</p>
+  </div>
+  <div class="art">
+    <div class="code-card">
+      <div class="code-head"><span>● ● ●</span> sorting.js <small>● LIVE PREVIEW</small></div>
+      <pre><i>01</i> <em>function</em> <strong>sort</strong>(array) {
+<i>02</i>   <em>for</em> (let i = 0; i &lt; array.length; i++) {
+<i>03</i>     <em>compare</em>(array[i], array[i + 1]);
+<i>04</i>   }
+<i>05</i>   <em>return</em> array;
+<i>06</i> }</pre>
+      <div class="mini-bars" id="miniBars"></div>
+      <div class="code-foot">ARRAY VALUES <span>VISUALIZE THE LOGIC ↗</span></div>
+    </div>
+    <div class="float-chip chip-one">⌘ <b>Think visually</b></div>
+    <div class="float-chip chip-two">✳ <b>Build intuition</b></div>
+  </div>
+</section>
+<section class="stats wrap"><div><b>01</b><span>VISUAL LEARNING</span></div><div><b>∞</b><span>WAYS TO EXPLORE</span></div><div><b>100%</b><span>HANDS-ON THINKING</span></div></section>
+<section class="section wrap" id="explore">
+  <div class="section-title"><div><div class="eyebrow">YOUR LEARNING PLAYGROUND</div><h2>Explore the <span>fundamentals.</span></h2></div><p>Choose a topic, run the visualization, and understand what happens under the hood.</p></div>
+  <div class="cards">
+    <a class="card" href="#lab"><div class="symbol cyan">↕</div><h3>Sorting Algorithms</h3><p>Watch values move into order, one comparison at a time.</p><label>Bubble&nbsp;&nbsp; Merge&nbsp;&nbsp; Quick</label></a>
+    <a class="card" href="#lab"><div class="symbol violet">⌕</div><h3>Searching Algorithms</h3><p>See how algorithms find a target inside a collection.</p><label>Linear&nbsp;&nbsp; Binary</label></a>
+    <a class="card" href="#lab"><div class="symbol blue">⌘</div><h3>Graph Algorithms</h3><p>Explore paths, connections, and traversal strategies.</p><label>BFS&nbsp;&nbsp; DFS&nbsp;&nbsp; Dijkstra</label></a>
+    <a class="card" href="#lab"><div class="symbol orange">▤</div><h3>Data Structures</h3><p>Understand how data is organized and accessed.</p><label>Stack&nbsp;&nbsp; Queue&nbsp;&nbsp; Tree</label></a>
+  </div>
+</section>
+<section class="section wrap" id="lab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE PREVIEW</div><h2>See the logic <span>in motion.</span></h2></div><p>Try a small sorting demo. Change the values and watch the bars rearrange.</p></div>
+  <div class="lab">
+    <div class="lab-head"><b><i></i> Bubble Sort <small>/ Sorting Lab</small></b><button id="shuffle">↻ Shuffle values</button></div>
+    <div class="bars" id="bars" aria-label="Sorting visualization"></div>
+    <div class="controls"><div><button class="btn primary" id="run">▶ Run sort</button><button class="btn secondary" id="reset">Reset</button></div><label>Speed <input id="speed" type="range" min="1" max="5" value="3"><b id="speedText">3×</b></label><span id="status" aria-live="polite">Ready to visualize</span></div>
+  </div>
+  <p class="disclaimer">This is an introductory demo. More algorithms, step controls, and code explanations will be added as the project grows.</p>
+</section>
+<section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
+</main>
+<footer><a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a><p>Understand algorithms. Visualize logic. Master problem solving.</p><small>© 2026 AlgoVerse · Built for curious minds.</small></footer>
+<script src="assets/js/main.js"></script>
+</body></html>
