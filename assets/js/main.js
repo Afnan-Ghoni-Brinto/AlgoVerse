@@ -71,21 +71,11 @@ async function showStep(active, sorted, token) {
 
 function updateAlgorithmInfo() {
   const details = {
-    bubble: {
-      name: "Bubble Sort",
-      description: "Repeatedly compares adjacent values and swaps them when they are in the wrong order.",
-      time: "O(n²)", space: "O(1)"
-    },
-    selection: {
-      name: "Selection Sort",
-      description: "Finds the smallest remaining value and places it at the beginning of the unsorted section.",
-      time: "O(n²)", space: "O(1)"
-    },
-    insertion: {
-      name: "Insertion Sort",
-      description: "Builds a sorted section by inserting each new value into its correct position.",
-      time: "O(n²)", space: "O(1)"
-    }
+    bubble: { name: "Bubble Sort", description: "Repeatedly compares adjacent values and swaps them when they are in the wrong order.", time: "O(n²)", space: "O(1)" },
+    selection: { name: "Selection Sort", description: "Finds the smallest remaining value and places it at the beginning of the unsorted section.", time: "O(n²)", space: "O(1)" },
+    insertion: { name: "Insertion Sort", description: "Builds a sorted section by inserting each new value into its correct position.", time: "O(n²)", space: "O(1)" },
+    merge: { name: "Merge Sort", description: "Divides the array into smaller halves, sorts each half, then merges the sorted halves.", time: "O(n log n)", space: "O(n)" },
+    quick: { name: "Quick Sort", description: "Chooses a pivot, partitions values around it, then recursively sorts each partition.", time: "O(n log n) average", space: "O(log n) average" }
   };
   const info = details[algorithmSelect.value];
   document.getElementById("algoName").textContent = info.name;
@@ -154,6 +144,75 @@ async function insertionSort(token) {
   return true;
 }
 
+
+async function mergeSort(token, left = 0, right = values.length - 1) {
+  if (left >= right) return token === runToken;
+  const middle = Math.floor((left + right) / 2);
+  if (!(await mergeSort(token, left, middle))) return false;
+  if (!(await mergeSort(token, middle + 1, right))) return false;
+
+  const leftPart = values.slice(left, middle + 1);
+  const rightPart = values.slice(middle + 1, right + 1);
+  let i = 0, j = 0, k = left;
+
+  while (i < leftPart.length && j < rightPart.length) {
+    if (!(await showStep([left + i, middle + 1 + j], [], token))) return false;
+    comparisons++;
+    if (leftPart[i] <= rightPart[j]) values[k] = leftPart[i++];
+    else values[k] = rightPart[j++];
+    moves++;
+    updateCounters();
+    drawBars([k]);
+    k++;
+  }
+  while (i < leftPart.length) {
+    if (!(await showStep([k], [], token))) return false;
+    values[k++] = leftPart[i++];
+    moves++;
+    updateCounters();
+    drawBars([k - 1]);
+  }
+  while (j < rightPart.length) {
+    if (!(await showStep([k], [], token))) return false;
+    values[k++] = rightPart[j++];
+    moves++;
+    updateCounters();
+    drawBars([k - 1]);
+  }
+  return token === runToken;
+}
+
+async function quickSort(token, low = 0, high = values.length - 1) {
+  if (low >= high) return token === runToken;
+  const pivot = values[high];
+  let i = low - 1;
+
+  for (let j = low; j < high; j++) {
+    if (!(await showStep([j, high], [], token))) return false;
+    comparisons++;
+    if (values[j] < pivot) {
+      i++;
+      if (i !== j) {
+        [values[i], values[j]] = [values[j], values[i]];
+        moves++;
+      }
+      drawBars([i, j]);
+    }
+    updateCounters();
+  }
+
+  const pivotIndex = i + 1;
+  if (pivotIndex !== high) {
+    [values[pivotIndex], values[high]] = [values[high], values[pivotIndex]];
+    moves++;
+  }
+  updateCounters();
+  drawBars([pivotIndex]);
+
+  if (!(await quickSort(token, low, pivotIndex - 1))) return false;
+  return await quickSort(token, pivotIndex + 1, high);
+}
+
 async function runSort() {
   if (isRunning) return;
   isRunning = true;
@@ -178,6 +237,8 @@ async function runSort() {
   if (algorithmSelect.value === "bubble") completed = await bubbleSort(token);
   if (algorithmSelect.value === "selection") completed = await selectionSort(token);
   if (algorithmSelect.value === "insertion") completed = await insertionSort(token);
+  if (algorithmSelect.value === "merge") completed = await mergeSort(token);
+  if (algorithmSelect.value === "quick") completed = await quickSort(token);
 
   clearInterval(elapsedTimer);
   if (token !== runToken) return;

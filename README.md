@@ -5,7 +5,7 @@ Interactive algorithm and data-structure learning platform.
 
 ## Current features
 - Responsive dark developer-style homepage
-- Sorting Lab with Bubble Sort, Selection Sort and Insertion Sort
+- Sorting Lab with Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quick Sort
 - Adjustable array size and animation speed
 - Generate new arrays, run, pause/resume and reset
 - Comparison, move and elapsed-time counters
@@ -29,6 +29,6 @@ AlgoVerse/
 ```
 
 ## Planned
-Merge Sort, Quick Sort, searching, data structures, graph algorithms, step-by-step code explanations, backend and saved learning progress.
+Searching, data structures, graph algorithms, step-by-step code explanations, backend and saved learning progress.
 
 **Status:** Early development. Only the features listed as current are implemented.
