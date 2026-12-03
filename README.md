@@ -12,6 +12,9 @@ Interactive algorithm and data-structure learning platform.
 - Searching Lab with Linear Search and Binary Search animations
 - Target input, generated sorted lists, comparison counter, current index and found/not-found result
 - Search animation pause/resume and reset controls
+- Graph Traversal Lab with Breadth-First Search (BFS) and Depth-First Search (DFS)
+- Selectable starting node, animated graph visits, visit count and traversal order
+- Graph traversal pause/resume and reset controls
 - Time and space complexity information
 
 ## Run locally

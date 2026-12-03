@@ -482,3 +482,141 @@ searchAlgorithm.addEventListener("change", () => { updateSearchInfo(); resetSear
 searchTarget.addEventListener("keydown", event => { if (event.key === "Enter") runSearch(); });
 updateSearchInfo();
 drawSearchValues();
+
+
+// Graph Traversal Lab
+const graphCanvas = document.getElementById("graphCanvas");
+const graphAlgorithm = document.getElementById("graphAlgorithm");
+const graphStart = document.getElementById("graphStart");
+const graphRunButton = document.getElementById("graphRun");
+const graphPauseButton = document.getElementById("graphPause");
+const graphResetButton = document.getElementById("graphReset");
+const graphStatus = document.getElementById("graphStatus");
+const graphNodes = {
+  A: [90, 160], B: [220, 65], C: [220, 255], D: [365, 65],
+  E: [365, 255], F: [510, 65], G: [510, 255], H: [590, 160]
+};
+const graphEdges = [["A","B"],["A","C"],["B","C"],["B","D"],["C","E"],["D","E"],["D","F"],["E","G"],["F","G"],["F","H"],["G","H"]];
+const graphAdjacency = Object.fromEntries(Object.keys(graphNodes).map(node => [node, []]));
+graphEdges.forEach(([a,b]) => { graphAdjacency[a].push(b); graphAdjacency[b].push(a); });
+Object.values(graphAdjacency).forEach(neighbors => neighbors.sort());
+let graphVisited = [];
+let graphToken = 0;
+let graphRunning = false;
+let graphPaused = false;
+
+function drawGraph(active = "", visited = []) {
+  graphCanvas.innerHTML = "";
+  const ns = "http://www.w3.org/2000/svg";
+  graphEdges.forEach(([a,b]) => {
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("x1", graphNodes[a][0]); line.setAttribute("y1", graphNodes[a][1]);
+    line.setAttribute("x2", graphNodes[b][0]); line.setAttribute("y2", graphNodes[b][1]);
+    line.setAttribute("class", "graph-edge"); graphCanvas.appendChild(line);
+  });
+  Object.entries(graphNodes).forEach(([name, [x,y]]) => {
+    const group = document.createElementNS(ns, "g");
+    const circle = document.createElementNS(ns, "circle");
+    circle.setAttribute("cx", x); circle.setAttribute("cy", y); circle.setAttribute("r", 23);
+    circle.setAttribute("class", `graph-node${visited.includes(name) ? " visited" : ""}${active === name ? " active" : ""}`);
+    const label = document.createElementNS(ns, "text");
+    label.setAttribute("x", x); label.setAttribute("y", y + 5); label.setAttribute("text-anchor", "middle");
+    label.setAttribute("class", "graph-node-label"); label.textContent = name;
+    group.appendChild(circle); group.appendChild(label); graphCanvas.appendChild(group);
+  });
+}
+
+function updateGraphMetrics() {
+  document.getElementById("graphVisited").textContent = `${graphVisited.length} / 8`;
+  document.getElementById("graphOrder").textContent = graphVisited.length ? graphVisited.join(" → ") : "—";
+}
+
+function updateGraphInfo() {
+  const bfs = graphAlgorithm.value === "bfs";
+  document.getElementById("graphAlgoName").textContent = bfs ? "Breadth-First Search (BFS)" : "Depth-First Search (DFS)";
+  document.getElementById("graphAlgoDescription").textContent = bfs
+    ? "Visits a starting node, then explores its unvisited neighbors level by level using a queue."
+    : "Follows one path as deeply as possible before backtracking, using a stack-like process.";
+}
+
+function graphWait(token) {
+  return new Promise(resolve => {
+    let remaining = 700;
+    let previous = Date.now();
+    const tick = () => {
+      if (token !== graphToken) return resolve(false);
+      const now = Date.now();
+      if (!graphPaused) remaining -= now - previous;
+      previous = now;
+      if (remaining <= 0) return resolve(true);
+      setTimeout(tick, 25);
+    };
+    tick();
+  });
+}
+
+function getTraversalOrder(start) {
+  const order = [];
+  const seen = new Set();
+  if (graphAlgorithm.value === "bfs") {
+    const queue = [start];
+    seen.add(start);
+    while (queue.length) {
+      const current = queue.shift(); order.push(current);
+      graphAdjacency[current].forEach(next => { if (!seen.has(next)) { seen.add(next); queue.push(next); } });
+    }
+  } else {
+    const stack = [start];
+    while (stack.length) {
+      const current = stack.pop();
+      if (seen.has(current)) continue;
+      seen.add(current); order.push(current);
+      [...graphAdjacency[current]].reverse().forEach(next => { if (!seen.has(next)) stack.push(next); });
+    }
+  }
+  return order;
+}
+
+async function runGraphTraversal() {
+  if (graphRunning) return;
+  graphRunning = true; graphPaused = false;
+  const token = ++graphToken;
+  graphVisited = []; updateGraphMetrics();
+  graphRunButton.disabled = true; graphPauseButton.disabled = false;
+  graphAlgorithm.disabled = true; graphStart.disabled = true;
+  graphStatus.textContent = "Traversal in progress...";
+  const order = getTraversalOrder(graphStart.value);
+  for (const node of order) {
+    if (token !== graphToken) return;
+    drawGraph(node, graphVisited);
+    if (!(await graphWait(token))) return;
+    graphVisited.push(node); updateGraphMetrics(); drawGraph("", graphVisited);
+  }
+  if (token !== graphToken) return;
+  graphRunning = false; graphPaused = false;
+  graphRunButton.disabled = false; graphPauseButton.disabled = true;
+  graphPauseButton.textContent = "Ⅱ Pause";
+  graphAlgorithm.disabled = false; graphStart.disabled = false;
+  graphStatus.textContent = "Traversal completed!";
+}
+
+function resetGraphTraversal() {
+  graphToken++; graphRunning = false; graphPaused = false; graphVisited = [];
+  graphRunButton.disabled = false; graphPauseButton.disabled = true;
+  graphPauseButton.textContent = "Ⅱ Pause";
+  graphAlgorithm.disabled = false; graphStart.disabled = false;
+  graphStatus.textContent = "Ready to traverse";
+  updateGraphMetrics(); drawGraph();
+}
+
+graphRunButton.addEventListener("click", runGraphTraversal);
+graphPauseButton.addEventListener("click", () => {
+  if (!graphRunning) return;
+  graphPaused = !graphPaused;
+  graphPauseButton.textContent = graphPaused ? "▶ Resume" : "Ⅱ Pause";
+  graphStatus.textContent = graphPaused ? "Paused" : "Traversal in progress...";
+});
+graphResetButton.addEventListener("click", resetGraphTraversal);
+graphAlgorithm.addEventListener("change", () => { updateGraphInfo(); resetGraphTraversal(); });
+graphStart.addEventListener("change", resetGraphTraversal);
+updateGraphInfo(); updateGraphMetrics(); drawGraph();

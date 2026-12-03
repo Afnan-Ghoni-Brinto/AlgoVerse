@@ -28,3 +28,19 @@
 .search-value.search-found{background:#145b48;border-color:#5ee6b4;color:#d8fff0;box-shadow:0 0 18px #5ee6b433}
 .search-lab .metrics-row{min-width:300px}
 @media(max-width:600px){.search-values{gap:6px;padding:20px 10px}.search-value{width:39px;height:42px;font-size:12px}.search-lab .metrics-row{min-width:0}.search-settings label:nth-child(2) input{width:100%}}
+
+
+/* Graph Traversal Lab */
+.graph-stage{padding:16px 20px 8px;display:flex;justify-content:center;overflow:hidden}
+#graphCanvas{width:100%;max-width:680px;height:auto;min-height:210px;overflow:visible}
+.graph-edge{stroke:#40516e;stroke-width:3;stroke-linecap:round}
+.graph-node{fill:#17243a;stroke:#7286ad;stroke-width:2;transition:fill .2s,stroke .2s,filter .2s}
+.graph-node.visited{fill:#145b48;stroke:#5ee6b4}
+.graph-node.active{fill:#55417e;stroke:#c7a8ff;filter:drop-shadow(0 0 9px #a58bff88)}
+.graph-node-label{fill:#f2f5ff;font:700 15px 'DM Sans',sans-serif;pointer-events:none}
+.graph-settings label{min-width:190px}
+.graph-settings select{width:100%}
+.graph-lab .metrics-row{min-width:260px}
+.graph-lab .metrics-row div:last-child{max-width:390px}
+#graphOrder{font-size:12px;white-space:normal;line-height:1.5}
+@media(max-width:600px){.graph-stage{padding:10px 2px 0}.graph-lab .metrics-row{min-width:0}.graph-settings label{min-width:100%}#graphCanvas{min-height:150px}}

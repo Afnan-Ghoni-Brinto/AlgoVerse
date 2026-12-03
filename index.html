@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -111,6 +111,23 @@
   </div>
   <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3 id="searchAlgoName">Linear Search</h3><p id="searchAlgoDescription">Checks each element from the beginning until the target is found or the list ends.</p></div><div class="complexity-values"><div><span>AVERAGE TIME</span><b id="searchTime">O(n)</b></div><div><span>SPACE</span><b id="searchSpace">O(1)</b></div></div></div>
   <p class="disclaimer">Tip: Binary Search requires a sorted list. This lab generates a sorted list for both algorithms so you can compare their number of checks.</p>
+</section>
+<section class="section wrap" id="graphLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE GRAPH PLAYGROUND</div><h2>Explore graph <span>traversal.</span></h2></div><p>Choose BFS or DFS, select a starting node, and watch how the algorithm visits connected nodes.</p></div>
+  <div class="lab graph-lab">
+    <div class="lab-head"><div><b><i></i> Graph Traversal Lab</b><small> / Interactive Visualizer</small></div><span class="lab-ready" id="graphStatus" aria-live="polite">Ready to traverse</span></div>
+    <div class="lab-settings graph-settings">
+      <label>Algorithm<select id="graphAlgorithm"><option value="bfs">Breadth-First Search (BFS)</option><option value="dfs">Depth-First Search (DFS)</option></select></label>
+      <label>Starting node<select id="graphStart"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></label>
+    </div>
+    <div class="graph-stage"><svg id="graphCanvas" viewBox="0 0 640 330" role="img" aria-label="Undirected graph with eight connected nodes"></svg></div>
+    <div class="lab-controls">
+      <div class="control-buttons"><button class="btn primary" id="graphRun">▶ Start Traversal</button><button class="btn secondary" id="graphPause" disabled>Ⅱ Pause</button><button class="btn secondary" id="graphReset">↺ Reset</button></div>
+      <div class="metrics-row"><div><span>VISITED NODES</span><b id="graphVisited">0 / 8</b></div><div><span>VISIT ORDER</span><b id="graphOrder">—</b></div></div>
+    </div>
+  </div>
+  <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3 id="graphAlgoName">Breadth-First Search (BFS)</h3><p id="graphAlgoDescription">Visits a starting node, then explores its unvisited neighbors level by level using a queue.</p></div><div class="complexity-values"><div><span>TIME</span><b>O(V + E)</b></div><div><span>SPACE</span><b>O(V)</b></div></div></div>
+  <p class="disclaimer">Tip: Start from different nodes and compare the visit order. The graph is undirected, so each connection can be followed in either direction.</p>
 </section>
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
 </main>
