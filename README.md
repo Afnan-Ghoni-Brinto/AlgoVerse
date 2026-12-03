@@ -34,7 +34,13 @@ AlgoVerse/
 └── .gitignore
 ```
 
+## Current interactive labs
+- Sorting: Bubble, Selection, Insertion, Merge and Quick Sort
+- Searching: Linear and Binary Search
+- Graph traversal: BFS and DFS
+- Data structures: Stack and Queue operations (push, pop, peek, enqueue and dequeue)
+
 ## Planned
-Data structures, graph algorithms, step-by-step code explanations, backend and saved learning progress.
+Trees, shortest-path algorithms, step-by-step code explanations, backend and saved learning progress.
 
 **Status:** Early development. Only the features listed as current are implemented.

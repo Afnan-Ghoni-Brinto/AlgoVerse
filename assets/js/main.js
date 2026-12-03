@@ -620,3 +620,70 @@ graphResetButton.addEventListener("click", resetGraphTraversal);
 graphAlgorithm.addEventListener("change", () => { updateGraphInfo(); resetGraphTraversal(); });
 graphStart.addEventListener("change", resetGraphTraversal);
 updateGraphInfo(); updateGraphMetrics(); drawGraph();
+
+
+// Stack & Queue Lab
+const stackData = [];
+const queueData = [];
+const dataValueInput = document.getElementById("dataValue");
+const dataStatus = document.getElementById("dataStatus");
+const structureMessage = document.getElementById("structureMessage");
+
+function renderStructures() {
+  const stackItems = document.getElementById("stackItems");
+  const queueItems = document.getElementById("queueItems");
+  stackItems.innerHTML = "";
+  queueItems.innerHTML = "";
+  if (!stackData.length) stackItems.innerHTML = '<div class="empty-structure">Stack is empty</div>';
+  else stackData.forEach(value => {
+    const item = document.createElement("div"); item.className = "stack-item"; item.textContent = value; stackItems.appendChild(item);
+  });
+  if (!queueData.length) queueItems.innerHTML = '<div class="empty-structure">Queue is empty</div>';
+  else queueData.forEach(value => {
+    const item = document.createElement("div"); item.className = "queue-item"; item.textContent = value; queueItems.appendChild(item);
+  });
+  document.getElementById("stackSize").textContent = stackData.length;
+  document.getElementById("stackTop").textContent = stackData.length ? stackData[stackData.length - 1] : "—";
+  document.getElementById("queueSize").textContent = queueData.length;
+  document.getElementById("queueFront").textContent = queueData.length ? queueData[0] : "—";
+}
+
+function reportStructure(message) {
+  structureMessage.textContent = message;
+  dataStatus.textContent = "Operation complete";
+}
+
+function getNewDataValue() {
+  const value = dataValueInput.value.trim();
+  if (!value) { reportStructure("Enter a value before adding it."); dataValueInput.focus(); return null; }
+  return value;
+}
+
+document.getElementById("stackPush").addEventListener("click", () => {
+  const value = getNewDataValue(); if (value === null) return;
+  if (stackData.length >= 8) return reportStructure("Stack is full. Pop a value before pushing another one.");
+  stackData.push(value); renderStructures(); reportStructure(`PUSH: ${value} was added to the top of the Stack.`);
+});
+document.getElementById("stackPop").addEventListener("click", () => {
+  if (!stackData.length) return reportStructure("Stack underflow: there is no value to pop.");
+  const value = stackData.pop(); renderStructures(); reportStructure(`POP: ${value} was removed from the top of the Stack.`);
+});
+document.getElementById("stackPeek").addEventListener("click", () => {
+  reportStructure(stackData.length ? `PEEK: ${stackData[stackData.length - 1]} is currently at the top of the Stack. Nothing was removed.` : "Stack is empty, so there is no top value to peek at.");
+});
+document.getElementById("queueEnqueue").addEventListener("click", () => {
+  const value = getNewDataValue(); if (value === null) return;
+  if (queueData.length >= 8) return reportStructure("Queue is full. Dequeue a value before adding another one.");
+  queueData.push(value); renderStructures(); reportStructure(`ENQUEUE: ${value} was added to the rear of the Queue.`);
+});
+document.getElementById("queueDequeue").addEventListener("click", () => {
+  if (!queueData.length) return reportStructure("Queue underflow: there is no value to dequeue.");
+  const value = queueData.shift(); renderStructures(); reportStructure(`DEQUEUE: ${value} was removed from the front of the Queue.`);
+});
+document.getElementById("queuePeek").addEventListener("click", () => {
+  reportStructure(queueData.length ? `FRONT: ${queueData[0]} is at the front of the Queue. Nothing was removed.` : "Queue is empty, so there is no front value.");
+});
+document.getElementById("clearStructures").addEventListener("click", () => {
+  stackData.length = 0; queueData.length = 0; renderStructures(); reportStructure("Both Stack and Queue have been cleared.");
+});
+renderStructures();

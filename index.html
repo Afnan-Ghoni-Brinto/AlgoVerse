@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -128,6 +128,34 @@
   </div>
   <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3 id="graphAlgoName">Breadth-First Search (BFS)</h3><p id="graphAlgoDescription">Visits a starting node, then explores its unvisited neighbors level by level using a queue.</p></div><div class="complexity-values"><div><span>TIME</span><b>O(V + E)</b></div><div><span>SPACE</span><b>O(V)</b></div></div></div>
   <p class="disclaimer">Tip: Start from different nodes and compare the visit order. The graph is undirected, so each connection can be followed in either direction.</p>
+</section>
+<section class="section wrap" id="dataLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE DATA STRUCTURES PLAYGROUND</div><h2>Understand Stack &amp; Queue <span>operations.</span></h2></div><p>Add and remove values to see how these two fundamental data structures behave.</p></div>
+  <div class="lab data-lab">
+    <div class="lab-head"><div><b><i></i> Stack &amp; Queue Lab</b><small> / Interactive Visualizer</small></div><span class="lab-ready" id="dataStatus" aria-live="polite">Ready for operations</span></div>
+    <div class="data-input-row">
+      <label for="dataValue">Value to add</label><input id="dataValue" type="text" maxlength="8" value="42" placeholder="Enter a value">
+      <button class="tool-button" id="clearStructures">Clear both</button>
+    </div>
+    <div class="structures-grid">
+      <article class="structure-card">
+        <div class="structure-heading"><div><span class="eyebrow">LAST IN, FIRST OUT</span><h3>Stack</h3></div><span class="structure-tag">LIFO</span></div>
+        <p>Push adds to the top. Pop removes the top value.</p>
+        <div class="stack-stage"><div class="stack-top-label">TOP ↓</div><div class="stack-items" id="stackItems" aria-label="Stack values"><div class="empty-structure">Stack is empty</div></div></div>
+        <div class="structure-actions"><button class="btn primary" id="stackPush">＋ Push</button><button class="btn secondary" id="stackPop">− Pop</button><button class="btn secondary" id="stackPeek">◎ Peek</button></div>
+        <div class="structure-foot"><span>SIZE</span><b id="stackSize">0</b><span>TOP</span><b id="stackTop">—</b></div>
+      </article>
+      <article class="structure-card">
+        <div class="structure-heading"><div><span class="eyebrow">FIRST IN, FIRST OUT</span><h3>Queue</h3></div><span class="structure-tag violet-tag">FIFO</span></div>
+        <p>Enqueue adds to the rear. Dequeue removes from the front.</p>
+        <div class="queue-stage"><div class="queue-labels"><span>FRONT →</span><span>← REAR</span></div><div class="queue-items" id="queueItems" aria-label="Queue values"><div class="empty-structure">Queue is empty</div></div></div>
+        <div class="structure-actions"><button class="btn primary" id="queueEnqueue">＋ Enqueue</button><button class="btn secondary" id="queueDequeue">− Dequeue</button><button class="btn secondary" id="queuePeek">◎ Front</button></div>
+        <div class="structure-foot"><span>SIZE</span><b id="queueSize">0</b><span>FRONT</span><b id="queueFront">—</b></div>
+      </article>
+    </div>
+    <div class="structure-note" id="structureMessage" aria-live="polite">Choose an operation to get started.</div>
+  </div>
+  <p class="disclaimer">Tip: Try adding 3 values, then remove them. A Stack removes the newest value first; a Queue removes the oldest value first. Each structure can hold up to 8 values.</p>
 </section>
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
 </main>
