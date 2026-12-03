@@ -9,6 +9,9 @@ Interactive algorithm and data-structure learning platform.
 - Adjustable array size and animation speed
 - Generate new arrays, run, pause/resume and reset
 - Comparison, move and elapsed-time counters
+- Searching Lab with Linear Search and Binary Search animations
+- Target input, generated sorted lists, comparison counter, current index and found/not-found result
+- Search animation pause/resume and reset controls
 - Time and space complexity information
 
 ## Run locally
@@ -29,6 +32,6 @@ AlgoVerse/
 ```
 
 ## Planned
-Searching, data structures, graph algorithms, step-by-step code explanations, backend and saved learning progress.
+Data structures, graph algorithms, step-by-step code explanations, backend and saved learning progress.
 
 **Status:** Early development. Only the features listed as current are implemented.

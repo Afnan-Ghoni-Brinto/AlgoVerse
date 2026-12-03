@@ -18,3 +18,13 @@
 .complexity-card h3{font:600 16px var(--display);margin:8px 0 5px}.complexity-card p{max-width:570px;margin:0;color:var(--muted);font-size:10px;line-height:1.7}
 .complexity-values{display:flex;gap:24px}.complexity-values div{display:flex;flex-direction:column;gap:7px}.complexity-values b{font:600 17px var(--display);color:var(--purple)}
 @media(max-width:600px){.lab-settings{gap:13px}.lab-settings label{min-width:42%}.lab-settings select{min-width:0;width:100%}.tool-button{margin-left:0}.complexity-card{align-items:flex-start;flex-direction:column}.complexity-values{gap:35px}.metrics-row{width:100%;justify-content:space-between}.lab-controls{gap:15px}}
+
+
+/* Searching Lab */
+.search-settings label:nth-child(2) input{width:135px;padding:9px 10px;background:#151f32;color:#eaf0ff;border:1px solid var(--line);border-radius:6px;font:11px var(--font)}
+.search-values{min-height:170px;padding:25px 22px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.search-value{width:48px;height:48px;display:grid;place-items:center;background:#17243a;border:1px solid #34435e;border-radius:8px;color:#dce7ff;font:600 14px var(--display);transition:background .2s,border-color .2s,transform .2s}
+.search-value.search-active{background:#55417e;border-color:#b99bff;color:white;transform:translateY(-5px)}
+.search-value.search-found{background:#145b48;border-color:#5ee6b4;color:#d8fff0;box-shadow:0 0 18px #5ee6b433}
+.search-lab .metrics-row{min-width:300px}
+@media(max-width:600px){.search-values{gap:6px;padding:20px 10px}.search-value{width:39px;height:42px;font-size:12px}.search-lab .metrics-row{min-width:0}.search-settings label:nth-child(2) input{width:100%}}

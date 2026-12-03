@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Visualizer</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -93,6 +93,24 @@
     <div class="complexity-values"><div><span>AVERAGE TIME</span><b id="timeComplexity">O(n²)</b></div><div><span>SPACE</span><b id="spaceComplexity">O(1)</b></div></div>
   </div>
   <p class="disclaimer">Tip: Try different array sizes and speeds. Green bars indicate values already in their final sorted positions.</p>
+</section>
+<section class="section wrap" id="searchLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE SEARCH PLAYGROUND</div><h2>Find the target <span>step by step.</span></h2></div><p>Choose a searching algorithm, enter a target value, and watch each comparison as it happens.</p></div>
+  <div class="lab search-lab">
+    <div class="lab-head"><div><b><i></i> Searching Lab</b><small> / Interactive Visualizer</small></div><span class="lab-ready" id="searchStatus" aria-live="polite">Ready to search</span></div>
+    <div class="lab-settings search-settings">
+      <label>Algorithm<select id="searchAlgorithm"><option value="linear">Linear Search</option><option value="binary">Binary Search</option></select></label>
+      <label>Target number<input id="searchTarget" type="number" min="1" max="99" value="42"></label>
+      <button id="searchGenerate" class="tool-button">↻ Generate new list</button>
+    </div>
+    <div class="search-values" id="searchValues" aria-label="Searching visualization values"></div>
+    <div class="lab-controls">
+      <div class="control-buttons"><button class="btn primary" id="searchRun">▶ Run Search</button><button class="btn secondary" id="searchPause" disabled>Ⅱ Pause</button><button class="btn secondary" id="searchReset">↺ Reset</button></div>
+      <div class="metrics-row"><div><span>COMPARISONS</span><b id="searchComparisons">0</b></div><div><span>CURRENT INDEX</span><b id="searchIndex">—</b></div><div><span>RESULT</span><b id="searchResult">—</b></div></div>
+    </div>
+  </div>
+  <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3 id="searchAlgoName">Linear Search</h3><p id="searchAlgoDescription">Checks each element from the beginning until the target is found or the list ends.</p></div><div class="complexity-values"><div><span>AVERAGE TIME</span><b id="searchTime">O(n)</b></div><div><span>SPACE</span><b id="searchSpace">O(1)</b></div></div></div>
+  <p class="disclaimer">Tip: Binary Search requires a sorted list. This lab generates a sorted list for both algorithms so you can compare their number of checks.</p>
 </section>
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
 </main>

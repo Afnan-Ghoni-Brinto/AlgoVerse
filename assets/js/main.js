@@ -309,3 +309,176 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => n
 
 updateAlgorithmInfo();
 drawBars();
+
+
+// Searching Lab
+const searchValuesElement = document.getElementById("searchValues");
+const searchAlgorithm = document.getElementById("searchAlgorithm");
+const searchTarget = document.getElementById("searchTarget");
+const searchStatus = document.getElementById("searchStatus");
+const searchRunButton = document.getElementById("searchRun");
+const searchPauseButton = document.getElementById("searchPause");
+const searchResetButton = document.getElementById("searchReset");
+const searchGenerateButton = document.getElementById("searchGenerate");
+let searchValues = makeSearchValues();
+let searchToken = 0;
+let searchRunning = false;
+let searchPaused = false;
+let searchChecks = 0;
+let searchStartingValues = [...searchValues];
+
+function makeSearchValues() {
+  const list = Array.from({ length: 14 }, () => Math.floor(Math.random() * 89) + 10);
+  return [...new Set(list)].sort((a, b) => a - b).slice(0, 14);
+}
+
+function drawSearchValues(active = [], found = []) {
+  searchValuesElement.innerHTML = "";
+  searchValues.forEach((value, index) => {
+    const item = document.createElement("div");
+    item.className = "search-value";
+    if (active.includes(index)) item.classList.add("search-active");
+    if (found.includes(index)) item.classList.add("search-found");
+    item.textContent = value;
+    item.title = `Index ${index}`;
+    searchValuesElement.appendChild(item);
+  });
+}
+
+function updateSearchCounters(index = "—", result = "—") {
+  document.getElementById("searchComparisons").textContent = searchChecks;
+  document.getElementById("searchIndex").textContent = index;
+  document.getElementById("searchResult").textContent = result;
+}
+
+function updateSearchInfo() {
+  const binary = searchAlgorithm.value === "binary";
+  document.getElementById("searchAlgoName").textContent = binary ? "Binary Search" : "Linear Search";
+  document.getElementById("searchAlgoDescription").textContent = binary
+    ? "Checks the middle element and repeatedly halves the remaining search range."
+    : "Checks each element from the beginning until the target is found or the list ends.";
+  document.getElementById("searchTime").textContent = binary ? "O(log n)" : "O(n)";
+  document.getElementById("searchSpace").textContent = "O(1)";
+}
+
+function searchWait(token) {
+  return new Promise(resolve => {
+    let remaining = 650;
+    let lastTime = Date.now();
+    const tick = () => {
+      if (token !== searchToken) return resolve(false);
+      const now = Date.now();
+      if (!searchPaused) remaining -= now - lastTime;
+      lastTime = now;
+      if (remaining <= 0) return resolve(true);
+      setTimeout(tick, 25);
+    };
+    tick();
+  });
+}
+
+async function runSearch() {
+  if (searchRunning) return;
+  const target = Number(searchTarget.value);
+  if (!Number.isInteger(target) || target < 1 || target > 99) {
+    searchStatus.textContent = "Enter a whole number from 1 to 99";
+    searchTarget.focus();
+    return;
+  }
+  searchRunning = true;
+  searchPaused = false;
+  const token = ++searchToken;
+  searchChecks = 0;
+  updateSearchCounters();
+  searchRunButton.disabled = true;
+  searchPauseButton.disabled = false;
+  searchGenerateButton.disabled = true;
+  searchStatus.textContent = "Searching...";
+  let foundIndex = -1;
+  const checkIndex = async index => {
+    drawSearchValues([index]);
+    if (!(await searchWait(token))) return false;
+    searchChecks++;
+    updateSearchCounters(index);
+    return true;
+  };
+
+  if (searchAlgorithm.value === "linear") {
+    for (let i = 0; i < searchValues.length; i++) {
+      if (!(await checkIndex(i))) return finishSearch(false, token);
+      if (searchValues[i] === target) { foundIndex = i; break; }
+    }
+  } else {
+    let low = 0, high = searchValues.length - 1;
+    while (low <= high) {
+      const middle = Math.floor((low + high) / 2);
+      if (!(await checkIndex(middle))) return finishSearch(false, token);
+      if (searchValues[middle] === target) { foundIndex = middle; break; }
+      if (searchValues[middle] < target) low = middle + 1;
+      else high = middle - 1;
+    }
+  }
+  finishSearch(true, token, foundIndex);
+}
+
+function finishSearch(completed, token, foundIndex = -1) {
+  if (token !== searchToken) return;
+  searchRunning = false;
+  searchPaused = false;
+  searchRunButton.disabled = false;
+  searchPauseButton.disabled = true;
+  searchPauseButton.textContent = "Ⅱ Pause";
+  searchGenerateButton.disabled = false;
+  if (!completed) {
+    drawSearchValues();
+    searchStatus.textContent = "Search reset";
+    return;
+  }
+  if (foundIndex >= 0) {
+    drawSearchValues([], [foundIndex]);
+    updateSearchCounters(foundIndex, "Found");
+    searchStatus.textContent = `Target found at index ${foundIndex}`;
+  } else {
+    drawSearchValues();
+    updateSearchCounters("—", "Not found");
+    searchStatus.textContent = "Target not found in this list";
+  }
+}
+
+function resetSearch() {
+  searchToken++;
+  searchRunning = false;
+  searchPaused = false;
+  searchRunButton.disabled = false;
+  searchPauseButton.disabled = true;
+  searchPauseButton.textContent = "Ⅱ Pause";
+  searchGenerateButton.disabled = false;
+  searchValues = [...searchStartingValues];
+  searchChecks = 0;
+  updateSearchCounters();
+  drawSearchValues();
+  searchStatus.textContent = "List reset";
+}
+
+searchRunButton.addEventListener("click", runSearch);
+searchPauseButton.addEventListener("click", () => {
+  if (!searchRunning) return;
+  searchPaused = !searchPaused;
+  searchPauseButton.textContent = searchPaused ? "▶ Resume" : "Ⅱ Pause";
+  searchStatus.textContent = searchPaused ? "Paused" : "Searching...";
+});
+searchResetButton.addEventListener("click", resetSearch);
+searchGenerateButton.addEventListener("click", () => {
+  if (searchRunning) return;
+  searchValues = makeSearchValues();
+  searchStartingValues = [...searchValues];
+  searchTarget.value = searchValues[Math.floor(Math.random() * searchValues.length)];
+  searchChecks = 0;
+  updateSearchCounters();
+  drawSearchValues();
+  searchStatus.textContent = "New sorted list generated";
+});
+searchAlgorithm.addEventListener("change", () => { updateSearchInfo(); resetSearch(); });
+searchTarget.addEventListener("keydown", event => { if (event.key === "Enter") runSearch(); });
+updateSearchInfo();
+drawSearchValues();
