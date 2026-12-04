@@ -687,3 +687,89 @@ document.getElementById("clearStructures").addEventListener("click", () => {
   stackData.length = 0; queueData.length = 0; renderStructures(); reportStructure("Both Stack and Queue have been cleared.");
 });
 renderStructures();
+
+
+// Binary Search Tree Lab
+let bstRoot = null;
+let treeRunToken = 0;
+let treePaused = false;
+const treeCanvas = document.getElementById("treeCanvas");
+const treeValue = document.getElementById("treeValue");
+const treeStatus = document.getElementById("treeStatus");
+const treeMessage = document.getElementById("treeMessage");
+const treeOutput = document.getElementById("treeOutput");
+const treeOrder = document.getElementById("treeOrder");
+
+function bstInsert(node, value) {
+  if (!node) return { value, left: null, right: null };
+  if (value < node.value) node.left = bstInsert(node.left, value);
+  else if (value > node.value) node.right = bstInsert(node.right, value);
+  return node;
+}
+function bstFindOrder(node, order, list = []) {
+  if (!node) return list;
+  if (order === "preorder") list.push(node.value);
+  bstFindOrder(node.left, order, list);
+  if (order === "inorder") list.push(node.value);
+  bstFindOrder(node.right, order, list);
+  if (order === "postorder") list.push(node.value);
+  return list;
+}
+function bstPositions(node, depth = 0, positions = [], counter = { x: 0 }) {
+  if (!node) return positions;
+  bstPositions(node.left, depth + 1, positions, counter);
+  positions.push({ value: node.value, x: 48 + counter.x * 76, y: 38 + depth * 76 });
+  counter.x++;
+  bstPositions(node.right, depth + 1, positions, counter);
+  return positions;
+}
+function drawBST(highlight = null) {
+  const positions = bstPositions(bstRoot);
+  const byValue = new Map(positions.map(point => [point.value, point]));
+  const edges = [];
+  function collectEdges(node) {
+    if (!node) return;
+    [node.left, node.right].forEach(child => {
+      if (child) { const a = byValue.get(node.value), b = byValue.get(child.value); edges.push(`<line class="tree-edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`); collectEdges(child); }
+    });
+  }
+  collectEdges(bstRoot);
+  const nodes = positions.map(point => `<g><circle class="tree-node ${highlight === point.value ? "current" : ""}" cx="${point.x}" cy="${point.y}" r="20"/><text class="tree-node-label" x="${point.x}" y="${point.y}">${point.value}</text></g>`).join("");
+  treeCanvas.innerHTML = edges.join("") + nodes;
+  if (!positions.length) treeCanvas.innerHTML = '<text x="380" y="160" fill="#8794ad" text-anchor="middle" font-size="13">Your tree will appear here</text>';
+}
+function insertBSTValue(value) {
+  let cursor = bstRoot;
+  while (cursor) { if (value === cursor.value) return false; cursor = value < cursor.value ? cursor.left : cursor.right; }
+  bstRoot = bstInsert(bstRoot, value); drawBST(); return true;
+}
+document.getElementById("treeInsert").addEventListener("click", () => {
+  const value = Number(treeValue.value);
+  if (treeValue.value.trim() === "" || !Number.isInteger(value) || value < -99 || value > 999) { treeMessage.textContent = "Enter a whole number from -99 to 999."; return; }
+  if (!insertBSTValue(value)) { treeMessage.textContent = `${value} is already in the tree. Duplicate values are ignored.`; return; }
+  treeRunToken++; treeOutput.textContent = "—"; treeStatus.textContent = "Value inserted"; treeMessage.textContent = `${value} was inserted in its correct Binary Search Tree position.`;
+});
+document.getElementById("treeRandom").addEventListener("click", () => {
+  treeRunToken++; bstRoot = null;
+  const values = [];
+  while (values.length < 7) { const value = Math.floor(Math.random() * 89) + 10; if (!values.includes(value)) values.push(value); }
+  values.forEach(value => { bstRoot = bstInsert(bstRoot, value); });
+  drawBST(); treeOutput.textContent = "—"; treeStatus.textContent = "Random tree created"; treeMessage.textContent = `Inserted values: ${values.join(", ")}.`;
+});
+document.getElementById("treeClear").addEventListener("click", () => { treeRunToken++; bstRoot = null; drawBST(); treeOutput.textContent = "—"; treeStatus.textContent = "Tree cleared"; treeMessage.textContent = "Tree cleared. Insert a value to begin again."; });
+document.getElementById("treeStop").addEventListener("click", () => { treeRunToken++; drawBST(); treeStatus.textContent = "Ready"; treeOutput.textContent = "—"; treeMessage.textContent = "Traversal highlight reset."; });
+document.getElementById("treeRun").addEventListener("click", async () => {
+  if (!bstRoot) { treeMessage.textContent = "Insert at least one value before running a traversal."; return; }
+  const token = ++treeRunToken;
+  const order = bstFindOrder(bstRoot, treeOrder.value);
+  const visited = [];
+  treeStatus.textContent = "Traversal running"; treeOutput.textContent = "—";
+  for (const value of order) {
+    if (token !== treeRunToken) return;
+    drawBST(value); visited.push(value); treeOutput.textContent = visited.join(" → ");
+    await new Promise(resolve => setTimeout(resolve, 650));
+  }
+  if (token === treeRunToken) { drawBST(); treeStatus.textContent = "Traversal complete"; treeMessage.textContent = `${treeOrder.options[treeOrder.selectedIndex].text} traversal visits ${order.length} node(s).`; }
+});
+treeOrder.addEventListener("change", () => { treeRunToken++; drawBST(); treeOutput.textContent = "—"; treeStatus.textContent = "Ready"; });
+drawBST();

@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -156,6 +156,24 @@
     <div class="structure-note" id="structureMessage" aria-live="polite">Choose an operation to get started.</div>
   </div>
   <p class="disclaimer">Tip: Try adding 3 values, then remove them. A Stack removes the newest value first; a Queue removes the oldest value first. Each structure can hold up to 8 values.</p>
+</section>
+<section class="section wrap" id="treeLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE TREE PLAYGROUND</div><h2>Explore a <span>Binary Search Tree.</span></h2></div><p>Insert values and watch the tree grow. Then compare inorder, preorder, and postorder traversal.</p></div>
+  <div class="lab tree-lab">
+    <div class="lab-head"><div><b><i></i> Binary Tree Lab</b><small> / Interactive Visualizer</small></div><span class="lab-ready" id="treeStatus" aria-live="polite">Ready to build</span></div>
+    <div class="tree-controls">
+      <label for="treeValue">Insert value</label><input id="treeValue" type="number" min="-99" max="999" value="50">
+      <button class="tool-button" id="treeInsert">＋ Insert</button><button class="tool-button" id="treeRandom">Random tree</button><button class="tool-button" id="treeClear">Clear</button>
+    </div>
+    <div class="tree-stage"><svg id="treeCanvas" viewBox="0 0 760 330" role="img" aria-label="Binary search tree visualization"></svg></div>
+    <div class="tree-traversal">
+      <label for="treeOrder">Traversal</label><select id="treeOrder"><option value="inorder">Inorder</option><option value="preorder">Preorder</option><option value="postorder">Postorder</option></select>
+      <button class="btn primary" id="treeRun">▶ Run traversal</button><button class="btn secondary" id="treeStop">Reset highlight</button>
+      <div class="tree-result"><span>VISIT ORDER</span><b id="treeOutput">—</b></div>
+    </div>
+    <div class="structure-note" id="treeMessage" aria-live="polite">Insert values to build a Binary Search Tree. Smaller values go left; larger values go right.</div>
+  </div>
+  <p class="disclaimer">Tip: Insert 50, 30, 70, 20, 40, 60, and 80. Try each traversal and compare the visiting order. Duplicate values are ignored.</p>
 </section>
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
 </main>

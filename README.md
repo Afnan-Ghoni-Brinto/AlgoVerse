@@ -44,3 +44,10 @@ AlgoVerse/
 Trees, shortest-path algorithms, step-by-step code explanations, backend and saved learning progress.
 
 **Status:** Early development. Only the features listed as current are implemented.
+
+
+## Binary Search Tree Lab
+- Insert values into a Binary Search Tree (BST).
+- Generate a random seven-node tree or clear the tree.
+- Animate inorder, preorder, and postorder traversals.
+- Duplicate values are ignored; supported values are whole numbers from -99 to 999.
