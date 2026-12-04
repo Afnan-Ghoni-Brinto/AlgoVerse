@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -194,6 +194,26 @@
   </div>
   <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3>Dijkstra’s Algorithm</h3><p>Repeatedly selects the unvisited node with the smallest known distance, then relaxes the weights of its neighboring edges. This lab uses a simple array-based implementation.</p></div><div class="complexity-values"><div><span>TIME</span><b>O(V²)</b></div><div><span>SPACE</span><b>O(V)</b></div></div></div>
   <p class="disclaimer">Tip: Try different start and destination nodes. All edge weights are positive, which is required by Dijkstra’s algorithm.</p>
+</section>
+
+
+<section class="section wrap" id="dpLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE OPTIMIZATION PLAYGROUND</div><h2>Understand <span>dynamic programming.</span></h2></div><p>Break a problem into smaller subproblems, store their answers, and build the final solution step by step.</p></div>
+  <div class="lab dp-lab">
+    <div class="lab-head"><div><b><i></i> Dynamic Programming Lab</b><small> / Table Visualizer</small></div><span class="lab-ready" id="dpStatus" aria-live="polite">Ready to solve</span></div>
+    <div class="dp-controls">
+      <label>Problem<select id="dpProblem"><option value="fib">Fibonacci</option><option value="knapsack">0/1 Knapsack</option><option value="lcs">Longest Common Subsequence</option></select></label>
+      <div id="dpFibInputs" class="dp-inputs"><label>n<input id="dpN" type="number" min="1" max="18" value="8"></label></div>
+      <div id="dpKnapsackInputs" class="dp-inputs" hidden><label>Weights<input id="dpWeights" value="1, 2, 3, 4"></label><label>Values<input id="dpValues" value="1, 4, 5, 7"></label><label>Capacity<input id="dpCapacity" type="number" min="1" max="30" value="5"></label></div>
+      <div id="dpLcsInputs" class="dp-inputs" hidden><label>String A<input id="dpStringA" value="ABCBDAB" maxlength="10"></label><label>String B<input id="dpStringB" value="BDCABA" maxlength="10"></label></div>
+      <button class="tool-button" id="dpSolve">▶ Build DP Table</button>
+    </div>
+    <div class="dp-summary"><div><span>RESULT</span><b id="dpResult">—</b></div><div><span>SUBPROBLEMS</span><b id="dpCells">—</b></div><div><span>METHOD</span><b id="dpMethod">Tabulation</b></div></div>
+    <div class="dp-table-wrap" id="dpTableWrap"><p class="dp-placeholder">Choose a problem and click “Build DP Table” to see how its table is filled.</p></div>
+    <div class="dp-explanation" id="dpExplanation">Dynamic programming stores solutions to repeated subproblems so they do not need to be recalculated.</div>
+  </div>
+  <div class="complexity-card"><div><span class="eyebrow">KEY IDEA</span><h3>Memoization &amp; Tabulation</h3><p>Memoization stores answers while using recursion. Tabulation fills a table from smaller cases to larger ones. This lab demonstrates tabulation.</p></div><div class="complexity-values"><div><span>FIBONACCI</span><b>O(n)</b></div><div><span>KNAPSACK / LCS</span><b>O(nW) / O(mn)</b></div></div></div>
+  <p class="disclaimer">Tip: Change the inputs and rebuild the table. For knapsack, weights and values must have the same number of positive integers.</p>
 </section>
 
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>

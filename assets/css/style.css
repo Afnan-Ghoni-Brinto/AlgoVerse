@@ -105,3 +105,14 @@
 .dijkstra-results{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:14px 18px;border-top:1px solid var(--line)}
 .dijkstra-results div{display:flex;flex-direction:column;gap:7px;min-width:0}.dijkstra-results span{font-size:8px;letter-spacing:1px;color:#8794ad}.dijkstra-results b{font:600 11px var(--display);color:var(--cyan);overflow-wrap:anywhere;line-height:1.7}
 @media(max-width:600px){.dijkstra-results{grid-template-columns:1fr}.dijkstra-results b{font-size:10px}}
+
+
+/* Dynamic Programming Lab */
+.dp-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:15px 18px;border-bottom:1px solid var(--line);background:#ffffff03}
+.dp-controls label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:10px}
+.dp-controls select,.dp-controls input{min-width:100px;max-width:190px;padding:9px 10px;background:#151f32;color:#eaf0ff;border:1px solid var(--line);border-radius:6px;font:11px var(--font)}
+.dp-controls select{min-width:165px}.dp-inputs{display:flex;gap:9px;flex-wrap:wrap}.dp-inputs[hidden]{display:none}
+.dp-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dp-summary div{display:flex;flex-direction:column;gap:6px;min-width:0}.dp-summary span{font-size:8px;letter-spacing:1px;color:#8794ad}.dp-summary b{font:600 12px var(--display);color:var(--cyan);overflow-wrap:anywhere}
+.dp-table-wrap{padding:16px;max-height:340px;overflow:auto;background:#0b1220}.dp-table{border-collapse:separate;border-spacing:3px;margin:auto;font:11px var(--font);white-space:nowrap}.dp-table th,.dp-table td{min-width:32px;padding:8px 10px;text-align:center;border:1px solid #283852;border-radius:4px;background:#17243a;color:#eaf0ff}.dp-table th,.dp-table .row-head{background:#20334e;color:#8debd5;font-weight:700}.dp-placeholder{margin:0;padding:20px;text-align:center;color:#9ba9c0;font-size:11px;line-height:1.7}.dp-explanation{padding:13px 18px;border-top:1px solid var(--line);color:#a9c9d2;font-size:10px;line-height:1.7}
+@media(max-width:600px){.dp-controls>*{flex:1}.dp-controls select,.dp-controls input{max-width:none;width:100%}.dp-summary{grid-template-columns:1fr}.dp-summary div{flex-direction:row;justify-content:space-between;gap:8px}.dp-table{font-size:9px}.dp-table th,.dp-table td{padding:6px}}

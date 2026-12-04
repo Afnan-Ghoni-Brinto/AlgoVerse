@@ -58,3 +58,10 @@ Trees, shortest-path algorithms, step-by-step code explanations, backend and sav
 - Choose a source and destination, then animate Dijkstra’s algorithm.
 - View visited nodes, tentative distances, final shortest distance, and route.
 - Includes pause, resume, reset, and clear-result controls.
+
+
+## Dynamic Programming Lab
+- Fibonacci tabulation
+- 0/1 Knapsack with selected-item reconstruction
+- Longest Common Subsequence (LCS) with sequence reconstruction
+- Input validation and DP table display

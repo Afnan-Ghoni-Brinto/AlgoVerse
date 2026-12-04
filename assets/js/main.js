@@ -886,3 +886,58 @@ document.getElementById('dijkstraClear').addEventListener('click',()=>resetDijks
 dijkstraStart.addEventListener('change',()=>resetDijkstraDisplay());
 dijkstraEnd.addEventListener('change',()=>resetDijkstraDisplay());
 drawDijkstra();
+
+
+// Dynamic Programming Lab
+const dpProblem=document.getElementById('dpProblem');
+const dpFibInputs=document.getElementById('dpFibInputs');
+const dpKnapsackInputs=document.getElementById('dpKnapsackInputs');
+const dpLcsInputs=document.getElementById('dpLcsInputs');
+const dpTableWrap=document.getElementById('dpTableWrap');
+const dpStatus=document.getElementById('dpStatus');
+const dpResult=document.getElementById('dpResult');
+const dpCells=document.getElementById('dpCells');
+const dpExplanation=document.getElementById('dpExplanation');
+function dpTable(headers,rows){
+  let out='<table class="dp-table"><thead><tr>'+headers.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+  rows.forEach(row=>{out+='<tr>'+row.map((v,i)=>`<td${i===0?' class="row-head"':''}>${v}</td>`).join('')+'</tr>';});
+  return out+'</tbody></table>';
+}
+function showDP(){
+  const type=dpProblem.value;
+  dpFibInputs.hidden=type!=='fib';dpKnapsackInputs.hidden=type!=='knapsack';dpLcsInputs.hidden=type!=='lcs';
+  dpStatus.textContent='Ready to solve';dpResult.textContent='—';dpCells.textContent='—';
+  dpTableWrap.innerHTML='<p class="dp-placeholder">Choose your inputs and click “Build DP Table”.</p>';
+}
+dpProblem.addEventListener('change',showDP);
+document.getElementById('dpSolve').addEventListener('click',()=>{
+  try{
+    let headers=[],rows=[],count=0,result='',explain='';
+    if(dpProblem.value==='fib'){
+      const n=Number(document.getElementById('dpN').value);
+      if(!Number.isInteger(n)||n<1||n>18)throw Error('Choose n between 1 and 18.');
+      const a=[0,1];for(let i=2;i<=n;i++)a[i]=a[i-1]+a[i-2];
+      headers=['Index',...a.map((_,i)=>i)];rows=[['F(n)',...a]];count=n+1;result=`F(${n}) = ${a[n]}`;
+      explain='Base cases: F(0) = 0 and F(1) = 1. Every next cell is the sum of the two previous cells.';
+    }else if(dpProblem.value==='knapsack'){
+      const w=document.getElementById('dpWeights').value.split(',').map(x=>Number(x.trim()));
+      const v=document.getElementById('dpValues').value.split(',').map(x=>Number(x.trim()));
+      const cap=Number(document.getElementById('dpCapacity').value);
+      if(!w.length||w.length!==v.length||w.some(x=>!Number.isInteger(x)||x<=0)||v.some(x=>!Number.isInteger(x)||x<0)||!Number.isInteger(cap)||cap<1||cap>30||w.length>8)throw Error('Use matching lists of up to 8 items; weights must be positive integers, values non-negative, and capacity 1–30.');
+      const n=w.length,dp=Array.from({length:n+1},()=>Array(cap+1).fill(0));
+      for(let i=1;i<=n;i++)for(let c=0;c<=cap;c++)dp[i][c]=w[i-1]<=c?Math.max(dp[i-1][c],v[i-1]+dp[i-1][c-w[i-1]]):dp[i-1][c];
+      headers=['Items / Capacity',...Array.from({length:cap+1},(_,i)=>i)];rows=dp.map((r,i)=>[i===0?'None':`Item ${i}`,...r]);count=(n+1)*(cap+1);result=`Maximum value = ${dp[n][cap]}`;
+      let c=cap,chosen=[];for(let i=n;i>0;i--)if(dp[i][c]!==dp[i-1][c]){chosen.push(i);c-=w[i-1];}
+      explain=`Selected items: ${chosen.length?chosen.reverse().map(i=>`Item ${i} (weight ${w[i-1]}, value ${v[i-1]})`).join(', '):'None'}. Each cell chooses between skipping an item and taking it when it fits.`;
+    }else{
+      const a=document.getElementById('dpStringA').value.toUpperCase(),b=document.getElementById('dpStringB').value.toUpperCase();
+      if(!a||!b||a.length>10||b.length>10)throw Error('Enter two strings with 1–10 characters each.');
+      const dp=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+      for(let i=1;i<=a.length;i++)for(let k=1;k<=b.length;k++)dp[i][k]=a[i-1]===b[k-1]?dp[i-1][k-1]+1:Math.max(dp[i-1][k],dp[i][k-1]);
+      headers=['',...['–',...b.split('')]];rows=dp.map((r,i)=>[i===0?'–':a[i-1],...r]);count=(a.length+1)*(b.length+1);result=`LCS length = ${dp[a.length][b.length]}`;
+      let i=a.length,k=b.length,seq=[];while(i>0&&k>0){if(a[i-1]===b[k-1]){seq.unshift(a[i-1]);i--;k--;}else if(dp[i-1][k]>=dp[i][k-1])i--;else k--;}
+      explain=`One longest common subsequence: ${seq.join('')||'(empty)'}. Matching characters use the diagonal cell plus one; otherwise the table takes the larger value from above or left.`;
+    }
+    dpTableWrap.innerHTML=dpTable(headers,rows);dpResult.textContent=result;dpCells.textContent=String(count);dpExplanation.textContent=explain;dpStatus.textContent='DP table built';
+  }catch(error){dpStatus.textContent='Check your inputs';dpResult.textContent='Input error';dpTableWrap.innerHTML=`<p class="dp-placeholder">${error.message}</p>`;dpCells.textContent='—';dpExplanation.textContent='Correct the inputs and build the table again.';}
+});
