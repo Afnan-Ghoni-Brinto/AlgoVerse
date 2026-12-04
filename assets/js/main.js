@@ -941,3 +941,66 @@ document.getElementById('dpSolve').addEventListener('click',()=>{
     dpTableWrap.innerHTML=dpTable(headers,rows);dpResult.textContent=result;dpCells.textContent=String(count);dpExplanation.textContent=explain;dpStatus.textContent='DP table built';
   }catch(error){dpStatus.textContent='Check your inputs';dpResult.textContent='Input error';dpTableWrap.innerHTML=`<p class="dp-placeholder">${error.message}</p>`;dpCells.textContent='—';dpExplanation.textContent='Correct the inputs and build the table again.';}
 });
+
+
+// Recursion Lab
+const recFunction=document.getElementById('recFunction');
+const recN=document.getElementById('recN');
+const recTree=document.getElementById('recTree');
+const recStack=document.getElementById('recStack');
+const recStatus=document.getElementById('recStatus');
+const recResult=document.getElementById('recResult');
+const recCalls=document.getElementById('recCalls');
+const recStep=document.getElementById('recStep');
+const recExplanation=document.getElementById('recExplanation');
+const recPrev=document.getElementById('recPrev');
+const recNext=document.getElementById('recNext');
+const recReset=document.getElementById('recReset');
+let recRoot=null,recEvents=[],recCurrent=-1,recNodeMap=new Map();
+function makeRecNode(id,label){return {id,label,result:null,children:[]};}
+function buildRecTree(type,n){
+  let id=0,calls=0;
+  function factorial(k){const node=makeRecNode(++id,`fact(${k})`);calls++;if(k<=1){node.result=1;return node;}const child=factorial(k-1);node.children=[child];node.result=k*child.result;return node;}
+  function fibonacci(k){const node=makeRecNode(++id,`fib(${k})`);calls++;if(k<=1){node.result=k;return node;}const left=fibonacci(k-1),right=fibonacci(k-2);node.children=[left,right];node.result=left.result+right.result;return node;}
+  const root=type==='factorial'?factorial(n):fibonacci(n);
+  return {root,calls};
+}
+function collectRecEvents(node,path=[],events=[]){
+  const nextPath=[...path,node];
+  nextPath.slice(0,-1).forEach(parent=>{});
+  node.children.forEach(child=>collectRecEvents(child,nextPath,events));
+  events.push({node,path:nextPath});
+  return events;
+}
+function renderRecNode(node){
+  const children=node.children.length?`<div class="rec-children">${node.children.map(child=>`<div class="rec-branch">${renderRecNode(child)}</div>`).join('')}</div>`:'';
+  return `<div class="rec-node" id="recNode${node.id}"><b>${node.label}</b><small>returns ${node.result}</small></div>${children}`;
+}
+function updateRecStep(index){
+  if(!recRoot||!recEvents.length)return;
+  recCurrent=Math.max(-1,Math.min(index,recEvents.length-1));
+  recTree.querySelectorAll('.rec-node').forEach(el=>el.classList.remove('active','done'));
+  if(recCurrent<0){recStack.innerHTML='<div class="rec-stack-empty">Press Next Step to begin.</div>';recStep.textContent=`0 / ${recEvents.length}`;recPrev.disabled=true;recNext.disabled=false;recStatus.textContent='Ready to step through';return;}
+  const event=recEvents[recCurrent];
+  event.path.forEach(node=>{const el=document.getElementById(`recNode${node.id}`);if(el)el.classList.add('active');});
+  recEvents.slice(0,recCurrent).forEach(done=>{const el=document.getElementById(`recNode${done.node.id}`);if(el&&!event.path.some(n=>n.id===done.node.id))el.classList.add('done');});
+  recStack.innerHTML=event.path.map(node=>`<div class="rec-stack-item">${node.label}</div>`).join('');
+  recStep.textContent=`${recCurrent+1} / ${recEvents.length}`;
+  recPrev.disabled=recCurrent===0;recNext.disabled=recCurrent===recEvents.length-1;
+  recStatus.textContent=recCurrent===recEvents.length-1?'All calls returned':`Returning from ${event.node.label}`;
+  recExplanation.textContent=`${event.node.label} has finished and returns ${event.node.result}. ${event.node.children.length?'Its parent call can now continue.':'This is a base case, so it returns immediately.'}`;
+}
+function buildRecursion(){
+  const type=recFunction.value,n=Number(recN.value),max=type==='factorial'?7:6;
+  if(!Number.isInteger(n)||n<0||n>max){recStatus.textContent=`Enter n from 0 to ${max}`;recExplanation.textContent=`For this visualizer, ${type==='factorial'?'factorial':'Fibonacci'} accepts n from 0 to ${max}.`;return;}
+  const built=buildRecTree(type,n);recRoot=built.root;recEvents=collectRecEvents(recRoot);recCurrent=-1;
+  recTree.innerHTML=renderRecNode(recRoot);recResult.textContent=String(recRoot.result);recCalls.textContent=String(built.calls);recStep.textContent=`0 / ${recEvents.length}`;
+  recPrev.disabled=true;recNext.disabled=false;recReset.disabled=false;recStatus.textContent='Call tree built';
+  recStack.innerHTML='<div class="rec-stack-empty">Press Next Step to begin.</div>';
+  recExplanation.textContent='The full call tree is ready. Step through it to see calls finish from the deepest base cases back toward the first call.';
+}
+document.getElementById('recBuild').addEventListener('click',buildRecursion);
+recFunction.addEventListener('change',()=>{recN.max=recFunction.value==='factorial'?'7':'6';if(Number(recN.value)>Number(recN.max))recN.value=recN.max;});
+recNext.addEventListener('click',()=>updateRecStep(recCurrent+1));
+recPrev.addEventListener('click',()=>updateRecStep(recCurrent-1));
+recReset.addEventListener('click',()=>updateRecStep(-1));

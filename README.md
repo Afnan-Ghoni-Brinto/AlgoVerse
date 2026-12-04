@@ -16,6 +16,7 @@ Interactive algorithm and data-structure learning platform.
 - Selectable starting node, animated graph visits, visit count and traversal order
 - Graph traversal pause/resume and reset controls
 - Time and space complexity information
+- Recursion Lab with factorial and Fibonacci call trees, step-by-step returns, and active call-stack visualization
 
 ## Run locally
 Open `index.html` in a browser, or use the VS Code Live Server extension. No package installation is required.

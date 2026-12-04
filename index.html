@@ -216,6 +216,28 @@
   <p class="disclaimer">Tip: Change the inputs and rebuild the table. For knapsack, weights and values must have the same number of positive integers.</p>
 </section>
 
+
+<section class="section wrap" id="recursionLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE CALL-STACK PLAYGROUND</div><h2>Visualize <span>recursion.</span></h2></div><p>Follow a recursive function as it calls smaller versions of itself, reaches a base case, and returns its answers.</p></div>
+  <div class="lab recursion-lab">
+    <div class="lab-head"><div><b><i></i> Recursion Lab</b><small> / Call Tree Visualizer</small></div><span class="lab-ready" id="recStatus" aria-live="polite">Ready to build</span></div>
+    <div class="recursion-controls">
+      <label>Function<select id="recFunction"><option value="factorial">Factorial</option><option value="fibonacci">Fibonacci</option></select></label>
+      <label>Input n<input id="recN" type="number" min="0" max="7" value="5"></label>
+      <button class="tool-button" id="recBuild">Build Call Tree</button>
+    </div>
+    <div class="recursion-summary"><div><span>FINAL RESULT</span><b id="recResult">—</b></div><div><span>FUNCTION CALLS</span><b id="recCalls">—</b></div><div><span>STEP</span><b id="recStep">0 / 0</b></div></div>
+    <div class="recursion-workspace">
+      <div class="recursion-tree-wrap"><h4>RECURSION TREE · highlighted node is the current step</h4><div class="recursion-tree" id="recTree"><p class="dp-placeholder">Choose a function and build its call tree.</p></div></div>
+      <div class="recursion-stack-wrap"><h4>CALL STACK · active calls</h4><div class="rec-stack" id="recStack"><div class="rec-stack-empty">The call stack is empty.</div></div></div>
+    </div>
+    <div class="recursion-actions"><button class="tool-button" id="recPrev" disabled>← Previous</button><button class="tool-button" id="recNext" disabled>Next Step →</button><button class="tool-button" id="recReset" disabled>↺ Reset Steps</button></div>
+    <div class="recursion-explanation" id="recExplanation">A recursive function needs a base case to stop calling itself. Once the base case is reached, results return through the call stack.</div>
+  </div>
+  <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3>Recursive calls &amp; the call stack</h3><p>Each call pauses while its smaller calls run. Completed calls return a value to the waiting caller. The tree shows the calls; the stack shows the active path.</p></div><div class="complexity-values"><div><span>FACTORIAL</span><b>O(n)</b></div><div><span>FIBONACCI</span><b>O(2ⁿ)</b></div></div></div>
+  <p class="disclaimer">Tip: Try factorial with n = 5 and Fibonacci with n = 5. Small inputs keep the full call tree easy to follow.</p>
+</section>
+
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
 </main>
 <footer><a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a><p>Understand algorithms. Visualize logic. Master problem solving.</p><small>© 2026 AlgoVerse · Built for curious minds.</small></footer>
