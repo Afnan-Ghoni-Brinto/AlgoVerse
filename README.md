@@ -51,3 +51,10 @@ Trees, shortest-path algorithms, step-by-step code explanations, backend and sav
 - Generate a random seven-node tree or clear the tree.
 - Animate inorder, preorder, and postorder traversals.
 - Duplicate values are ignored; supported values are whole numbers from -99 to 999.
+
+
+## Dijkstra Shortest Path Lab
+- Explore a six-node weighted graph with positive edge weights.
+- Choose a source and destination, then animate Dijkstra’s algorithm.
+- View visited nodes, tentative distances, final shortest distance, and route.
+- Includes pause, resume, reset, and clear-result controls.

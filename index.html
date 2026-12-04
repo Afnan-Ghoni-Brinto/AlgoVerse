@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -175,6 +175,27 @@
   </div>
   <p class="disclaimer">Tip: Insert 50, 30, 70, 20, 40, 60, and 80. Try each traversal and compare the visiting order. Duplicate values are ignored.</p>
 </section>
+
+<section class="section wrap" id="dijkstraLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE SHORTEST-PATH PLAYGROUND</div><h2>Find the shortest <span>route.</span></h2></div><p>Choose a starting node and watch Dijkstra’s algorithm discover the shortest distances across a weighted graph.</p></div>
+  <div class="lab dijkstra-lab">
+    <div class="lab-head"><div><b><i></i> Dijkstra’s Shortest Path Lab</b><small> / Weighted Graph Visualizer</small></div><span class="lab-ready" id="dijkstraStatus" aria-live="polite">Ready to explore</span></div>
+    <div class="lab-settings">
+      <label>Starting node<select id="dijkstraStart"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+      <label>Destination node<select id="dijkstraEnd"><option>F</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+      <button class="tool-button" id="dijkstraReset">↺ Reset graph</button>
+    </div>
+    <div class="dijkstra-stage"><svg id="dijkstraCanvas" viewBox="0 0 680 330" role="img" aria-label="Weighted graph with six nodes and labelled edge weights"></svg></div>
+    <div class="lab-controls">
+      <div class="control-buttons"><button class="btn primary" id="dijkstraRun">▶ Find Shortest Path</button><button class="btn secondary" id="dijkstraPause" disabled>Ⅱ Pause</button><button class="btn secondary" id="dijkstraClear">↺ Clear result</button></div>
+      <div class="metrics-row"><div><span>VISITED NODES</span><b id="dijkstraVisited">0 / 6</b></div><div><span>SHORTEST DISTANCE</span><b id="dijkstraDistance">—</b></div></div>
+    </div>
+    <div class="dijkstra-results"><div><span>DISTANCES FROM START</span><b id="dijkstraDistances">A: — · B: — · C: — · D: — · E: — · F: —</b></div><div><span>SHORTEST PATH</span><b id="dijkstraPath">—</b></div></div>
+  </div>
+  <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3>Dijkstra’s Algorithm</h3><p>Repeatedly selects the unvisited node with the smallest known distance, then relaxes the weights of its neighboring edges. This lab uses a simple array-based implementation.</p></div><div class="complexity-values"><div><span>TIME</span><b>O(V²)</b></div><div><span>SPACE</span><b>O(V)</b></div></div></div>
+  <p class="disclaimer">Tip: Try different start and destination nodes. All edge weights are positive, which is required by Dijkstra’s algorithm.</p>
+</section>
+
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
 </main>
 <footer><a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a><p>Understand algorithms. Visualize logic. Master problem solving.</p><small>© 2026 AlgoVerse · Built for curious minds.</small></footer>

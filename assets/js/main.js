@@ -773,3 +773,116 @@ document.getElementById("treeRun").addEventListener("click", async () => {
 });
 treeOrder.addEventListener("change", () => { treeRunToken++; drawBST(); treeOutput.textContent = "—"; treeStatus.textContent = "Ready"; });
 drawBST();
+
+
+// Dijkstra Shortest Path Lab
+const dijkstraNodes = {
+  A:{x:90,y:155}, B:{x:235,y:65}, C:{x:235,y:245},
+  D:{x:440,y:65}, E:{x:440,y:245}, F:{x:590,y:155}
+};
+const dijkstraEdges = [
+  ['A','B',4],['A','C',2],['B','C',1],['B','D',5],
+  ['C','D',8],['C','E',10],['D','E',2],['D','F',6],['E','F',3]
+];
+let dijkstraToken = 0;
+let dijkstraPaused = false;
+let dijkstraBusy = false;
+let dijkstraLast = null;
+const dijkstraCanvas = document.getElementById('dijkstraCanvas');
+const dijkstraStatus = document.getElementById('dijkstraStatus');
+const dijkstraStart = document.getElementById('dijkstraStart');
+const dijkstraEnd = document.getElementById('dijkstraEnd');
+const dijkstraRunButton = document.getElementById('dijkstraRun');
+const dijkstraPauseButton = document.getElementById('dijkstraPause');
+const dijkstraVisited = document.getElementById('dijkstraVisited');
+const dijkstraDistance = document.getElementById('dijkstraDistance');
+const dijkstraDistances = document.getElementById('dijkstraDistances');
+const dijkstraPath = document.getElementById('dijkstraPath');
+function drawDijkstra(current = null, visited = [], route = []) {
+  const visitedSet = new Set(visited), routeSet = new Set(route);
+  const lines = dijkstraEdges.map(([a,b,w]) => {
+    const A=dijkstraNodes[a], B=dijkstraNodes[b];
+    const path=routeSet.has(a+'-'+b)||routeSet.has(b+'-'+a);
+    return `<g><line class="dijkstra-edge ${path?'path-edge':''}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/><text class="dijkstra-weight" x="${(A.x+B.x)/2}" y="${(A.y+B.y)/2-9}">${w}</text></g>`;
+  }).join('');
+  const nodes=Object.entries(dijkstraNodes).map(([name,pos])=>{
+    const cls=routeSet.has(name)?'route':name===current?'current':visitedSet.has(name)?'visited':'';
+    return `<g><circle class="dijkstra-node ${cls}" cx="${pos.x}" cy="${pos.y}" r="23"/><text class="dijkstra-node-label" x="${pos.x}" y="${pos.y}">${name}</text></g>`;
+  }).join('');
+  dijkstraCanvas.innerHTML=lines+nodes;
+}
+function resetDijkstraDisplay(message='Ready to explore') {
+  dijkstraToken++; dijkstraPaused=false; dijkstraBusy=false; dijkstraLast=null;
+  dijkstraStatus.textContent=message; dijkstraVisited.textContent='0 / 6';
+  dijkstraDistance.textContent='—'; dijkstraDistances.textContent='A: — · B: — · C: — · D: — · E: — · F: —';
+  dijkstraPath.textContent='—'; dijkstraPauseButton.disabled=true; dijkstraPauseButton.textContent='Ⅱ Pause';
+  dijkstraRunButton.disabled=false; drawDijkstra();
+}
+function dijkstraWait(token) {
+  return new Promise(resolve => {
+    const check=()=>{
+      if(token!==dijkstraToken) return resolve(false);
+      if(!dijkstraPaused) return resolve(true);
+      setTimeout(check,100);
+    };
+    setTimeout(check,650);
+  });
+}
+function calculateDijkstra(start) {
+  const distance=Object.fromEntries(Object.keys(dijkstraNodes).map(n=>[n,Infinity]));
+  const previous=Object.fromEntries(Object.keys(dijkstraNodes).map(n=>[n,null]));
+  const visited=new Set(); distance[start]=0;
+  const steps=[];
+  while(visited.size<Object.keys(dijkstraNodes).length){
+    let current=null;
+    for(const node of Object.keys(dijkstraNodes)) if(!visited.has(node)&&(current===null||distance[node]<distance[current])) current=node;
+    if(current===null||distance[current]===Infinity) break;
+    visited.add(current); steps.push({current,visited:[...visited],distance:{...distance},previous:{...previous}});
+    for(const [a,b,w] of dijkstraEdges){
+      const neighbor=a===current?b:b===current?a:null;
+      if(neighbor&&!visited.has(neighbor)&&distance[current]+w<distance[neighbor]){
+        distance[neighbor]=distance[current]+w; previous[neighbor]=current;
+      }
+    }
+  }
+  return {distance,previous,steps};
+}
+function reconstructDijkstraPath(previous,start,end){
+  if(start!==end&&!previous[end]) return [];
+  const path=[]; let cursor=end;
+  while(cursor){path.unshift(cursor);if(cursor===start)break;cursor=previous[cursor];}
+  return path[0]===start?path:[];
+}
+dijkstraRunButton.addEventListener('click',async()=>{
+  if(dijkstraBusy)return;
+  const start=dijkstraStart.value,end=dijkstraEnd.value;
+  const token=++dijkstraToken;dijkstraBusy=true;dijkstraPaused=false;
+  dijkstraRunButton.disabled=true;dijkstraPauseButton.disabled=false;dijkstraStatus.textContent='Calculating shortest paths';
+  const result=calculateDijkstra(start);let shown=[];
+  for(const step of result.steps){
+    if(token!==dijkstraToken)return;
+    const keepGoing=await dijkstraWait(token);if(!keepGoing)return;
+    shown=step.visited;drawDijkstra(step.current,shown);
+    dijkstraVisited.textContent=`${shown.length} / 6`;
+    dijkstraDistances.textContent=Object.keys(dijkstraNodes).map(n=>`${n}: ${Number.isFinite(step.distance[n])?step.distance[n]:'∞'}`).join(' · ');
+    dijkstraStatus.textContent=`Visiting node ${step.current}`;
+  }
+  if(token!==dijkstraToken)return;
+  const path=reconstructDijkstraPath(result.previous,start,end);
+  const routeEdges=path.slice(1).map((node,i)=>path[i]+'-'+node);
+  drawDijkstra(null,shown,routeEdges.concat(path));
+  dijkstraDistance.textContent=Number.isFinite(result.distance[end])?String(result.distance[end]):'No route';
+  dijkstraPath.textContent=path.length?path.join(' → '):'No route found';
+  dijkstraStatus.textContent='Shortest paths found';dijkstraBusy=false;dijkstraRunButton.disabled=false;dijkstraPauseButton.disabled=true;
+  dijkstraLast=result;
+});
+dijkstraPauseButton.addEventListener('click',()=>{
+  if(!dijkstraBusy)return;
+  dijkstraPaused=!dijkstraPaused;dijkstraPauseButton.textContent=dijkstraPaused?'▶ Resume':'Ⅱ Pause';
+  dijkstraStatus.textContent=dijkstraPaused?'Paused':'Calculating shortest paths';
+});
+document.getElementById('dijkstraReset').addEventListener('click',()=>resetDijkstraDisplay('Graph reset'));
+document.getElementById('dijkstraClear').addEventListener('click',()=>resetDijkstraDisplay('Result cleared'));
+dijkstraStart.addEventListener('change',()=>resetDijkstraDisplay());
+dijkstraEnd.addEventListener('change',()=>resetDijkstraDisplay());
+drawDijkstra();
