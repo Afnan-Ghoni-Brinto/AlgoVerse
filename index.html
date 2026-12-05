@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -236,6 +236,27 @@
   </div>
   <div class="complexity-card"><div><span class="eyebrow">ALGORITHM DETAILS</span><h3>Recursive calls &amp; the call stack</h3><p>Each call pauses while its smaller calls run. Completed calls return a value to the waiting caller. The tree shows the calls; the stack shows the active path.</p></div><div class="complexity-values"><div><span>FACTORIAL</span><b>O(n)</b></div><div><span>FIBONACCI</span><b>O(2ⁿ)</b></div></div></div>
   <p class="disclaimer">Tip: Try factorial with n = 5 and Fibonacci with n = 5. Small inputs keep the full call tree easy to follow.</p>
+</section>
+
+
+<section class="section wrap" id="hashLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE DATA-STRUCTURE PLAYGROUND</div><h2>Explore <span>hash tables.</span></h2></div><p>Store and retrieve values using a hash function. See how collisions happen and how linear probing finds another available slot.</p></div>
+  <div class="lab hash-lab">
+    <div class="lab-head"><div><b><i></i> Hash Table Lab</b><small> / Linear Probing Visualizer</small></div><span class="lab-ready" id="hashStatus" aria-live="polite">Ready for operations</span></div>
+    <div class="hash-controls">
+      <label>Value<input id="hashValue" type="number" min="0" max="999" placeholder="e.g. 24"></label>
+      <button class="btn primary" id="hashInsert">＋ Insert</button>
+      <button class="tool-button" id="hashSearch">⌕ Search</button>
+      <button class="tool-button" id="hashDelete">− Delete</button>
+      <button class="tool-button" id="hashClear">↺ Clear table</button>
+    </div>
+    <div class="hash-meta"><span>TABLE SIZE <b>7</b></span><span>HASH FUNCTION <b>key % 7</b></span><span>COLLISION METHOD <b>Linear probing</b></span></div>
+    <div class="hash-grid" id="hashGrid" aria-label="Hash table slots"></div>
+    <div class="hash-summary"><div><span>ITEMS STORED</span><b id="hashCount">0 / 7</b></div><div><span>LAST HASH INDEX</span><b id="hashIndex">—</b></div><div><span>PROBES</span><b id="hashProbes">—</b></div></div>
+    <div class="hash-log" id="hashLog" aria-live="polite">Enter a non-negative integer, then choose an operation. Values are placed using key % 7.</div>
+  </div>
+  <div class="complexity-card"><div><span class="eyebrow">DATA STRUCTURE DETAILS</span><h3>Hashing &amp; collision handling</h3><p>A hash function maps a key to an array index. When that slot is occupied, linear probing checks the next slots until it finds the key or an empty position.</p></div><div class="complexity-values"><div><span>AVERAGE SEARCH</span><b>O(1)</b></div><div><span>WORST CASE</span><b>O(n)</b></div></div></div>
+  <p class="disclaimer">Tip: Try inserting 10, 17, and 24. They all hash to index 3, so you can see linear probing resolve collisions. Deletion uses a tombstone so later searches still work.</p>
 </section>
 
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>

@@ -1004,3 +1004,63 @@ recFunction.addEventListener('change',()=>{recN.max=recFunction.value==='factori
 recNext.addEventListener('click',()=>updateRecStep(recCurrent+1));
 recPrev.addEventListener('click',()=>updateRecStep(recCurrent-1));
 recReset.addEventListener('click',()=>updateRecStep(-1));
+
+
+/* Hash Table Lab — linear probing */
+const HASH_SIZE=7;
+const hashSlots=Array(HASH_SIZE).fill(null);
+const hashGrid=document.getElementById('hashGrid');
+const hashValue=document.getElementById('hashValue');
+const hashStatus=document.getElementById('hashStatus');
+const hashCount=document.getElementById('hashCount');
+const hashIndex=document.getElementById('hashIndex');
+const hashProbes=document.getElementById('hashProbes');
+const hashLog=document.getElementById('hashLog');
+function renderHashTable(highlight=-1,found=-1){
+  hashGrid.innerHTML=hashSlots.map((value,index)=>{
+    const state=value==='DELETED'?'deleted':value===null?'empty':'filled';
+    const active=index===highlight?' probing':'';
+    const matched=index===found?' matched':'';
+    const display=value===null?'Empty':value==='DELETED'?'Deleted':String(value);
+    return `<div class="hash-slot ${state}${active}${matched}"><span>INDEX ${index}</span><b>${display}</b></div>`;
+  }).join('');
+  const count=hashSlots.filter(v=>v!==null&&v!=='DELETED').length;
+  hashCount.textContent=`${count} / ${HASH_SIZE}`;
+}
+function readHashKey(){
+  const key=Number(hashValue.value);
+  if(hashValue.value.trim()===''||!Number.isInteger(key)||key<0||key>999){hashStatus.textContent='Enter an integer from 0 to 999';hashLog.textContent='Please enter a valid non-negative integer from 0 to 999.';return null;}
+  return key;
+}
+function hashInsertKey(){
+  const key=readHashKey();if(key===null)return;
+  const start=key%HASH_SIZE;let firstDeleted=-1;
+  for(let step=0;step<HASH_SIZE;step++){
+    const index=(start+step)%HASH_SIZE;const value=hashSlots[index];
+    if(value===key){renderHashTable(index,index);hashIndex.textContent=String(start);hashProbes.textContent=String(step+1);hashStatus.textContent='Value already exists';hashLog.textContent=`${key} is already stored at index ${index}.`;return;}
+    if(value==='DELETED'&&firstDeleted===-1)firstDeleted=index;
+    if(value===null){const target=firstDeleted===-1?index:firstDeleted;hashSlots[target]=key;renderHashTable(target);hashIndex.textContent=String(start);hashProbes.textContent=String(step+1);hashStatus.textContent='Insert successful';hashLog.textContent=`Hash: ${key} % ${HASH_SIZE} = ${start}. ${target===start?'The home slot was empty.':`Collision handled: linear probing placed ${key} at index ${target}.`}`;return;}
+  }
+  if(firstDeleted!==-1){hashSlots[firstDeleted]=key;renderHashTable(firstDeleted);hashIndex.textContent=String(start);hashProbes.textContent=String(HASH_SIZE);hashStatus.textContent='Insert successful';hashLog.textContent=`All slots were checked; reused deleted slot ${firstDeleted}.`;return;}
+  renderHashTable();hashIndex.textContent=String(start);hashProbes.textContent=String(HASH_SIZE);hashStatus.textContent='Table is full';hashLog.textContent='No empty or deleted slot is available. Clear a slot before inserting another value.';
+}
+function findHashKey(key){
+  const start=key%HASH_SIZE;
+  for(let step=0;step<HASH_SIZE;step++){const index=(start+step)%HASH_SIZE;const value=hashSlots[index];if(value===null)return {index:-1,probes:step+1,start};if(value===key)return {index,probes:step+1,start};}
+  return {index:-1,probes:HASH_SIZE,start};
+}
+function hashSearchKey(){
+  const key=readHashKey();if(key===null)return;const result=findHashKey(key);renderHashTable(result.index,result.index);hashIndex.textContent=String(result.start);hashProbes.textContent=String(result.probes);
+  if(result.index>=0){hashStatus.textContent='Value found';hashLog.textContent=`Found ${key} at index ${result.index} after ${result.probes} probe(s).`;}else{hashStatus.textContent='Value not found';hashLog.textContent=`${key} is not in the table. Search stopped after ${result.probes} probe(s).`;}
+}
+function hashDeleteKey(){
+  const key=readHashKey();if(key===null)return;const result=findHashKey(key);hashIndex.textContent=String(result.start);hashProbes.textContent=String(result.probes);
+  if(result.index<0){renderHashTable();hashStatus.textContent='Value not found';hashLog.textContent=`Cannot delete ${key}: it is not in the table.`;return;}
+  hashSlots[result.index]='DELETED';renderHashTable(result.index);hashStatus.textContent='Delete successful';hashLog.textContent=`Deleted ${key} from index ${result.index}. A tombstone keeps later searches working across this slot.`;
+}
+document.getElementById('hashInsert').addEventListener('click',hashInsertKey);
+document.getElementById('hashSearch').addEventListener('click',hashSearchKey);
+document.getElementById('hashDelete').addEventListener('click',hashDeleteKey);
+document.getElementById('hashClear').addEventListener('click',()=>{hashSlots.fill(null);renderHashTable();hashIndex.textContent='—';hashProbes.textContent='—';hashStatus.textContent='Table cleared';hashLog.textContent='All slots are empty. Ready for new values.';});
+hashValue.addEventListener('keydown',event=>{if(event.key==='Enter')hashInsertKey();});
+renderHashTable();
