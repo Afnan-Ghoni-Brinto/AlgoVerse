@@ -157,3 +157,19 @@
 @media(max-width:620px){.practice-controls>*{flex:1}.practice-controls select{width:100%;min-width:0}.practice-score{margin-left:0}.practice-actions>*{flex:1}.practice-test{align-items:flex-start;flex-direction:column}}
 
 .practice-answer-heading{display:flex;flex-direction:column;gap:5px;color:#d5e0f0;font-size:10px;margin-bottom:10px}.practice-answer-heading small{font-size:9px;color:#8292aa}.practice-case-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px}.practice-case{display:flex;flex-direction:column;gap:8px;padding:10px;background:#0b1220;border:1px solid #283852;border-radius:6px;min-width:0}.practice-case span{display:flex;flex-direction:column;gap:5px}.practice-case span b{font-size:9px;color:#8debd5}.practice-case span small{font-size:9px;color:#a9b8cf;overflow-wrap:anywhere}.practice-case input{width:100%;min-width:0;padding:9px;background:#151f32;color:#eaf0ff;border:1px solid var(--line);border-radius:5px;font:10px var(--font)}@media(max-width:620px){.practice-case-inputs{grid-template-columns:1fr}}
+
+
+/* Big O Complexity Analyzer */
+.complexity-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1fr);gap:18px;padding:17px 18px;border-bottom:1px solid var(--line)}
+.complexity-controls label{display:flex;flex-direction:column;gap:9px;color:var(--muted);font-size:10px}
+.complexity-controls label b{color:var(--cyan);font:700 13px var(--display)}
+.complexity-controls select{padding:10px;background:#151f32;color:#eaf0ff;border:1px solid var(--line);border-radius:6px;font:11px var(--font)}
+.complexity-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:15px 18px}
+.complexity-summary div{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#0b1220;border:1px solid #283852;border-radius:6px;min-width:0}
+.complexity-summary span{font-size:8px;letter-spacing:1px;color:#91a3bd}.complexity-summary b{font:700 14px var(--display);color:var(--cyan);overflow-wrap:anywhere}
+.complexity-chart{display:grid;gap:12px;padding:17px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.complexity-bar-row{display:grid;grid-template-columns:105px minmax(0,1fr) 95px;align-items:center;gap:10px;font-size:10px;color:#c8d5e8}
+.complexity-bar-label{font-weight:700}.complexity-track{height:13px;background:#111b2b;border:1px solid #26364e;border-radius:20px;overflow:hidden}.complexity-fill{height:100%;min-width:3px;border-radius:20px;background:linear-gradient(90deg,#47c9d5,#9b8cff);transition:width .2s ease}.complexity-bar-value{text-align:right;color:#91a3bd;font-variant-numeric:tabular-nums}
+.complexity-bar-row.is-focused .complexity-bar-label{color:var(--cyan)}.complexity-bar-row.is-muted{opacity:.28}
+.complexity-table-wrap{overflow-x:auto;padding:14px 18px}.complexity-table{width:100%;border-collapse:collapse;min-width:570px;text-align:left;font-size:10px}.complexity-table th{color:#91a3bd;font-size:8px;letter-spacing:.8px;font-weight:600;padding:9px;border-bottom:1px solid var(--line)}.complexity-table td{padding:10px 9px;border-bottom:1px solid #ffffff0c;color:#b9c8dc}.complexity-table td:first-child{color:var(--cyan);font-weight:700;white-space:nowrap}.complexity-table tr.is-focused td{background:#47c9d510}.complexity-explainer{margin:0 18px 17px;padding:12px 14px;background:#171f31;border-left:2px solid #9b8cff;border-radius:5px;color:#aebdd2;font-size:10px;line-height:1.7}.complexity-explainer b{color:#e5ddff}
+@media(max-width:620px){.complexity-controls{grid-template-columns:1fr}.complexity-summary{grid-template-columns:1fr}.complexity-bar-row{grid-template-columns:83px minmax(0,1fr) 72px;gap:7px;font-size:9px}}

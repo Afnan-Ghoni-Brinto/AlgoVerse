@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -295,6 +295,23 @@
     <div class="practice-footer"><span>CHALLENGES COMPLETED</span><b id="practiceCompleted">0</b><span>·</span><span>Correct solutions earn 10 points each.</span></div>
   </div>
   <p class="disclaimer">Practice mode checks your final output against test cases. It does not execute arbitrary code, so you can focus on understanding the algorithm first.</p>
+</section>
+
+
+<section class="section wrap" id="complexityLab">
+  <div class="section-title"><div><div class="eyebrow">UNDERSTAND ALGORITHM EFFICIENCY</div><h2>Big O <span>Complexity Analyzer.</span></h2></div><p>Change the input size and compare how common time complexities grow. Learn what the notation tells you about algorithm efficiency.</p></div>
+  <div class="lab complexity-lab">
+    <div class="lab-head"><div><b><i></i> Complexity Analyzer</b><small> / Growth comparison</small></div><span class="lab-ready" id="complexityStatus" aria-live="polite">Ready to compare</span></div>
+    <div class="complexity-controls">
+      <label>Input size <b id="complexityNText">20</b><input id="complexityN" type="range" min="1" max="100" value="20"></label>
+      <label>Focus on a complexity<select id="complexityFocus"><option value="all">Compare all</option><option value="constant">O(1) · Constant</option><option value="logarithmic">O(log n) · Logarithmic</option><option value="linear">O(n) · Linear</option><option value="linearithmic">O(n log n) · Linearithmic</option><option value="quadratic">O(n²) · Quadratic</option><option value="exponential">O(2ⁿ) · Exponential</option></select></label>
+    </div>
+    <div class="complexity-summary"><div><span>INPUT SIZE (n)</span><b id="complexityNValue">20</b></div><div><span>FOCUSED GROWTH</span><b id="complexitySelected">All complexities</b></div><div><span>VISUAL SCALE</span><b>Logarithmic</b></div></div>
+    <div class="complexity-chart" id="complexityChart" aria-live="polite"></div>
+    <div class="complexity-table-wrap"><table class="complexity-table"><thead><tr><th>Notation</th><th>Name</th><th>Example operation count</th><th>Typical example</th></tr></thead><tbody id="complexityRows"></tbody></table></div>
+    <div class="complexity-explainer" id="complexityExplanation"><b>How to read this:</b> Big O describes how an algorithm's resource use grows as input size increases. These counts are simplified growth models, not exact runtime measurements.</div>
+  </div>
+  <p class="disclaimer">The operation counts are illustrative: O(1) = 1, O(log n) = log₂(n) + 1, O(n) = n, O(n log n) = n log₂(n), O(n²) = n², and O(2ⁿ) = 2ⁿ. The chart uses a logarithmic width scale so very large differences remain visible.</p>
 </section>
 
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>

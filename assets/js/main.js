@@ -1125,3 +1125,32 @@ renderHashTable();
   challenge.addEventListener('change',renderChallenge);difficulty.addEventListener('change',()=>{$('practiceLevel').textContent=difficulty.value.toUpperCase()+' CHALLENGE';status.textContent='Difficulty changed';});
   updateProgress();renderChallenge();
 })();
+
+
+// Big O Complexity Analyzer: illustrative growth models, not runtime benchmarks.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const slider=$('complexityN'),focus=$('complexityFocus'),chart=$('complexityChart');
+  if(!slider||!focus||!chart)return;
+  const models=[
+    {id:'constant',notation:'O(1)',name:'Constant',example:'Array index access',calc:n=>1,format:v=>'1'},
+    {id:'logarithmic',notation:'O(log n)',name:'Logarithmic',example:'Binary search',calc:n=>Math.log2(n)+1,format:v=>v.toFixed(1)},
+    {id:'linear',notation:'O(n)',name:'Linear',example:'Linear search',calc:n=>n,format:v=>Math.round(v).toLocaleString()},
+    {id:'linearithmic',notation:'O(n log n)',name:'Linearithmic',example:'Merge sort (typical)',calc:n=>n*Math.log2(n),format:v=>Math.round(v).toLocaleString()},
+    {id:'quadratic',notation:'O(n²)',name:'Quadratic',example:'Nested-loop comparison',calc:n=>n*n,format:v=>Math.round(v).toLocaleString()},
+    {id:'exponential',notation:'O(2ⁿ)',name:'Exponential',example:'Brute-force subsets',calc:n=>2**n,format:v=>v.toExponential(2)}
+  ];
+  const descriptions={constant:'Constant time stays approximately the same as the input grows. Example: accessing an array element by its index.',logarithmic:'Logarithmic growth increases slowly. Binary search halves the remaining search range at each step.',linear:'Linear growth increases in proportion to the input size. A simple linear search may inspect every element.',linearithmic:'Linearithmic growth combines processing each level with a logarithmic number of levels. Merge sort is a common example.',quadratic:'Quadratic growth often comes from two nested loops over the input. Doubling n can make the operation count about four times larger.',exponential:'Exponential growth can become enormous very quickly. Brute-force subset exploration is a common example.'};
+  function render(){
+    const n=Number(slider.value),selected=focus.value;
+    const values=models.map(m=>({...m,value:m.calc(n)}));
+    const maxLog=Math.max(...values.map(x=>Math.log10(x.value+1)));
+    $('complexityNText').textContent=n;$('complexityNValue').textContent=n;
+    $('complexitySelected').textContent=selected==='all'?'All complexities':models.find(m=>m.id===selected).notation;
+    chart.innerHTML=values.map(m=>{const width=Math.max(1,Math.log10(m.value+1)/maxLog*100);const muted=selected!=='all'&&selected!==m.id;return `<div class="complexity-bar-row ${selected===m.id?'is-focused':''} ${muted?'is-muted':''}"><span class="complexity-bar-label">${m.notation}</span><div class="complexity-track" role="img" aria-label="${m.notation}: ${m.format(m.value)} illustrative operations"><div class="complexity-fill" style="width:${width}%"></div></div><span class="complexity-bar-value">${m.format(m.value)}</span></div>`;}).join('');
+    $('complexityRows').innerHTML=values.map(m=>`<tr class="${selected===m.id?'is-focused':''}"><td>${m.notation}</td><td>${m.name}</td><td>${m.format(m.value)}</td><td>${m.example}</td></tr>`).join('');
+    $('complexityExplanation').innerHTML=selected==='all'?'<b>How to read this:</b> Big O describes how an algorithm’s resource use grows as input size increases. Compare the shapes, not just the current values. These are simplified operation-count models, not exact runtime measurements.':`<b>${models.find(m=>m.id===selected).notation} — ${models.find(m=>m.id===selected).name}:</b> ${descriptions[selected]} At n = ${n}, this model gives approximately ${models.find(m=>m.id===selected).format(models.find(m=>m.id===selected).calc(n))} operation(s).`;
+    $('complexityStatus').textContent=`Showing growth for n = ${n}`;
+  }
+  slider.addEventListener('input',render);focus.addEventListener('change',render);render();
+})();
