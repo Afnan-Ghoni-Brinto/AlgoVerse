@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -257,6 +257,26 @@
   </div>
   <div class="complexity-card"><div><span class="eyebrow">DATA STRUCTURE DETAILS</span><h3>Hashing &amp; collision handling</h3><p>A hash function maps a key to an array index. When that slot is occupied, linear probing checks the next slots until it finds the key or an empty position.</p></div><div class="complexity-values"><div><span>AVERAGE SEARCH</span><b>O(1)</b></div><div><span>WORST CASE</span><b>O(n)</b></div></div></div>
   <p class="disclaimer">Tip: Try inserting 10, 17, and 24. They all hash to index 3, so you can see linear probing resolve collisions. Deletion uses a tombstone so later searches still work.</p>
+</section>
+
+<section class="section wrap" id="heapLab">
+  <div class="section-title"><div><div class="eyebrow">INTERACTIVE DATA-STRUCTURE PLAYGROUND</div><h2>Explore <span>heaps.</span></h2></div><p>Build a Min Heap or Max Heap, insert values, remove the root, and watch the heap property stay valid.</p></div>
+  <div class="lab heap-lab">
+    <div class="lab-head"><div><b><i></i> Heap Lab</b><small> / Min &amp; Max Heap Visualizer</small></div><span class="lab-ready" id="heapStatus" aria-live="polite">Ready for operations</span></div>
+    <div class="heap-controls">
+      <label>Heap type<select id="heapType"><option value="min">Min Heap</option><option value="max">Max Heap</option></select></label>
+      <label>Value<input id="heapValue" type="number" min="-999" max="999" placeholder="e.g. 42"></label>
+      <button class="btn primary" id="heapInsert">＋ Insert</button>
+      <button class="tool-button" id="heapRemove">− Remove root</button>
+      <button class="tool-button" id="heapBuild">↻ Random heap</button>
+      <button class="tool-button" id="heapClear">Clear</button>
+    </div>
+    <div class="heap-summary"><div><span>ROOT VALUE</span><b id="heapRoot">—</b></div><div><span>ELEMENTS</span><b id="heapCount">0</b></div><div><span>ARRAY REPRESENTATION</span><b id="heapArray">[ ]</b></div></div>
+    <div class="heap-visual-wrap"><h4>HEAP TREE · parent and child relationships</h4><div class="heap-tree" id="heapTree"><p class="dp-placeholder">Insert values or generate a random heap to begin.</p></div></div>
+    <div class="heap-log" id="heapLog" aria-live="polite">A heap is a complete binary tree. In a Min Heap, the smallest value is at the root; in a Max Heap, the largest value is at the root.</div>
+  </div>
+  <div class="complexity-card"><div><span class="eyebrow">DATA STRUCTURE DETAILS</span><h3>Heap operations</h3><p>Insertion moves a new value upward (sift up). Removing the root moves the last value to the top, then restores the heap by moving it downward (sift down).</p></div><div class="complexity-values"><div><span>INSERT / REMOVE</span><b>O(log n)</b></div><div><span>PEEK ROOT</span><b>O(1)</b></div></div></div>
+  <p class="disclaimer">Tip: Try inserting 40, 15, 30, 8, and 22 in a Min Heap. Switch to Max Heap and observe how the root changes.</p>
 </section>
 
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>

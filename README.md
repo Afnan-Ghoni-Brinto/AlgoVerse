@@ -66,3 +66,7 @@ Trees, shortest-path algorithms, step-by-step code explanations, backend and sav
 - 0/1 Knapsack with selected-item reconstruction
 - Longest Common Subsequence (LCS) with sequence reconstruction
 - Input validation and DP table display
+
+## Heap Lab (v11)
+
+The Heap Lab adds an interactive Min Heap and Max Heap visualizer. You can insert integer values, remove the root, generate a random heap, clear the structure, and switch heap type. The tree view shows each node's array index. The visualizer uses an array-backed binary heap with sift-up and sift-down operations and is limited to 31 values for readability.

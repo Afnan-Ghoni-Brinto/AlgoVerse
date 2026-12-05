@@ -1064,3 +1064,30 @@ document.getElementById('hashDelete').addEventListener('click',hashDeleteKey);
 document.getElementById('hashClear').addEventListener('click',()=>{hashSlots.fill(null);renderHashTable();hashIndex.textContent='—';hashProbes.textContent='—';hashStatus.textContent='Table cleared';hashLog.textContent='All slots are empty. Ready for new values.';});
 hashValue.addEventListener('keydown',event=>{if(event.key==='Enter')hashInsertKey();});
 renderHashTable();
+
+// Heap Lab: array-backed binary heap with a tree view.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const type=$('heapType'), value=$('heapValue'), tree=$('heapTree');
+  const status=$('heapStatus'), root=$('heapRoot'), count=$('heapCount'), array=$('heapArray'), log=$('heapLog');
+  if(!type||!tree)return;
+  let heap=[];
+  const isHigher=(a,b)=>type.value==='min'?a<b:a>b;
+  function swap(i,j){[heap[i],heap[j]]=[heap[j],heap[i]];}
+  function siftUp(i){while(i>0){const p=Math.floor((i-1)/2);if(!isHigher(heap[i],heap[p]))break;swap(i,p);i=p;}}
+  function siftDown(i){while(true){let best=i,l=2*i+1,r=2*i+2;if(l<heap.length&&isHigher(heap[l],heap[best]))best=l;if(r<heap.length&&isHigher(heap[r],heap[best]))best=r;if(best===i)break;swap(i,best);i=best;}}
+  function render(){
+    root.textContent=heap.length?heap[0]:'—';count.textContent=String(heap.length);array.textContent=heap.length?'[ '+heap.join(', ')+' ]':'[ ]';
+    if(!heap.length){tree.innerHTML='<p class="dp-placeholder">The heap is empty. Insert a value or generate a random heap.</p>';return;}
+    const levels=Math.ceil(Math.log2(heap.length+1));let html='';
+    for(let d=0;d<levels;d++){const start=2**d-1,end=Math.min(2**(d+1)-1,heap.length);if(start>=heap.length)break;html+='<div class="heap-level">';for(let i=start;i<end;i++)html+=`<div class="heap-node ${i===0?'root':''}" title="Index ${i}">${heap[i]}<small>${i}</small></div>`;html+='</div>';}
+    tree.innerHTML=html;
+  }
+  function readValue(){const n=Number(value.value);if(value.value.trim()===''||!Number.isInteger(n)||n< -999||n>999){status.textContent='Enter an integer from -999 to 999';log.textContent='Please enter a valid whole number between -999 and 999.';return null;}return n;}
+  function insert(){const n=readValue();if(n===null)return;if(heap.length>=31){status.textContent='Heap is full';log.textContent='This visualizer is limited to 31 elements so the tree remains readable.';return;}heap.push(n);siftUp(heap.length-1);render();status.textContent='Insert successful';log.textContent=`Inserted ${n}. Sift up moved it until the ${type.value==='min'?'parent was smaller or equal':'parent was larger or equal'}.`;value.value='';}
+  function removeRoot(){if(!heap.length){status.textContent='Heap is empty';log.textContent='There is no root value to remove.';return;}const removed=heap[0];const last=heap.pop();if(heap.length){heap[0]=last;siftDown(0);}render();status.textContent='Root removed';log.textContent=`Removed root ${removed}. The last element moved to the root, then sift down restored the heap property.`;}
+  function buildRandom(){heap=[];for(let i=0;i<9;i++)heap.push(Math.floor(Math.random()*90)+10);for(let i=Math.floor(heap.length/2)-1;i>=0;i--)siftDown(i);render();status.textContent='Random heap generated';log.textContent=`Built a valid ${type.value==='min'?'Min':'Max'} Heap from nine random values using bottom-up heapify.`;}
+  $('heapInsert').addEventListener('click',insert);$('heapRemove').addEventListener('click',removeRoot);$('heapBuild').addEventListener('click',buildRandom);$('heapClear').addEventListener('click',()=>{heap=[];render();status.textContent='Heap cleared';log.textContent='All values removed. The heap is empty.';});
+  type.addEventListener('change',()=>{for(let i=Math.floor(heap.length/2)-1;i>=0;i--)siftDown(i);render();status.textContent='Heap type changed';log.textContent=`Rebuilt the values as a ${type.value==='min'?'Min':'Max'} Heap.`;});
+  value.addEventListener('keydown',e=>{if(e.key==='Enter')insert();});render();
+})();
