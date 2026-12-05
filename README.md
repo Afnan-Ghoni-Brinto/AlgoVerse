@@ -70,3 +70,8 @@ Trees, shortest-path algorithms, step-by-step code explanations, backend and sav
 ## Heap Lab (v11)
 
 The Heap Lab adds an interactive Min Heap and Max Heap visualizer. You can insert integer values, remove the root, generate a random heap, clear the structure, and switch heap type. The tree view shows each node's array index. The visualizer uses an array-backed binary heap with sift-up and sift-down operations and is limited to 31 values for readability.
+
+
+## Sorting & Searching Practice Arena
+
+The Practice Arena includes output-based challenges for sorting an array, binary search, linear search, and reversing an array. Each challenge asks the learner to enter an expected output for each of three test cases, then checks all answers. Correctly completing a challenge earns 10 points; score and completed challenges are saved in the browser when local storage is available. This beginner practice mode checks final outputs and does not execute user-submitted code.

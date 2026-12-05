@@ -1091,3 +1091,37 @@ renderHashTable();
   type.addEventListener('change',()=>{for(let i=Math.floor(heap.length/2)-1;i>=0;i--)siftDown(i);render();status.textContent='Heap type changed';log.textContent=`Rebuilt the values as a ${type.value==='min'?'Min':'Max'} Heap.`;});
   value.addEventListener('keydown',e=>{if(e.key==='Enter')insert();});render();
 })();
+
+
+// Practice Arena: output challenges checked against multiple built-in test cases.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const challenge=$('practiceChallenge');if(!challenge)return;
+  const difficulty=$('practiceDifficulty'),status=$('practiceStatus');
+  const scoreEl=$('practiceScore'),completedEl=$('practiceCompleted'),testsEl=$('practiceTests'),passedEl=$('practicePassed');
+  const bank={
+    bubble:{title:'Sort an array',description:'Return all numbers in ascending order. Think about repeatedly moving the largest unsorted value to the end.',hint:'Compare neighboring values and place smaller values before larger values. The final output is in ascending order.',cases:[{input:[5,2,8,1],output:'1,2,5,8'},{input:[9,4,4,2],output:'2,4,4,9'},{input:[-3,7,0],output:'-3,0,7'}]},
+    binary:{title:'Binary search index',description:'The input array is sorted. Return the zero-based index of the target, or -1 if it is absent.',hint:'Check the middle value. If it is too small, continue in the right half; if too large, continue in the left half.',cases:[{input:[2,4,7,10,13],target:10,output:'3'},{input:[1,3,5,7,9],target:1,output:'0'},{input:[2,4,6,8],target:5,output:'-1'}]},
+    linear:{title:'Linear search index',description:'Scan the array from left to right. Return the first index containing the target, or -1 if it is absent.',hint:'Start at index 0 and compare each value with the target. Stop at the first match.',cases:[{input:[8,3,6,3,9],target:3,output:'1'},{input:[4,6,8],target:8,output:'2'},{input:[5,7,9],target:2,output:'-1'}]},
+    reverse:{title:'Reverse an array',description:'Return the array values in reverse order.',hint:'The last element becomes the first, and the first becomes the last.',cases:[{input:[3,6,9,12],output:'12,9,6,3'},{input:[1,2],output:'2,1'},{input:[7],output:'7'}]}
+  };
+  let score=0,completed=new Set();
+  try{score=Number(localStorage.getItem('algoVersePracticeScore')||0);completed=new Set(JSON.parse(localStorage.getItem('algoVersePracticeCompleted')||'[]'));}catch(e){}
+  function updateProgress(){scoreEl.textContent=String(score);completedEl.textContent=String(completed.size);}
+  function normalize(s){return s.trim().replace(/\s+/g,'').replace(/,+$/,'');}
+  function renderChallenge(){const c=bank[challenge.value];$('practiceTitle').textContent=c.title;$('practiceDescription').textContent=c.description;$('practiceLevel').textContent=difficulty.value.toUpperCase()+' CHALLENGE';$('practiceHint').hidden=true;$('practiceHint').textContent='Hint: '+c.hint;
+    $('practiceCaseInputs').innerHTML=c.cases.map((t,i)=>`<label class="practice-case"><span><b>Test ${i+1}</b><small>${JSON.stringify(t.input)}${t.target!==undefined?' · target: '+t.target:''}</small></span><input type="text" data-case="${i}" placeholder="Expected output" autocomplete="off"></label>`).join('');
+    testsEl.innerHTML='<p class="dp-placeholder">Enter an output for each case, then run the tests.</p>';passedEl.textContent='0 / 3 passed';status.textContent='Ready for your answers';
+  }
+  function check(){const c=bank[challenge.value],inputs=[...$('practiceCaseInputs').querySelectorAll('input[data-case]')];if(inputs.some(i=>!i.value.trim())){status.textContent='Complete all three answers first';const first=inputs.find(i=>!i.value.trim());if(first)first.focus();return;}
+    let passed=0;const rows=c.cases.map((t,i)=>{const ok=normalize(inputs[i].value)===normalize(t.output);if(ok)passed++;return `<div class="practice-test ${ok?'pass':'fail'}"><span>Test ${i+1}: ${JSON.stringify(t.input)}${t.target!==undefined?' · target '+t.target:''}</span><b>${ok?'✓ PASSED':'✕ NOT PASSED'}</b></div>`;});
+    testsEl.innerHTML=rows.join('');passedEl.textContent=passed+' / '+c.cases.length+' passed';
+    if(passed===c.cases.length){status.textContent='All test cases passed!';if(!completed.has(challenge.value)){completed.add(challenge.value);score+=10;try{localStorage.setItem('algoVersePracticeScore',String(score));localStorage.setItem('algoVersePracticeCompleted',JSON.stringify([...completed]));}catch(e){}updateProgress();}}
+    else status.textContent=passed+' test case(s) passed — review your answers';
+  }
+  $('practiceCheck').addEventListener('click',check);
+  $('practiceHintButton').addEventListener('click',()=>{$('practiceHint').hidden=false;});
+  $('practiceNext').addEventListener('click',()=>{const keys=Object.keys(bank),i=keys.indexOf(challenge.value);challenge.value=keys[(i+1)%keys.length];renderChallenge();});
+  challenge.addEventListener('change',renderChallenge);difficulty.addEventListener('change',()=>{$('practiceLevel').textContent=difficulty.value.toUpperCase()+' CHALLENGE';status.textContent='Difficulty changed';});
+  updateProgress();renderChallenge();
+})();

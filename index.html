@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -277,6 +277,24 @@
   </div>
   <div class="complexity-card"><div><span class="eyebrow">DATA STRUCTURE DETAILS</span><h3>Heap operations</h3><p>Insertion moves a new value upward (sift up). Removing the root moves the last value to the top, then restores the heap by moving it downward (sift down).</p></div><div class="complexity-values"><div><span>INSERT / REMOVE</span><b>O(log n)</b></div><div><span>PEEK ROOT</span><b>O(1)</b></div></div></div>
   <p class="disclaimer">Tip: Try inserting 40, 15, 30, 8, and 22 in a Min Heap. Switch to Max Heap and observe how the root changes.</p>
+</section>
+
+
+<section class="section wrap" id="practiceLab">
+  <div class="section-title"><div><div class="eyebrow">TEST YOUR UNDERSTANDING</div><h2>Practice <span>Arena.</span></h2></div><p>Solve small algorithm challenges, run the built-in test cases, and track your progress. No code execution is required in this beginner-friendly practice mode.</p></div>
+  <div class="lab practice-lab">
+    <div class="lab-head"><div><b><i></i> Practice Arena</b><small> / Sorting &amp; Searching Challenges</small></div><span class="lab-ready" id="practiceStatus" aria-live="polite">Choose a challenge</span></div>
+    <div class="practice-controls">
+      <label>Challenge<select id="practiceChallenge"><option value="bubble">Sort an array</option><option value="binary">Binary search</option><option value="linear">Linear search</option><option value="reverse">Reverse an array</option></select></label>
+      <label>Difficulty<select id="practiceDifficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+      <div class="practice-score"><span>YOUR SCORE</span><b id="practiceScore">0</b></div>
+    </div>
+    <div class="practice-prompt"><span class="eyebrow" id="practiceLevel">BEGINNER CHALLENGE</span><h3 id="practiceTitle">Sort an array</h3><p id="practiceDescription">Return the numbers in ascending order.</p><div class="practice-example" id="practiceExample">Input: [5, 2, 8, 1]</div><p class="practice-hint" id="practiceHint" hidden></p></div>
+    <div class="practice-answer"><div class="practice-answer-heading"><b>Your answers</b><small>Enter the expected output for each test case.</small></div><div id="practiceCaseInputs" class="practice-case-inputs"></div><div class="practice-actions"><button class="btn primary" id="practiceCheck">Run test cases →</button><button class="tool-button" id="practiceHintButton">Show hint</button><button class="tool-button" id="practiceNext">Next challenge ↗</button></div></div>
+    <div class="practice-results"><div class="practice-result-head"><b>Test case results</b><span id="practicePassed">0 / 3 passed</span></div><div id="practiceTests" class="practice-tests"><p class="dp-placeholder">Submit an answer to run the test cases.</p></div></div>
+    <div class="practice-footer"><span>CHALLENGES COMPLETED</span><b id="practiceCompleted">0</b><span>·</span><span>Correct solutions earn 10 points each.</span></div>
+  </div>
+  <p class="disclaimer">Practice mode checks your final output against test cases. It does not execute arbitrary code, so you can focus on understanding the algorithm first.</p>
 </section>
 
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
