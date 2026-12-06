@@ -1197,3 +1197,86 @@ renderHashTable();
   $('quizNext').addEventListener('click',()=>{if(!locked)return;if(index<pool.length-1){index++;render();}else{$('quizPrompt').textContent='Session complete!';$('quizCategory').textContent='YOUR RESULT';$('quizCounter').textContent=`${correct} / ${answered} CORRECT`;$('quizOptions').innerHTML='';$('quizFeedback').textContent=`You answered ${correct} out of ${answered} questions correctly. Change a filter or reset to practise again.`;$('quizNext').disabled=true;$('quizStatus').textContent='Session finished';}});
   $('quizReset').addEventListener('click',reset);topic.addEventListener('change',reset);difficulty.addEventListener('change',reset);reset();
 })();
+
+
+/* Code Explanation Studio */
+(() => {
+  const $ = id => document.getElementById(id);
+  const algorithm = $('studioAlgorithm');
+  if (!algorithm) return;
+
+  const definitions = {
+    bubble: {
+      name: 'BUBBLE SORT', time: 'O(n²)', space: 'O(1)',
+      code: ['for i = 0 to n - 1','  for j = 0 to n - i - 2','    if A[j] > A[j + 1]','      swap A[j], A[j + 1]','return A'],
+      build() {
+        const a = [5, 3, 4, 1], steps = [];
+        steps.push({line:1,a:[...a],active:[],done:[],ex:'Start with the unsorted array. The outer loop controls how many passes are made.'});
+        for(let i=0;i<a.length-1;i++){
+          for(let j=0;j<a.length-i-1;j++){
+            steps.push({line:2,a:[...a],active:[j,j+1],done:[],ex:`Compare adjacent values ${a[j]} and ${a[j+1]}.`});
+            if(a[j]>a[j+1]){
+              steps.push({line:3,a:[...a],active:[j,j+1],done:[],ex:`${a[j]} is greater than ${a[j+1]}, so these values must swap.`});
+              [a[j],a[j+1]]=[a[j+1],a[j]];
+              steps.push({line:4,a:[...a],active:[j,j+1],done:[],ex:`Swap complete. The array is now ${a.join(', ')}.`});
+            } else {
+              steps.push({line:3,a:[...a],active:[j,j+1],done:[],ex:`${a[j]} is not greater than ${a[j+1]}, so no swap is needed.`});
+            }
+          }
+          steps.push({line:2,a:[...a],active:[],done:Array.from({length:i+1},(_,k)=>a.length-1-k),ex:`Pass ${i+1} is complete. The largest remaining value has reached its final position.`});
+        }
+        steps.push({line:5,a:[...a],active:[],done:[0,1,2,3],ex:`The array is sorted: ${a.join(', ')}. Bubble Sort is complete.`});
+        return steps;
+      }
+    },
+    binary: {
+      name: 'BINARY SEARCH', time: 'O(log n)', space: 'O(1)',
+      code: ['low = 0; high = n - 1','while low <= high','  mid = floor((low + high) / 2)','  if A[mid] == target: return mid','  if A[mid] < target: low = mid + 1','  else: high = mid - 1','return not found'],
+      build() {
+        const a=[2,4,6,8,10,12],target=8,steps=[];let low=0,high=a.length-1;
+        steps.push({line:1,a:[...a],active:[],done:[],ex:`Search for ${target} in a sorted array. Set low to the first index and high to the last index.`});
+        while(low<=high){const mid=Math.floor((low+high)/2);steps.push({line:3,a:[...a],active:[mid],done:[],ex:`Calculate the middle index: floor((${low} + ${high}) / 2) = ${mid}. The middle value is ${a[mid]}.`});
+          if(a[mid]===target){steps.push({line:4,a:[...a],active:[mid],done:[mid],ex:`The middle value equals ${target}. The target is found at index ${mid}.`});break;}
+          if(a[mid]<target){steps.push({line:5,a:[...a],active:[mid],done:[],ex:`${a[mid]} is smaller than ${target}. Ignore the left half and move low to ${mid+1}.`});low=mid+1;}
+          else{steps.push({line:6,a:[...a],active:[mid],done:[],ex:`${a[mid]} is greater than ${target}. Ignore the right half and move high to ${mid-1}.`});high=mid-1;}
+        }
+        steps.push({line:7,a:[...a],active:[3],done:[3],ex:`Search finished. Binary Search found ${target} at index 3. It works because the array is sorted.`});return steps;
+      }
+    },
+    bfs: {
+      name: 'BREADTH-FIRST SEARCH', time: 'O(V + E)', space: 'O(V)',
+      code: ['create an empty queue Q','mark start as visited; enqueue it','while Q is not empty','  node = dequeue Q','  for each unvisited neighbor','    mark visited; enqueue neighbor'],
+      build() {
+        const graph={A:['B','C'],B:['A','D','E'],C:['A','F'],D:['B'],E:['B','F'],F:['C','E']};
+        const q=['A'],seen=new Set(['A']),order=[],steps=[];
+        steps.push({line:1,a:[...order],queue:[...q],active:['A'],ex:'Create an empty queue. BFS uses a queue to visit nodes in first-in, first-out order.'});
+        steps.push({line:2,a:[...order],queue:[...q],active:['A'],ex:'Mark starting node A as visited and add it to the queue.'});
+        while(q.length){steps.push({line:3,a:[...order],queue:[...q],active:[],ex:'The queue is not empty, so continue the traversal.'});const node=q.shift();order.push(node);steps.push({line:4,a:[...order],queue:[...q],active:[node],ex:`Remove ${node} from the front of the queue and visit it.`});
+          for(const neighbor of graph[node]){if(!seen.has(neighbor)){seen.add(neighbor);q.push(neighbor);steps.push({line:6,a:[...order],queue:[...q],active:[neighbor],ex:`${neighbor} is an unvisited neighbor of ${node}. Mark it visited and add it to the queue.`});}}
+          steps.push({line:5,a:[...order],queue:[...q],active:[node],ex:`Check the neighbors of ${node}. Already visited nodes are skipped.`});
+        }
+        steps.push({line:3,a:[...order],queue:[],active:[],ex:`The queue is empty. BFS is complete. Visit order: ${order.join(' → ')}.`});return steps;
+      }
+    }
+  };
+  let steps=[],index=0;
+  function render(){
+    const item=steps[index],def=definitions[algorithm.value];
+    $('studioCodeName').textContent=def.name;$('studioTime').textContent=def.time;$('studioSpace').textContent=def.space;
+    $('studioCode').innerHTML=def.code.map((line,i)=>`<span class="studio-line ${i+1===item.line?'active':''}">${String(i+1).padStart(2,'0')}  ${line.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>`).join('');
+    const visual=$('studioVisual');
+    if(algorithm.value==='bfs'){
+      const nodes=['A','B','C','D','E','F'];visual.innerHTML=nodes.map(n=>`<span class="studio-value ${item.active.includes(n)?'active':''} ${item.a.includes(n)?'done':''}">${n}</span>`).join('')+`<div class="studio-visual-note">Visited: ${item.a.join(' → ')||'None'}<br>Queue: ${item.queue.join(' → ')||'Empty'}</div>`;
+    } else {
+      visual.innerHTML=item.a.map((v,i)=>`<span class="studio-value ${item.active.includes(i)?'active':''} ${item.done.includes(i)?'done':''}">${v}</span>`).join('')+`<div class="studio-visual-note">${algorithm.value==='binary'?'Target: 8 · Indexes: 0–5':'Array values · Highlighted cells are being compared or updated'}</div>`;
+    }
+    $('studioExplanation').textContent=item.ex;$('studioStepCount').textContent=`STEP ${index+1}`;$('studioProgressText').textContent=`Step ${index+1} of ${steps.length}`;
+    const pct=Math.round((index+1)/steps.length*100);$('studioProgressPercent').textContent=pct+'%';$('studioProgressFill').style.width=pct+'%';
+    $('studioPrev').disabled=index===0;$('studioNext').disabled=index===steps.length-1;$('studioStatus').textContent=index===steps.length-1?'Walkthrough complete':'Step-by-step mode';$('studioNext').textContent=index===steps.length-1?'Completed':'Next Step →';
+  }
+  function load(){steps=definitions[algorithm.value].build();index=0;render();}
+  $('studioPrev').addEventListener('click',()=>{if(index>0){index--;render();}});
+  $('studioNext').addEventListener('click',()=>{if(index<steps.length-1){index++;render();}});
+  $('studioReset').addEventListener('click',()=>{index=0;render();});
+  algorithm.addEventListener('change',load);load();
+})();

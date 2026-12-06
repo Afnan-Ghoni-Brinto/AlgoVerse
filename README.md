@@ -83,3 +83,9 @@ The Practice Arena includes output-based challenges for sorting an array, binary
 - Session score, answered count, and progress indicator.
 - Quick-revision notes for six core topic groups.
 - Quiz progress is session-only; it resets when the page is refreshed.
+
+## Code Explanation Studio (v15)
+
+The Code Explanation Studio adds guided pseudocode walkthroughs for Bubble Sort, Binary Search, and Breadth-First Search (BFS). Choose an algorithm, move backward or forward through its steps, and inspect the highlighted pseudocode, current data state, and plain-language explanation. Each walkthrough also displays its time and space complexity.
+
+This is an educational pseudocode walkthrough, not a compiler or code execution environment.

@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -335,6 +335,26 @@
     <article><b>Big O</b><p>Big O describes how resource use grows with input size. It is an asymptotic growth description, not a stopwatch measurement.</p></article>
     <article><b>Recursion & DP</b><p>Recursion solves a problem through smaller calls and needs a base case. Dynamic Programming reuses results of overlapping subproblems.</p></article>
   </div></div>
+</section>
+
+
+<section class="section wrap" id="codeStudio">
+  <div class="section-title"><div><div class="eyebrow">FOLLOW THE LOGIC LINE BY LINE</div><h2>Code Explanation <span>Studio.</span></h2></div><p>Choose an algorithm and walk through its pseudocode one step at a time. Watch the data change and understand why each operation happens.</p></div>
+  <div class="lab code-studio">
+    <div class="lab-head"><div><b><i></i> Step-by-step walkthrough</b><small> / Algorithm explorer</small></div><span class="lab-ready" id="studioStatus" aria-live="polite">Ready to explore</span></div>
+    <div class="studio-controls">
+      <label>Choose an algorithm<select id="studioAlgorithm"><option value="bubble">Bubble Sort</option><option value="binary">Binary Search</option><option value="bfs">Breadth-First Search (BFS)</option></select></label>
+      <div class="studio-complexity"><span>TIME COMPLEXITY</span><b id="studioTime">O(n²)</b></div>
+      <div class="studio-complexity"><span>SPACE COMPLEXITY</span><b id="studioSpace">O(1)</b></div>
+    </div>
+    <div class="studio-workspace">
+      <div class="studio-code-panel"><div class="studio-panel-title">PSEUDOCODE <span id="studioCodeName">BUBBLE SORT</span></div><pre id="studioCode" class="studio-code"></pre></div>
+      <div class="studio-state-panel"><div class="studio-panel-title">CURRENT DATA STATE <span id="studioStepCount">STEP 1</span></div><div id="studioVisual" class="studio-visual" aria-live="polite"></div><div class="studio-explanation" id="studioExplanation">Press Next Step to begin.</div></div>
+    </div>
+    <div class="studio-progress"><div><span id="studioProgressText">Step 1 of 1</span><b id="studioProgressPercent">0%</b></div><div class="studio-progress-track"><span id="studioProgressFill"></span></div></div>
+    <div class="studio-actions"><button class="btn secondary" id="studioPrev" disabled>← Previous</button><button class="btn primary" id="studioNext">Next Step →</button><button class="tool-button" id="studioReset">Restart</button></div>
+  </div>
+  <p class="disclaimer">This studio uses short pseudocode examples to teach the algorithm's logic. It is a guided walkthrough, not a compiler or code execution environment.</p>
 </section>
 
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
