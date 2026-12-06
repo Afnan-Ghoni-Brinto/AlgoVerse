@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -312,6 +312,29 @@
     <div class="complexity-explainer" id="complexityExplanation"><b>How to read this:</b> Big O describes how an algorithm's resource use grows as input size increases. These counts are simplified growth models, not exact runtime measurements.</div>
   </div>
   <p class="disclaimer">The operation counts are illustrative: O(1) = 1, O(log n) = log₂(n) + 1, O(n) = n, O(n log n) = n log₂(n), O(n²) = n², and O(2ⁿ) = 2ⁿ. The chart uses a logarithmic width scale so very large differences remain visible.</p>
+</section>
+
+
+<section class="section wrap" id="quizLab">
+  <div class="section-title"><div><div class="eyebrow">CHECK WHAT YOU UNDERSTAND</div><h2>Algorithm Quiz <span>& Knowledge Center.</span></h2></div><p>Test your understanding with short multiple-choice questions, then review concise notes for the core ideas.</p></div>
+  <div class="lab quiz-lab">
+    <div class="lab-head"><div><b><i></i> Knowledge Check</b><small> / Multiple-choice practice</small></div><span class="lab-ready" id="quizStatus" aria-live="polite">Choose an answer</span></div>
+    <div class="quiz-controls">
+      <label>Topic<select id="quizTopic"><option value="all">All topics</option><option value="sorting">Sorting</option><option value="searching">Searching</option><option value="graphs">Graphs</option><option value="structures">Data structures</option><option value="complexity">Big O</option><option value="recursion">Recursion & DP</option></select></label>
+      <label>Difficulty<select id="quizDifficulty"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
+      <div class="quiz-score"><span>SESSION SCORE</span><b id="quizScore">0 / 0</b></div>
+    </div>
+    <div class="quiz-question"><div class="quiz-meta"><span id="quizCategory">SORTING · BEGINNER</span><span id="quizCounter">QUESTION 1</span></div><h3 id="quizPrompt">Which sorting algorithm repeatedly compares adjacent elements?</h3><div class="quiz-options" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite">Select an option to check your understanding.</div><div class="quiz-actions"><button class="btn primary" id="quizNext" disabled>Next question →</button><button class="tool-button" id="quizReset">Reset session</button></div></div>
+    <div class="quiz-progress"><div><span>SESSION PROGRESS</span><b id="quizProgressText">0 answered</b></div><div class="quiz-progress-track"><span id="quizProgressFill"></span></div></div>
+  </div>
+  <div class="knowledge-panel"><div class="knowledge-heading"><div><div class="eyebrow">QUICK REVISION</div><h3>Core concepts at a glance</h3></div><span>STUDY NOTES</span></div><div class="knowledge-grid">
+    <article><b>Sorting</b><p>Sorting arranges values in a chosen order. Bubble Sort compares adjacent values; Merge Sort divides the array, sorts parts, then merges them.</p></article>
+    <article><b>Searching</b><p>Linear Search checks items one by one. Binary Search needs sorted data and halves the remaining search range each step.</p></article>
+    <article><b>Graphs</b><p>BFS explores a graph level by level, commonly with a queue. DFS follows a path deeply before backtracking, commonly with a stack or recursion.</p></article>
+    <article><b>Data structures</b><p>A stack follows LIFO (last in, first out). A queue follows FIFO (first in, first out). A hash table maps keys to indexes using a hash function.</p></article>
+    <article><b>Big O</b><p>Big O describes how resource use grows with input size. It is an asymptotic growth description, not a stopwatch measurement.</p></article>
+    <article><b>Recursion & DP</b><p>Recursion solves a problem through smaller calls and needs a base case. Dynamic Programming reuses results of overlapping subproblems.</p></article>
+  </div></div>
 </section>
 
 <section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>

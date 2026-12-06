@@ -75,3 +75,11 @@ The Heap Lab adds an interactive Min Heap and Max Heap visualizer. You can inser
 ## Sorting & Searching Practice Arena
 
 The Practice Arena includes output-based challenges for sorting an array, binary search, linear search, and reversing an array. Each challenge asks the learner to enter an expected output for each of three test cases, then checks all answers. Correctly completing a challenge earns 10 points; score and completed challenges are saved in the browser when local storage is available. This beginner practice mode checks final outputs and does not execute user-submitted code.
+
+## Algorithm Quiz & Knowledge Center (v14)
+- 18 multiple-choice questions across sorting, searching, graphs, data structures, Big O, recursion, and dynamic programming.
+- Filter questions by topic and Beginner, Intermediate, or Advanced difficulty.
+- Instant correct/incorrect feedback with short explanations.
+- Session score, answered count, and progress indicator.
+- Quick-revision notes for six core topic groups.
+- Quiz progress is session-only; it resets when the page is refreshed.

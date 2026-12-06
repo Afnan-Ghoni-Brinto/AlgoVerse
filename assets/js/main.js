@@ -1154,3 +1154,46 @@ renderHashTable();
   }
   slider.addEventListener('input',render);focus.addEventListener('change',render);render();
 })();
+
+// Algorithm Quiz & Knowledge Center (v14)
+(()=>{
+  const $=id=>document.getElementById(id);
+  const topic=$('quizTopic'),difficulty=$('quizDifficulty'),options=$('quizOptions');
+  if(!topic||!difficulty||!options)return;
+  const questions=[
+    {t:'sorting',d:'Beginner',q:'Which algorithm repeatedly compares adjacent elements?',o:['Bubble Sort','Binary Search','BFS','Dijkstra'],a:0,e:'Bubble Sort compares adjacent elements and swaps them when they are in the wrong order.'},
+    {t:'sorting',d:'Beginner',q:'What is the main goal of a sorting algorithm?',o:['Find a path','Arrange values in an order','Remove duplicates only','Count graph nodes'],a:1,e:'Sorting arranges values according to an order, such as ascending or descending.'},
+    {t:'searching',d:'Beginner',q:'Which search method checks items one by one?',o:['Binary Search','DFS','Linear Search','Merge Sort'],a:2,e:'Linear Search checks each item until it finds the target or reaches the end.'},
+    {t:'structures',d:'Beginner',q:'Which principle does a stack follow?',o:['FIFO','LIFO','Sorted order','Random order'],a:1,e:'A stack follows Last In, First Out: the most recently added item is removed first.'},
+    {t:'graphs',d:'Beginner',q:'Which data structure is commonly used by BFS?',o:['Queue','Heap','Hash table','Binary search tree'],a:0,e:'BFS uses a queue to process discovered nodes in level order.'},
+    {t:'complexity',d:'Beginner',q:'What does O(1) describe?',o:['Linear growth','Quadratic growth','Constant growth','Exponential growth'],a:2,e:'O(1) means the operation count stays constant as input size grows.'},
+    {t:'searching',d:'Intermediate',q:'What condition does standard Binary Search require?',o:['The array must be sorted','The array must contain unique values','The array must have even length','The array must be reversed'],a:0,e:'Binary Search eliminates half of the remaining range each step, which relies on sorted order.'},
+    {t:'sorting',d:'Intermediate',q:'What is the typical time complexity of Merge Sort?',o:['O(n²)','O(n log n)','O(1)','O(2ⁿ)'],a:1,e:'Merge Sort divides the input into halves and merges sorted results, giving O(n log n) time.'},
+    {t:'graphs',d:'Intermediate',q:'How does DFS explore a graph?',o:['Only by shortest distance','Level by level','It follows a path deeply before backtracking','It sorts all vertices'],a:2,e:'Depth-First Search explores as far as possible along a path before backtracking.'},
+    {t:'structures',d:'Intermediate',q:'In a min heap, where is the smallest value stored?',o:['At a leaf','At the root','At the last array index','Anywhere'],a:1,e:'A min heap maintains the property that each parent is no greater than its children, so the minimum is at the root.'},
+    {t:'recursion',d:'Intermediate',q:'Why does a recursive function need a base case?',o:['To sort its input','To stop the recursive calls','To increase memory','To create a loop'],a:1,e:'A base case provides a stopping condition so recursive calls can finish.'},
+    {t:'complexity',d:'Intermediate',q:'Which complexity is commonly associated with two nested loops over n items?',o:['O(1)','O(log n)','O(n²)','O(n log n)'],a:2,e:'Two loops that each run about n times can perform about n × n operations.'},
+    {t:'sorting',d:'Advanced',q:'What is the worst-case time complexity of Quick Sort with consistently poor pivots?',o:['O(n log n)','O(n²)','O(log n)','O(1)'],a:1,e:'If each partition leaves one side with almost all elements, the recursion becomes highly unbalanced and can take O(n²).'},
+    {t:'structures',d:'Advanced',q:'What is a tombstone used for in open-addressed hash tables?',o:['To mark a deleted slot without breaking probe sequences','To store the largest key','To resize the table','To sort the keys'],a:0,e:'A tombstone records a deleted slot while allowing searches to continue along the probing sequence.'},
+    {t:'graphs',d:'Advanced',q:'What does Dijkstra’s algorithm compute when edge weights are non-negative?',o:['A minimum spanning tree','Shortest path distances from a source','A topological ordering','All simple cycles'],a:1,e:'Dijkstra computes shortest-path distances from a source when edge weights are non-negative.'},
+    {t:'recursion',d:'Advanced',q:'What is the key idea of dynamic programming?',o:['Repeat every calculation','Store and reuse subproblem results','Always use recursion only','Avoid arrays'],a:1,e:'Dynamic Programming avoids repeated work by storing results of overlapping subproblems.'},
+    {t:'searching',d:'Advanced',q:'What is the time complexity of Binary Search on a sorted array?',o:['O(n²)','O(n)','O(log n)','O(2ⁿ)'],a:2,e:'Each comparison roughly halves the remaining search range, producing logarithmic time.'},
+    {t:'complexity',d:'Advanced',q:'Which statement about Big O is most accurate?',o:['It gives exact milliseconds','It describes asymptotic growth','It measures code length','It is only used for memory'],a:1,e:'Big O describes an upper-bound style growth rate as input size increases; it does not give exact runtime.'}
+  ];
+  const names={sorting:'SORTING',searching:'SEARCHING',graphs:'GRAPHS',structures:'DATA STRUCTURES',complexity:'BIG O',recursion:'RECURSION & DP'};
+  let pool=[],index=0,answered=0,correct=0,locked=false,current=null;
+  function filtered(){return questions.filter(q=>(topic.value==='all'||q.t===topic.value)&&(difficulty.value==='all'||q.d===difficulty.value));}
+  function updateScore(){ $('quizScore').textContent=`${correct} / ${answered}`;$('quizProgressText').textContent=`${answered} answered · ${correct} correct`;$('quizProgressFill').style.width=(pool.length?answered/pool.length*100:0)+'%'; }
+  function render(){
+    if(!pool.length){$('quizPrompt').textContent='No questions match these filters.';$('quizCategory').textContent='CHANGE YOUR FILTERS';$('quizCounter').textContent='0 QUESTIONS';options.innerHTML='';$('quizFeedback').textContent='Choose another topic or difficulty to continue.';$('quizNext').disabled=true;return;}
+    current=pool[index];locked=false;$('quizCategory').textContent=`${names[current.t]} · ${current.d.toUpperCase()}`;$('quizCounter').textContent=`QUESTION ${index+1} OF ${pool.length}`;$('quizPrompt').textContent=current.q;
+    options.innerHTML=current.o.map((v,i)=>`<button class="quiz-option" type="button" data-choice="${i}"><span>${String.fromCharCode(65+i)}</span>${v}</button>`).join('');
+    $('quizFeedback').textContent='Select an option to check your understanding.';$('quizFeedback').className='quiz-feedback';$('quizNext').disabled=true;$('quizNext').textContent=index===pool.length-1?'Finish session':'Next question →';
+    options.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.choice))));
+    $('quizStatus').textContent='Choose an answer';updateScore();
+  }
+  function choose(choice){if(locked)return;locked=true;answered++;const ok=choice===current.a;if(ok)correct++;options.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===current.a)b.classList.add('correct');if(i===choice&&!ok)b.classList.add('incorrect');});$('quizFeedback').textContent=(ok?'Correct! ':'Not quite. ')+current.e;$('quizFeedback').classList.add(ok?'is-correct':'is-wrong');$('quizStatus').textContent=ok?'Answer correct':'Review the explanation';$('quizNext').disabled=false;updateScore();}
+  function reset(){pool=filtered();index=0;answered=0;correct=0;render();}
+  $('quizNext').addEventListener('click',()=>{if(!locked)return;if(index<pool.length-1){index++;render();}else{$('quizPrompt').textContent='Session complete!';$('quizCategory').textContent='YOUR RESULT';$('quizCounter').textContent=`${correct} / ${answered} CORRECT`;$('quizOptions').innerHTML='';$('quizFeedback').textContent=`You answered ${correct} out of ${answered} questions correctly. Change a filter or reset to practise again.`;$('quizNext').disabled=true;$('quizStatus').textContent='Session finished';}});
+  $('quizReset').addEventListener('click',reset);topic.addEventListener('change',reset);difficulty.addEventListener('change',reset);reset();
+})();
