@@ -89,3 +89,7 @@ The Practice Arena includes output-based challenges for sorting an array, binary
 The Code Explanation Studio adds guided pseudocode walkthroughs for Bubble Sort, Binary Search, and Breadth-First Search (BFS). Choose an algorithm, move backward or forward through its steps, and inspect the highlighted pseudocode, current data state, and plain-language explanation. Each walkthrough also displays its time and space complexity.
 
 This is an educational pseudocode walkthrough, not a compiler or code execution environment.
+
+- Algorithm Playground with custom integer arrays for Bubble Sort, Selection Sort and Linear Search
+- Custom undirected graph input with BFS and DFS traversal
+- Input validation, comparison counts, search results and traversal order

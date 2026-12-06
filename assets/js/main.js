@@ -1280,3 +1280,45 @@ renderHashTable();
   $('studioReset').addEventListener('click',()=>{index=0;render();});
   algorithm.addEventListener('change',load);load();
 })();
+
+
+// Algorithm Playground v16: custom array and graph experiments.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const operation=$('playArrayOperation');
+  if(!operation)return;
+  operation.addEventListener('change',()=>{$('playTargetWrap').hidden=operation.value!=='linear';});
+  $('playArrayRun').addEventListener('click',()=>{
+    const raw=$('playArrayInput').value.trim();
+    const values=raw.split(',').map(v=>v.trim());
+    if(!raw||values.length>20||values.some(v=>v===''||!/^[-+]?\d+$/.test(v))){$('playArrayStatus').textContent='Enter 1–20 valid integers';return;}
+    let arr=values.map(Number);if(arr.some(n=>!Number.isSafeInteger(n))){$('playArrayStatus').textContent='Use safe integers only';return;}
+    const original=arr.slice();let comparisons=0,result='Completed',highlight=-1;
+    if(operation.value==='bubble'){
+      for(let i=0;i<arr.length-1;i++)for(let j=0;j<arr.length-1-i;j++){comparisons++;if(arr[j]>arr[j+1]){const t=arr[j];arr[j]=arr[j+1];arr[j+1]=t;}}
+      result='Sorted ascending';
+    }else if(operation.value==='selection'){
+      for(let i=0;i<arr.length-1;i++){let min=i;for(let j=i+1;j<arr.length;j++){comparisons++;if(arr[j]<arr[min])min=j;}if(min!==i){const t=arr[i];arr[i]=arr[min];arr[min]=t;}}
+      result='Sorted ascending';
+    }else{
+      const target=Number($('playTarget').value);if($('playTarget').value.trim()===''||!Number.isSafeInteger(target)){$('playArrayStatus').textContent='Enter a valid integer target';return;}
+      highlight=arr.indexOf(target);comparisons=highlight<0?arr.length:highlight+1;result=highlight<0?'Target not found':`Found at index ${highlight}`;
+    }
+    $('playArrayVisual').innerHTML=arr.map((v,i)=>`<span class="play-array-cell ${operation.value==='linear'&&i===highlight?'found':''}">${v}</span>`).join('');
+    $('playComparisons').textContent=comparisons;$('playArrayResult').textContent=result;$('playArraySize').textContent=original.length;$('playArrayStatus').textContent='Experiment complete';
+    $('playArrayNote').textContent=operation.value==='linear'?`Original array: [${original.join(', ')}]. Search checks from left to right; indexes start at 0.`:`Input: [${original.join(', ')}]. Output: [${arr.join(', ')}]. This playground reports comparisons, not elapsed runtime.`;
+  });
+  $('playGraphRun').addEventListener('click',()=>{
+    const raw=$('playEdgesInput').value.trim(),start=$('playStartNode').value.trim().toUpperCase();
+    if(!/^[A-Z]$/.test(start)){$('playGraphStatus').textContent='Start node must be one letter';return;}
+    const graph={};let invalid=false;
+    if(raw){for(const part of raw.split(',')){const m=part.trim().toUpperCase().match(/^([A-Z])-([A-Z])$/);if(!m){invalid=true;break;}const [,a,b]=m;if(!graph[a])graph[a]=[];if(!graph[b])graph[b]=[];if(!graph[a].includes(b))graph[a].push(b);if(!graph[b].includes(a))graph[b].push(a);}}
+    if(invalid){$('playGraphStatus').textContent='Use connections like A-B, B-C';return;}
+    if(!graph[start]){$('playGraphStatus').textContent='Start node is not in the graph';return;}
+    Object.keys(graph).forEach(n=>graph[n].sort());const seen=new Set([start]),order=[];
+    if($('playGraphOperation').value==='bfs'){const q=[start];while(q.length){const n=q.shift();order.push(n);graph[n].forEach(next=>{if(!seen.has(next)){seen.add(next);q.push(next);}});}}
+    else{const stack=[start];while(stack.length){const n=stack.pop();if(seen.has(n)&&order.includes(n))continue;seen.add(n);order.push(n);[...graph[n]].reverse().forEach(next=>{if(!order.includes(next))stack.push(next);});}}
+    $('playGraphNodes').innerHTML=Object.keys(graph).sort().map(n=>`<span class="play-node ${seen.has(n)?'visited':''}">${n}</span>`).join('');
+    $('playGraphOrder').textContent=order.join(' → ');$('playGraphDetails').textContent=`Visited ${order.length} of ${Object.keys(graph).length} nodes · ${$('playGraphOperation').value.toUpperCase()}`;$('playGraphStatus').textContent='Traversal complete';
+  });
+})();
