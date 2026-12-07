@@ -1116,7 +1116,7 @@ renderHashTable();
   function check(){const c=bank[challenge.value],inputs=[...$('practiceCaseInputs').querySelectorAll('input[data-case]')];if(inputs.some(i=>!i.value.trim())){status.textContent='Complete all three answers first';const first=inputs.find(i=>!i.value.trim());if(first)first.focus();return;}
     let passed=0;const rows=c.cases.map((t,i)=>{const ok=normalize(inputs[i].value)===normalize(t.output);if(ok)passed++;return `<div class="practice-test ${ok?'pass':'fail'}"><span>Test ${i+1}: ${JSON.stringify(t.input)}${t.target!==undefined?' · target '+t.target:''}</span><b>${ok?'✓ PASSED':'✕ NOT PASSED'}</b></div>`;});
     testsEl.innerHTML=rows.join('');passedEl.textContent=passed+' / '+c.cases.length+' passed';
-    if(passed===c.cases.length){status.textContent='All test cases passed!';if(!completed.has(challenge.value)){completed.add(challenge.value);score+=10;try{localStorage.setItem('algoVersePracticeScore',String(score));localStorage.setItem('algoVersePracticeCompleted',JSON.stringify([...completed]));}catch(e){}updateProgress();}}
+    if(passed===c.cases.length){status.textContent='All test cases passed!';if(!completed.has(challenge.value)){completed.add(challenge.value);score+=10;try{localStorage.setItem('algoVersePracticeScore',String(score));localStorage.setItem('algoVersePracticeCompleted',JSON.stringify([...completed]));}catch(e){}document.dispatchEvent(new Event('algoverse-progress'));updateProgress();}}
     else status.textContent=passed+' test case(s) passed — review your answers';
   }
   $('practiceCheck').addEventListener('click',check);
@@ -1192,7 +1192,7 @@ renderHashTable();
     options.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.choice))));
     $('quizStatus').textContent='Choose an answer';updateScore();
   }
-  function choose(choice){if(locked)return;locked=true;answered++;const ok=choice===current.a;if(ok)correct++;options.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===current.a)b.classList.add('correct');if(i===choice&&!ok)b.classList.add('incorrect');});$('quizFeedback').textContent=(ok?'Correct! ':'Not quite. ')+current.e;$('quizFeedback').classList.add(ok?'is-correct':'is-wrong');$('quizStatus').textContent=ok?'Answer correct':'Review the explanation';$('quizNext').disabled=false;updateScore();}
+  function choose(choice){if(locked)return;locked=true;answered++;const ok=choice===current.a;if(ok)correct++;options.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===current.a)b.classList.add('correct');if(i===choice&&!ok)b.classList.add('incorrect');});$('quizFeedback').textContent=(ok?'Correct! ':'Not quite. ')+current.e;$('quizFeedback').classList.add(ok?'is-correct':'is-wrong');$('quizStatus').textContent=ok?'Answer correct':'Review the explanation';$('quizNext').disabled=false;try{localStorage.setItem('algoVerseQuizAnswered',String(Number(localStorage.getItem('algoVerseQuizAnswered')||0)+1));if(ok)localStorage.setItem('algoVerseQuizCorrect',String(Number(localStorage.getItem('algoVerseQuizCorrect')||0)+1));}catch(e){}document.dispatchEvent(new Event('algoverse-progress'));updateScore();}
   function reset(){pool=filtered();index=0;answered=0;correct=0;render();}
   $('quizNext').addEventListener('click',()=>{if(!locked)return;if(index<pool.length-1){index++;render();}else{$('quizPrompt').textContent='Session complete!';$('quizCategory').textContent='YOUR RESULT';$('quizCounter').textContent=`${correct} / ${answered} CORRECT`;$('quizOptions').innerHTML='';$('quizFeedback').textContent=`You answered ${correct} out of ${answered} questions correctly. Change a filter or reset to practise again.`;$('quizNext').disabled=true;$('quizStatus').textContent='Session finished';}});
   $('quizReset').addEventListener('click',reset);topic.addEventListener('change',reset);difficulty.addEventListener('change',reset);reset();
@@ -1397,5 +1397,31 @@ renderHashTable();
     catch(error){const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();copy.textContent=ok?'Copied!':'Select code to copy';}
     setTimeout(()=>{copy.textContent='Copy code';},1400);
   });
+  render();
+})();
+
+
+/* User Dashboard v19 */
+(()=>{
+  const $=id=>document.getElementById(id);
+  const root=$('dashboard');if(!root)return;
+  const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch(e){return fallback;}};
+  function render(){
+    const points=Number(localStorage.getItem('algoVersePracticeScore')||0);
+    const completed=read('algoVersePracticeCompleted',[]);
+    const answered=Number(localStorage.getItem('algoVerseQuizAnswered')||0);
+    const correct=Number(localStorage.getItem('algoVerseQuizCorrect')||0);
+    const accuracy=answered?Math.round(correct/answered*100):0;
+    $('dashPoints').textContent=points;$('dashChallenges').textContent=Array.isArray(completed)?completed.length:0;
+    $('dashAnswered').textContent=answered;$('dashAccuracy').textContent=accuracy+'%';$('dashCorrect').textContent=correct+' correct answers';
+    $('dashPracticeText').textContent=(Array.isArray(completed)?completed.length:0)+' completed';
+    $('dashPracticeFill').style.width=Math.min(100,(Array.isArray(completed)?completed.length:0)/4*100)+'%';
+    $('dashQuizText').textContent=accuracy+'%';$('dashQuizFill').style.width=accuracy+'%';
+    $('dashMessage').textContent=answered||points?'You are making progress. Keep practising and reviewing explanations to strengthen your understanding.':'Complete a practice challenge or answer quiz questions to start building your progress.';
+    $('dashStatus').textContent='Updated just now';
+  }
+  $('dashRefresh').addEventListener('click',render);
+  window.addEventListener('storage',render);
+  document.addEventListener('algoverse-progress',render);
   render();
 })();

@@ -100,3 +100,10 @@ This is an educational pseudocode walkthrough, not a compiler or code execution 
 - Switch between C++, Java, Python, and JavaScript examples.
 - View time/space complexity and plain-language explanations.
 - Copy the selected code snippet to the clipboard.
+
+## User Dashboard (v19)
+- View practice points and the number of unique challenges completed.
+- Track total quiz questions answered and overall quiz accuracy.
+- See practice completion and quiz accuracy progress bars.
+- Dashboard values update as practice challenges are passed and quiz answers are submitted.
+- Progress is stored in browser local storage on the current device; it does not sync across browsers or devices.
