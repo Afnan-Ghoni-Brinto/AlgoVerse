@@ -1353,3 +1353,49 @@ renderHashTable();
     });
   });
 })();
+
+// Code Snippet Library v18: searchable reference implementations in four languages.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const code=$('snippetCode');
+  if(!code)return;
+  const examples={
+    bubble:{title:'Bubble Sort',complexity:'Time: O(n²) · Space: O(1)',description:'Repeatedly compare neighboring values and swap them when they are in the wrong order. A pass moves the largest remaining value to the end.',tags:'sorting adjacent swap array',code:{
+      cpp:`#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid bubbleSort(vector<int>& a) {\n    for (int i = 0; i < (int)a.size() - 1; i++) {\n        for (int j = 0; j < (int)a.size() - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                swap(a[j], a[j + 1]);\n            }\n        }\n    }\n}`,
+      java:`public static void bubbleSort(int[] a) {\n    for (int i = 0; i < a.length - 1; i++) {\n        for (int j = 0; j < a.length - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                int temp = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = temp;\n            }\n        }\n    }\n}`,
+      python:`def bubble_sort(values):\n    a = values.copy()\n    for i in range(len(a) - 1):\n        for j in range(len(a) - 1 - i):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return a`,
+      javascript:`function bubbleSort(values) {\n  const a = [...values];\n  for (let i = 0; i < a.length - 1; i++) {\n    for (let j = 0; j < a.length - 1 - i; j++) {\n      if (a[j] > a[j + 1]) {\n        [a[j], a[j + 1]] = [a[j + 1], a[j]];\n      }\n    }\n  }\n  return a;\n}`}},
+    binary:{title:'Binary Search',complexity:'Time: O(log n) · Space: O(1)',description:'Search a sorted array by repeatedly checking its middle element and discarding the half that cannot contain the target. The input must already be sorted.',tags:'search sorted array divide conquer',code:{
+      cpp:`int binarySearch(const vector<int>& a, int target) {\n    int low = 0, high = (int)a.size() - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (a[mid] == target) return mid;\n        if (a[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}`,
+      java:`static int binarySearch(int[] a, int target) {\n    int low = 0, high = a.length - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (a[mid] == target) return mid;\n        if (a[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}`,
+      python:`def binary_search(values, target):\n    low, high = 0, len(values) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1`,
+      javascript:`function binarySearch(values, target) {\n  let low = 0, high = values.length - 1;\n  while (low <= high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (values[mid] === target) return mid;\n    if (values[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}`}},
+    bfs:{title:'Breadth-First Search',complexity:'Time: O(V + E) · Space: O(V)',description:'BFS explores a graph level by level. A queue stores the next nodes to visit, and a visited set prevents processing a node more than once.',tags:'graph traversal queue shortest path',code:{
+      cpp:`void bfs(const vector<vector<int>>& graph, int start) {\n    vector<bool> visited(graph.size(), false);\n    queue<int> q;\n    visited[start] = true;\n    q.push(start);\n    while (!q.empty()) {\n        int node = q.front();\n        q.pop();\n        cout << node << " ";\n        for (int next : graph[node]) {\n            if (!visited[next]) {\n                visited[next] = true;\n                q.push(next);\n            }\n        }\n    }\n}`,
+      java:`static void bfs(List<List<Integer>> graph, int start) {\n    boolean[] visited = new boolean[graph.size()];\n    Queue<Integer> queue = new LinkedList<>();\n    visited[start] = true;\n    queue.add(start);\n    while (!queue.isEmpty()) {\n        int node = queue.remove();\n        System.out.print(node + " ");\n        for (int next : graph.get(node)) {\n            if (!visited[next]) {\n                visited[next] = true;\n                queue.add(next);\n            }\n        }\n    }\n}`,
+      python:`from collections import deque\n\ndef bfs(graph, start):\n    visited = {start}\n    queue = deque([start])\n    order = []\n    while queue:\n        node = queue.popleft()\n        order.append(node)\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n    return order`,
+      javascript:`function bfs(graph, start) {\n  const visited = new Set([start]);\n  const queue = [start];\n  const order = [];\n  let head = 0;\n  while (head < queue.length) {\n    const node = queue[head++];\n    order.push(node);\n    for (const next of graph[node]) {\n      if (!visited.has(next)) {\n        visited.add(next);\n        queue.push(next);\n      }\n    }\n  }\n  return order;\n}`}},
+    factorial:{title:'Factorial Recursion',complexity:'Time: O(n) · Space: O(n)',description:'The function calls itself with a smaller value until it reaches the base case. This example assumes a non-negative integer input.',tags:'recursion call stack factorial',code:{
+      cpp:`long long factorial(int n) {\n    if (n < 0) return -1; // invalid input\n    if (n <= 1) return 1; // base case\n    return n * factorial(n - 1);\n}`,
+      java:`static long factorial(int n) {\n    if (n < 0) {\n        throw new IllegalArgumentException("n must be non-negative");\n    }\n    if (n <= 1) return 1; // base case\n    return n * factorial(n - 1);\n}`,
+      python:`def factorial(n):\n    if n < 0:\n        raise ValueError("n must be non-negative")\n    if n <= 1:  # base case\n        return 1\n    return n * factorial(n - 1)`,
+      javascript:`function factorial(n) {\n  if (!Number.isInteger(n) || n < 0) {\n    throw new Error("n must be a non-negative integer");\n  }\n  if (n <= 1) return 1; // base case\n  return n * factorial(n - 1);\n}`}}
+  };
+  const topic=$('snippetTopic'),language=$('snippetLanguage'),search=$('snippetSearch'),title=$('snippetTitle'),complexity=$('snippetComplexity'),description=$('snippetDescription'),count=$('snippetCount'),copy=$('snippetCopy');
+  const render=()=>{
+    const query=search.value.trim().toLowerCase();
+    const matches=Object.entries(examples).filter(([key,item])=>(topic.value==='all'||topic.value===key)&&(!query||(item.title+' '+item.description+' '+item.tags).toLowerCase().includes(query)));
+    count.textContent=matches.length+' example'+(matches.length===1?'':'s')+' found';
+    if(!matches.length){title.textContent='No matching example';complexity.textContent='Try another search';description.textContent='No snippet matches the current filters. Clear the search or choose another algorithm.';code.textContent='';copy.disabled=true;return;}
+    const [key,item]=matches[0];title.textContent=item.title;complexity.textContent=item.complexity;description.textContent=item.description;code.textContent=item.code[language.value];copy.disabled=false;
+    code.dataset.topic=key;code.dataset.language=language.value;
+  };
+  [topic,language].forEach(el=>el.addEventListener('change',render));search.addEventListener('input',render);
+  copy.addEventListener('click',async()=>{
+    const value=code.textContent;if(!value)return;
+    try{await navigator.clipboard.writeText(value);copy.textContent='Copied!';}
+    catch(error){const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();copy.textContent=ok?'Copied!':'Select code to copy';}
+    setTimeout(()=>{copy.textContent='Copy code';},1400);
+  });
+  render();
+})();

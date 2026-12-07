@@ -93,3 +93,10 @@ This is an educational pseudocode walkthrough, not a compiler or code execution 
 - Algorithm Playground with custom integer arrays for Bubble Sort, Selection Sort and Linear Search
 - Custom undirected graph input with BFS and DFS traversal
 - Input validation, comparison counts, search results and traversal order
+
+## Code Snippet Library v18
+- Search and filter beginner-friendly algorithm reference implementations.
+- Browse Bubble Sort, Binary Search, Breadth-First Search, and Factorial Recursion.
+- Switch between C++, Java, Python, and JavaScript examples.
+- View time/space complexity and plain-language explanations.
+- Copy the selected code snippet to the clipboard.
