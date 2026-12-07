@@ -1425,3 +1425,26 @@ renderHashTable();
   document.addEventListener('algoverse-progress',render);
   render();
 })();
+
+
+// Theme System v20: remember the visitor's preferred appearance.
+(()=>{
+  const button=document.getElementById('themeToggle');
+  if(!button)return;
+  const key='algoVerseTheme';
+  const apply=theme=>{
+    const light=theme==='light';
+    document.body.classList.toggle('light-theme',light);
+    button.textContent=light?'☾ Dark':'☀ Light';
+    button.setAttribute('aria-pressed',String(light));
+    button.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  };
+  let saved='dark';
+  try{saved=localStorage.getItem(key)||'dark';}catch(error){}
+  apply(saved==='light'?'light':'dark');
+  button.addEventListener('click',()=>{
+    const next=document.body.classList.contains('light-theme')?'dark':'light';
+    apply(next);
+    try{localStorage.setItem(key,next);}catch(error){}
+  });
+})();
