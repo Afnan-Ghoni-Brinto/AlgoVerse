@@ -11,7 +11,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#about">About</a></nav>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
 <main>
@@ -382,6 +382,21 @@
     </div>
     <div class="play-graph-output"><div class="play-graph-nodes" id="playGraphNodes" aria-live="polite"><span class="play-placeholder">Your graph traversal will appear here.</span></div><div class="play-graph-order"><span>VISIT ORDER</span><b id="playGraphOrder">—</b><small id="playGraphDetails">Connections are treated as undirected.</small></div></div>
     <p class="playground-note">Use single-letter node names and hyphen-separated connections. Example: A-B means A is connected to B. Unreachable nodes are not visited.</p>
+  </div>
+</section>
+
+
+<section class="section wrap" id="performanceLab">
+  <div class="section-title"><div><div class="eyebrow">MEASURE AND COMPARE</div><h2>Algorithm <span>Performance Lab.</span></h2></div><p>Run several sorting algorithms on the same generated input size and compare measured execution times. Results are approximate and depend on your device and browser.</p></div>
+  <div class="lab performance-lab">
+    <div class="lab-head"><div><b><i></i> Sorting Benchmark</b><small> / Browser-based timing experiment</small></div><span class="lab-ready" id="perfStatus" aria-live="polite">Ready to benchmark</span></div>
+    <div class="performance-controls">
+      <label>Input size <output id="perfSizeText">500</output><input id="perfSize" type="range" min="100" max="2500" step="100" value="500"></label>
+      <label>Input order<select id="perfOrder"><option value="random">Random values</option><option value="sorted">Already sorted</option><option value="reverse">Reverse sorted</option></select></label>
+      <button class="btn primary" id="perfRun">Run benchmark →</button>
+    </div>
+    <div class="performance-results" id="perfResults" aria-live="polite"><div class="performance-empty">Choose an input size and run the benchmark to compare five sorting algorithms.</div></div>
+    <p class="playground-note">The benchmark uses a fresh copy of the same array for each algorithm. Bubble, Selection, and Insertion Sort can become slow on large inputs, so the maximum size is limited. Timing is not a guarantee of real-world performance.</p>
   </div>
 </section>
 

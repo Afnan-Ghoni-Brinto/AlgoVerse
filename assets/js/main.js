@@ -1322,3 +1322,34 @@ renderHashTable();
     $('playGraphOrder').textContent=order.join(' → ');$('playGraphDetails').textContent=`Visited ${order.length} of ${Object.keys(graph).length} nodes · ${$('playGraphOperation').value.toUpperCase()}`;$('playGraphStatus').textContent='Traversal complete';
   });
 })();
+
+
+// Algorithm Performance Lab v17: compare sorting runtimes on identical inputs.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const size=$('perfSize');
+  if(!size)return;
+  const sizeText=$('perfSizeText'),status=$('perfStatus'),run=$('perfRun'),results=$('perfResults');
+  size.addEventListener('input',()=>{sizeText.textContent=size.value;});
+  const algorithms=[
+    {name:'Bubble Sort',sort:a=>{for(let i=0;i<a.length-1;i++)for(let j=0;j<a.length-1-i;j++)if(a[j]>a[j+1]){const t=a[j];a[j]=a[j+1];a[j+1]=t;}}},
+    {name:'Selection Sort',sort:a=>{for(let i=0;i<a.length-1;i++){let m=i;for(let j=i+1;j<a.length;j++)if(a[j]<a[m])m=j;if(m!==i){const t=a[i];a[i]=a[m];a[m]=t;}}}},
+    {name:'Insertion Sort',sort:a=>{for(let i=1;i<a.length;i++){const v=a[i];let j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];j--;}a[j+1]=v;}}},
+    {name:'Merge Sort',sort:a=>{const merge=(l,r)=>{const out=[];let i=0,j=0;while(i<l.length&&j<r.length)out.push(l[i]<=r[j]?l[i++]:r[j++]);return out.concat(l.slice(i),r.slice(j));};const ms=x=>x.length<2?x:merge(ms(x.slice(0,Math.floor(x.length/2))),ms(x.slice(Math.floor(x.length/2))));const sorted=ms(a);for(let i=0;i<a.length;i++)a[i]=sorted[i];}},
+    {name:'Quick Sort',sort:a=>{const qs=(lo,hi)=>{let i=lo,j=hi,p=a[Math.floor((lo+hi)/2)];while(i<=j){while(a[i]<p)i++;while(a[j]>p)j--;if(i<=j){const t=a[i];a[i]=a[j];a[j]=t;i++;j--;}}if(lo<j)qs(lo,j);if(i<hi)qs(i,hi);};if(a.length>1)qs(0,a.length-1);}}
+  ];
+  const makeInput=n=>{const mode=$('perfOrder').value;const a=Array.from({length:n},()=>Math.floor(Math.random()*100000));if(mode==='sorted')a.sort((x,y)=>x-y);if(mode==='reverse')a.sort((x,y)=>y-x);return a;};
+  run.addEventListener('click',()=>{
+    const n=Number(size.value);const base=makeInput(n);const measured=[];run.disabled=true;status.textContent='Benchmark running…';results.innerHTML='<div class="performance-empty">Running algorithms on the same input. Please wait…</div>';
+    // Defer work one frame so the status message can render before timing begins.
+    requestAnimationFrame(()=>{
+      try{
+        for(const algorithm of algorithms){const copy=base.slice();const start=performance.now();algorithm.sort(copy);const elapsed=performance.now()-start;if(copy.some((v,i)=>i>0&&copy[i-1]>v))throw new Error(algorithm.name+' returned an unsorted array');measured.push({name:algorithm.name,ms:elapsed});}
+        const max=Math.max(...measured.map(x=>x.ms),0.01);const fastest=measured.reduce((a,b)=>a.ms<=b.ms?a:b);
+        results.innerHTML=measured.map(item=>`<div class="performance-row"><span class="performance-name">${item.name}</span><div class="performance-track"><div class="performance-bar" style="width:${Math.max(0.6,item.ms/max*100)}%"></div></div><span class="performance-time">${item.ms.toFixed(3)} ms</span></div>`).join('')+`<div class="performance-summary"><b>Fastest in this run: ${fastest.name}</b><br>Input size: ${n.toLocaleString()} · Order: ${$('perfOrder').selectedOptions[0].text}. All five outputs were checked for ascending order.</div>`;
+        status.textContent='Benchmark complete';
+      }catch(error){results.textContent='Benchmark could not be completed: '+error.message;status.textContent='Benchmark error';}
+      finally{run.disabled=false;}
+    });
+  });
+})();
