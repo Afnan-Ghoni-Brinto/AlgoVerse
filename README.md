@@ -122,3 +122,17 @@ The Settings section lets visitors choose a default sorting algorithm, starting 
 - Escape closes the mobile navigation and returns focus to its menu button.
 
 Accessibility note: these improvements make the interface easier to navigate, but they do not guarantee full WCAG conformance. Test with keyboard-only navigation and a screen reader before making a conformance claim.
+
+## Mobile Responsive Update (v23)
+- Added responsive layouts for desktop, tablet, and mobile widths.
+- Improved mobile navigation menu sizing and scrolling.
+- Reworked lab controls and settings into narrow-screen layouts.
+- Added overflow handling for code, tables, graphs, and visualizations.
+- Improved touch-friendly control spacing and small-screen typography.
+
+## Mobile Responsive Update (v23)
+- Added responsive layouts for desktop, tablet, and mobile widths.
+- Improved mobile navigation menu sizing and scrolling.
+- Reworked lab controls and settings into narrow-screen layouts.
+- Added overflow handling for code, tables, graphs, and visualizations.
+- Improved touch-friendly control spacing and small-screen typography.
