@@ -1448,3 +1448,32 @@ renderHashTable();
     try{localStorage.setItem(key,next);}catch(error){}
   });
 })();
+
+
+// Customizable User Settings v21. Preferences are stored on this browser only.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const controls={algorithm:$('settingAlgorithm'),size:$('settingArraySize'),speed:$('settingSpeed'),reduced:$('settingReducedMotion')};
+  if(!controls.algorithm||!controls.size||!controls.speed||!controls.reduced)return;
+  const key='algoVersePreferences';
+  const defaults={algorithm:'bubble',size:18,speed:3,reducedMotion:false};
+  const validAlgorithm=value=>['bubble','selection','insertion','merge','quick'].includes(value)?value:defaults.algorithm;
+  const clamp=(value,min,max,fallback)=>{const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.round(n))):fallback;};
+  const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')};}catch(error){return {...defaults};}};
+  const status=$('settingsStatus');
+  function updateLabels(){ $('settingArrayOutput').textContent=controls.size.value; $('settingSpeedOutput').textContent=controls.speed.value+'×'; }
+  function fillForm(p){controls.algorithm.value=validAlgorithm(p.algorithm);controls.size.value=clamp(p.size,8,35,18);controls.speed.value=clamp(p.speed,1,5,3);controls.reduced.checked=Boolean(p.reducedMotion);updateLabels();}
+  function apply(p){
+    const algorithm=$('algorithm'),size=$('arraySize'),speed=$('speed');
+    if(algorithm)algorithm.value=validAlgorithm(p.algorithm);
+    if(size){size.value=clamp(p.size,8,35,18);size.dispatchEvent(new Event('input',{bubbles:true}));}
+    if(speed){speed.value=clamp(p.speed,1,5,3);speed.dispatchEvent(new Event('input',{bubbles:true}));}
+    document.body.classList.toggle('reduce-motion',Boolean(p.reducedMotion));
+    document.documentElement.style.scrollBehavior=p.reducedMotion?'auto':'';
+  }
+  function current(){return {algorithm:validAlgorithm(controls.algorithm.value),size:clamp(controls.size.value,8,35,18),speed:clamp(controls.speed.value,1,5,3),reducedMotion:controls.reduced.checked};}
+  const saved=read();fillForm(saved);apply(saved);
+  controls.size.addEventListener('input',updateLabels);controls.speed.addEventListener('input',updateLabels);
+  $('saveSettings').addEventListener('click',()=>{const p=current();try{localStorage.setItem(key,JSON.stringify(p));status.textContent='Preferences saved on this browser.';}catch(error){status.textContent='Could not save preferences. Browser storage may be unavailable.';}apply(p);});
+  $('resetSettings').addEventListener('click',()=>{fillForm(defaults);apply(defaults);try{localStorage.removeItem(key);status.textContent='Preferences reset to defaults.';}catch(error){status.textContent='Defaults applied, but browser storage could not be updated.';}});
+})();

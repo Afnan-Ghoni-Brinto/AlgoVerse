@@ -107,3 +107,7 @@ This is an educational pseudocode walkthrough, not a compiler or code execution 
 - See practice completion and quiz accuracy progress bars.
 - Dashboard values update as practice challenges are passed and quiz answers are submitted.
 - Progress is stored in browser local storage on the current device; it does not sync across browsers or devices.
+
+## Customizable User Settings (v21)
+
+The Settings section lets visitors choose a default sorting algorithm, starting array size, animation speed, and reduced-motion preference. Preferences are saved in this browser using local storage. They do not create an account or sync across devices. Use **Reset to defaults** to restore the original settings.
