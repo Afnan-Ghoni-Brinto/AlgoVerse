@@ -304,7 +304,18 @@ algorithmSelect.addEventListener("change", updateAlgorithmInfo);
 
 const nav = document.getElementById("nav");
 const menu = document.getElementById("menu");
-menu.addEventListener("click", () => nav.classList.toggle("open"));
+if(menu && nav){
+  const closeMenu=()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation menu");};
+  menu.addEventListener("click",()=>{
+    const isOpen=nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded",String(isOpen));
+    menu.setAttribute("aria-label",isOpen?"Close navigation menu":"Open navigation menu");
+  });
+  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus();}
+  });
+}
 nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
 
 updateAlgorithmInfo();
@@ -1468,7 +1479,7 @@ renderHashTable();
     if(algorithm)algorithm.value=validAlgorithm(p.algorithm);
     if(size){size.value=clamp(p.size,8,35,18);size.dispatchEvent(new Event('input',{bubbles:true}));}
     if(speed){speed.value=clamp(p.speed,1,5,3);speed.dispatchEvent(new Event('input',{bubbles:true}));}
-    document.body.classList.toggle('reduce-motion',Boolean(p.reducedMotion));
+    document.body.classList.toggle('reduce-motion',Boolean(p.reducedMotion)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches));
     document.documentElement.style.scrollBehavior=p.reducedMotion?'auto':'';
   }
   function current(){return {algorithm:validAlgorithm(controls.algorithm.value),size:clamp(controls.size.value,8,35,18),speed:clamp(controls.speed.value,1,5,3),reducedMotion:controls.reduced.checked};}
@@ -1476,4 +1487,20 @@ renderHashTable();
   controls.size.addEventListener('input',updateLabels);controls.speed.addEventListener('input',updateLabels);
   $('saveSettings').addEventListener('click',()=>{const p=current();try{localStorage.setItem(key,JSON.stringify(p));status.textContent='Preferences saved on this browser.';}catch(error){status.textContent='Could not save preferences. Browser storage may be unavailable.';}apply(p);});
   $('resetSettings').addEventListener('click',()=>{fillForm(defaults);apply(defaults);try{localStorage.removeItem(key);status.textContent='Preferences reset to defaults.';}catch(error){status.textContent='Defaults applied, but browser storage could not be updated.';}});
+})();
+
+
+// Accessibility v22: provide a consistent reduced-motion preference and keyboard-safe menu behavior.
+(()=>{
+  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduceMotion){
+    const sync=()=>{
+      let userPref=false;
+      try{userPref=Boolean(JSON.parse(localStorage.getItem('algoVersePreferences')||'{}').reducedMotion);}catch(error){}
+      document.body.classList.toggle('reduce-motion',userPref||reduceMotion.matches);
+    };
+    sync();
+    if(typeof reduceMotion.addEventListener==='function')reduceMotion.addEventListener('change',sync);
+    else if(typeof reduceMotion.addListener==='function')reduceMotion.addListener(sync);
+  }
 })();

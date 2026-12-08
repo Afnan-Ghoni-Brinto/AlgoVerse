@@ -240,3 +240,15 @@ body.light-theme .symbol{filter:saturate(.85)}
 
 /* Customizable User Settings v21 */
 .settings-panel{padding:22px}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.settings-control{display:flex;flex-direction:column;gap:10px;padding:17px;border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:13px;font-weight:700}.settings-control small,.settings-motion small{color:var(--muted);font-size:11px;font-weight:400;line-height:1.6}.settings-control select{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit}.settings-control input[type=range]{width:100%;accent-color:var(--cyan)}.settings-control output{font:700 14px ui-monospace,monospace;color:var(--cyan)}.settings-motion{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px;border:1px solid var(--line);border-radius:12px}.settings-motion span{display:flex;flex-direction:column;gap:5px}.settings-motion b{font-size:13px;color:var(--text)}.settings-motion input{width:20px;height:20px;accent-color:var(--cyan)}.settings-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}.settings-actions span{font-size:11px;color:var(--muted)}body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}@media(max-width:620px){.settings-grid{grid-template-columns:1fr}.settings-motion{grid-column:auto}.settings-actions{align-items:flex-start;flex-direction:column}}
+
+
+/* Accessibility improvements v22 */
+.skip-link{position:fixed;top:10px;left:10px;z-index:10000;padding:12px 16px;border-radius:8px;background:var(--cyan);color:#071016;font-weight:800;transform:translateY(-160%);transition:transform .15s ease}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--text);outline-offset:3px}
+:focus-visible{outline:3px solid var(--cyan)!important;outline-offset:3px!important}
+button,a,input,select,textarea{scroll-margin-top:100px}
+button:disabled{cursor:not-allowed;opacity:.58}
+nav a:focus-visible,.brand:focus-visible,.top-cta:focus-visible{border-radius:4px}
+.lab [role=img],.graph-stage svg,.tree-stage svg,.dijkstra-stage svg{max-width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.btn,.tool-button,.theme-toggle,.menu{border:1px solid ButtonText}.bar,.bar.active,.bar.sorted{forced-color-adjust:auto}}

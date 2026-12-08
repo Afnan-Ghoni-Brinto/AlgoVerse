@@ -111,3 +111,14 @@ This is an educational pseudocode walkthrough, not a compiler or code execution 
 ## Customizable User Settings (v21)
 
 The Settings section lets visitors choose a default sorting algorithm, starting array size, animation speed, and reduced-motion preference. Preferences are saved in this browser using local storage. They do not create an account or sync across devices. Use **Reset to defaults** to restore the original settings.
+
+
+## Accessibility updates (v22)
+- Added a keyboard-accessible skip link to the main content.
+- Added a labelled main navigation landmark and expanded-state announcements for the mobile menu.
+- Added visible keyboard focus indicators and improved disabled-control feedback.
+- Added reduced-motion support for both the operating-system preference and the saved in-app preference.
+- Added clearer accessible descriptions for sorting and searching visualizations.
+- Escape closes the mobile navigation and returns focus to its menu button.
+
+Accessibility note: these improvements make the interface easier to navigate, but they do not guarantee full WCAG conformance. Test with keyboard-only navigation and a screen reader before making a conformance claim.
