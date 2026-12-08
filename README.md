@@ -1,138 +1,88 @@
 # AlgoVerse
-**Understand Algorithms. Visualize Logic. Master Problem Solving.**
 
-Interactive algorithm and data-structure learning platform.
+**Understand algorithms. Visualize logic. Master problem solving.**
 
-## Current features
-- Responsive dark developer-style homepage
-- Sorting Lab with Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quick Sort
-- Adjustable array size and animation speed
-- Generate new arrays, run, pause/resume and reset
-- Comparison, move and elapsed-time counters
-- Searching Lab with Linear Search and Binary Search animations
-- Target input, generated sorted lists, comparison counter, current index and found/not-found result
-- Search animation pause/resume and reset controls
-- Graph Traversal Lab with Breadth-First Search (BFS) and Depth-First Search (DFS)
-- Selectable starting node, animated graph visits, visit count and traversal order
-- Graph traversal pause/resume and reset controls
-- Time and space complexity information
-- Recursion Lab with factorial and Fibonacci call trees, step-by-step returns, and active call-stack visualization
+AlgoVerse is a browser-based algorithm and data-structure learning platform. It combines interactive visualizations, guided walkthroughs, practice challenges, quizzes, complexity comparisons, and code examples in one responsive interface.
+
+## Features
+
+### Algorithm and data-structure labs
+- **Sorting Lab:** Bubble, Selection, Insertion, Merge, and Quick Sort.
+- **Searching Lab:** Linear Search and Binary Search.
+- **Graph Traversal Lab:** Breadth-First Search (BFS) and Depth-First Search (DFS).
+- **Dijkstra Lab:** shortest-path exploration on a weighted graph.
+- **Data Structures:** Stack, Queue, Hash Table with Linear Probing, Binary Search Tree, and Min/Max Heap.
+- **Dynamic Programming:** Fibonacci, 0/1 Knapsack, and Longest Common Subsequence.
+- **Recursion Lab:** factorial and Fibonacci call-tree walkthroughs.
+
+### Practice and learning tools
+- Sorting and searching output-based practice challenges with test cases.
+- Algorithm MCQ quiz and quick-revision notes.
+- Big O time-complexity growth comparison.
+- Step-by-step pseudocode walkthroughs for Bubble Sort, Binary Search, and BFS.
+- Custom array and graph playgrounds.
+- Sorting performance comparison across five algorithms.
+- Searchable code snippet library with C++, Java, Python, and JavaScript examples.
+
+### Personalization and usability
+- Learning dashboard with practice and quiz statistics.
+- Dark and light themes.
+- Customizable sorting defaults and reduced-motion preference.
+- Browser-based saving of selected preferences and progress.
+- Responsive layouts for desktop, tablet, and mobile.
+- Keyboard navigation improvements, visible focus states, and a skip link.
 
 ## Run locally
-Open `index.html` in a browser, or use the VS Code Live Server extension. No package installation is required.
+
+**Option 1:** Open `index.html` in a modern browser.
+
+**Option 2:** Open the folder in Visual Studio Code and use the Live Server extension.
+
+No package installation, build step, or backend server is required for the current static version.
 
 ## Technologies
-HTML5, CSS3 and vanilla JavaScript.
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser Local Storage
 
 ## Project structure
+
 ```text
 AlgoVerse/
 ├── index.html
 ├── assets/
-│   ├── css/style.css
-│   └── js/main.js
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── main.js
 ├── README.md
+├── PROJECT_OVERVIEW.md
+├── CONTRIBUTING.md
 └── .gitignore
 ```
 
-## Current interactive labs
-- Sorting: Bubble, Selection, Insertion, Merge and Quick Sort
-- Searching: Linear and Binary Search
-- Graph traversal: BFS and DFS
-- Data structures: Stack and Queue operations (push, pop, peek, enqueue and dequeue)
+## Data and privacy notes
 
-## Planned
-Trees, shortest-path algorithms, step-by-step code explanations, backend and saved learning progress.
+The current project does not have user accounts, a backend, or cloud synchronization. Settings and learning statistics that use Local Storage remain in the browser profile on the current device. Clearing browser site data may remove them.
 
-**Status:** Early development. Only the features listed as current are implemented.
+## Documentation
 
+- [Project overview](PROJECT_OVERVIEW.md)
+- [Contribution guide](CONTRIBUTING.md)
 
-## Binary Search Tree Lab
-- Insert values into a Binary Search Tree (BST).
-- Generate a random seven-node tree or clear the tree.
-- Animate inorder, preorder, and postorder traversals.
-- Duplicate values are ignored; supported values are whole numbers from -99 to 999.
+## Known limitations
 
+- Benchmark timings depend on the browser, device, and system load; they are illustrative measurements, not universal performance guarantees.
+- The Practice Arena checks entered expected outputs; it is not a code-submission compiler or online judge.
+- Code walkthroughs are guided educational demonstrations, not a full code execution environment.
+- Accessibility work is ongoing. The project does not claim full WCAG conformance.
 
-## Dijkstra Shortest Path Lab
-- Explore a six-node weighted graph with positive edge weights.
-- Choose a source and destination, then animate Dijkstra’s algorithm.
-- View visited nodes, tentative distances, final shortest distance, and route.
-- Includes pause, resume, reset, and clear-result controls.
+## Contributing
 
+Bug reports, clearer explanations, accessibility fixes, test cases, and focused new visualizations are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
 
-## Dynamic Programming Lab
-- Fibonacci tabulation
-- 0/1 Knapsack with selected-item reconstruction
-- Longest Common Subsequence (LCS) with sequence reconstruction
-- Input validation and DP table display
+## Project status
 
-## Heap Lab (v11)
-
-The Heap Lab adds an interactive Min Heap and Max Heap visualizer. You can insert integer values, remove the root, generate a random heap, clear the structure, and switch heap type. The tree view shows each node's array index. The visualizer uses an array-backed binary heap with sift-up and sift-down operations and is limited to 31 values for readability.
-
-
-## Sorting & Searching Practice Arena
-
-The Practice Arena includes output-based challenges for sorting an array, binary search, linear search, and reversing an array. Each challenge asks the learner to enter an expected output for each of three test cases, then checks all answers. Correctly completing a challenge earns 10 points; score and completed challenges are saved in the browser when local storage is available. This beginner practice mode checks final outputs and does not execute user-submitted code.
-
-## Algorithm Quiz & Knowledge Center (v14)
-- 18 multiple-choice questions across sorting, searching, graphs, data structures, Big O, recursion, and dynamic programming.
-- Filter questions by topic and Beginner, Intermediate, or Advanced difficulty.
-- Instant correct/incorrect feedback with short explanations.
-- Session score, answered count, and progress indicator.
-- Quick-revision notes for six core topic groups.
-- Quiz progress is session-only; it resets when the page is refreshed.
-
-## Code Explanation Studio (v15)
-
-The Code Explanation Studio adds guided pseudocode walkthroughs for Bubble Sort, Binary Search, and Breadth-First Search (BFS). Choose an algorithm, move backward or forward through its steps, and inspect the highlighted pseudocode, current data state, and plain-language explanation. Each walkthrough also displays its time and space complexity.
-
-This is an educational pseudocode walkthrough, not a compiler or code execution environment.
-
-- Algorithm Playground with custom integer arrays for Bubble Sort, Selection Sort and Linear Search
-- Custom undirected graph input with BFS and DFS traversal
-- Input validation, comparison counts, search results and traversal order
-
-## Code Snippet Library v18
-- Search and filter beginner-friendly algorithm reference implementations.
-- Browse Bubble Sort, Binary Search, Breadth-First Search, and Factorial Recursion.
-- Switch between C++, Java, Python, and JavaScript examples.
-- View time/space complexity and plain-language explanations.
-- Copy the selected code snippet to the clipboard.
-
-## User Dashboard (v19)
-- View practice points and the number of unique challenges completed.
-- Track total quiz questions answered and overall quiz accuracy.
-- See practice completion and quiz accuracy progress bars.
-- Dashboard values update as practice challenges are passed and quiz answers are submitted.
-- Progress is stored in browser local storage on the current device; it does not sync across browsers or devices.
-
-## Customizable User Settings (v21)
-
-The Settings section lets visitors choose a default sorting algorithm, starting array size, animation speed, and reduced-motion preference. Preferences are saved in this browser using local storage. They do not create an account or sync across devices. Use **Reset to defaults** to restore the original settings.
-
-
-## Accessibility updates (v22)
-- Added a keyboard-accessible skip link to the main content.
-- Added a labelled main navigation landmark and expanded-state announcements for the mobile menu.
-- Added visible keyboard focus indicators and improved disabled-control feedback.
-- Added reduced-motion support for both the operating-system preference and the saved in-app preference.
-- Added clearer accessible descriptions for sorting and searching visualizations.
-- Escape closes the mobile navigation and returns focus to its menu button.
-
-Accessibility note: these improvements make the interface easier to navigate, but they do not guarantee full WCAG conformance. Test with keyboard-only navigation and a screen reader before making a conformance claim.
-
-## Mobile Responsive Update (v23)
-- Added responsive layouts for desktop, tablet, and mobile widths.
-- Improved mobile navigation menu sizing and scrolling.
-- Reworked lab controls and settings into narrow-screen layouts.
-- Added overflow handling for code, tables, graphs, and visualizations.
-- Improved touch-friendly control spacing and small-screen typography.
-
-## Mobile Responsive Update (v23)
-- Added responsive layouts for desktop, tablet, and mobile widths.
-- Improved mobile navigation menu sizing and scrolling.
-- Reworked lab controls and settings into narrow-screen layouts.
-- Added overflow handling for code, tables, graphs, and visualizations.
-- Improved touch-friendly control spacing and small-screen typography.
+AlgoVerse is an evolving educational portfolio project. The features listed above are present in the current project version; suggested future improvements are not represented as completed features.

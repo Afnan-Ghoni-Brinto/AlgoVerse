@@ -458,7 +458,24 @@
   </div>
 </section>
 
-<section class="about wrap" id="about"><div class="about-logo">A<span>.</span></div><div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2>Code is easier when<br><span>you can see it.</span></h2></div><p>AlgoVerse is a learning project built to make computer science concepts more approachable through clear explanations, interactive experiments, and visual feedback.</p></section>
+<section class="about wrap" id="about" aria-labelledby="about-title">
+  <div class="about-heading">
+    <div class="about-logo" aria-hidden="true">A<span>.</span></div>
+    <div><div class="eyebrow">THE IDEA BEHIND ALGOVERSE</div><h2 id="about-title">Code is easier when<br><span>you can see it.</span></h2></div>
+  </div>
+  <p class="about-intro">AlgoVerse is an interactive learning project for exploring algorithms and data structures. Instead of only reading definitions, learners can change inputs, run visualizations, inspect each step, and practise the ideas themselves.</p>
+  <div class="about-grid">
+    <article class="about-card"><span class="about-number">01</span><h3>Learn visually</h3><p>Watch sorting, searching, graph traversal, recursion, trees, heaps, and other concepts change as an algorithm runs.</p></article>
+    <article class="about-card"><span class="about-number">02</span><h3>Practise actively</h3><p>Try challenges, answer quiz questions, experiment with custom inputs, and compare algorithm performance.</p></article>
+    <article class="about-card"><span class="about-number">03</span><h3>Understand the trade-offs</h3><p>Explore time and space complexity, compare approaches, and read beginner-friendly explanations and code examples.</p></article>
+  </div>
+  <div class="about-details">
+    <div class="about-detail"><div class="eyebrow">BUILT WITH</div><h3>Simple web technologies</h3><p>HTML5 provides the structure, CSS3 handles the responsive interface and themes, and vanilla JavaScript powers the interactive labs. No framework or package installation is required for the current static version.</p><div class="tech-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Local Storage</span></div></div>
+    <div class="about-detail"><div class="eyebrow">PROJECT PRINCIPLES</div><h3>Clarity over complexity</h3><ul><li>Keep examples small enough to follow.</li><li>Show the state of an algorithm as it changes.</li><li>Explain complexity alongside the result.</li><li>Make the interface usable on keyboard and mobile screens.</li><li>Be clear about browser-only storage and current limitations.</li></ul></div>
+  </div>
+  <div class="about-contribute"><div><div class="eyebrow">CONTRIBUTIONS</div><h3>Help make learning clearer.</h3><p>Contributions can include fixing bugs, improving explanations, adding test cases, refining accessibility, or building a new visualization. Read the contribution guide before opening a pull request.</p></div><div class="about-links"><a class="btn primary" href="README.md">Project documentation ↗</a><a class="btn secondary" href="CONTRIBUTING.md">Contribution guide ↗</a></div></div>
+  <p class="about-note">Educational project note: visualizations are intended to support learning. Benchmark timings depend on the browser and device, and saved progress/settings remain in the current browser unless a future backend is added.</p>
+</section>
 </main>
 <footer><a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a><p>Understand algorithms. Visualize logic. Master problem solving.</p><small>© 2026 AlgoVerse · Built for curious minds.</small></footer>
 <script src="assets/js/main.js"></script>
