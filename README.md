@@ -86,3 +86,8 @@ Bug reports, clearer explanations, accessibility fixes, test cases, and focused 
 ## Project status
 
 AlgoVerse is an evolving educational portfolio project. The features listed above are present in the current project version; suggested future improvements are not represented as completed features.
+
+
+## Automated Testing Lab
+
+Run built-in correctness checks for sorting, searching, graph traversal, recursion, and BST inorder traversal. Results include pass/fail status, total counts, pass rate, and elapsed time. These are in-browser educational reference tests; they do not replace full UI or device testing.

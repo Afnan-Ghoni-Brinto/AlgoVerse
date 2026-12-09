@@ -1504,3 +1504,52 @@ renderHashTable();
     else if(typeof reduceMotion.addListener==='function')reduceMotion.addListener(sync);
   }
 })();
+
+
+// Automated Testing Lab v25: small reference implementations with deterministic checks.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const runButton=$('runTests'),results=$('testResults');
+  if(!runButton||!results)return;
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const bubble=a=>{a=[...a];for(let i=0;i<a.length;i++)for(let k=0;k<a.length-i-1;k++)if(a[k]>a[k+1])[a[k],a[k+1]]=[a[k+1],a[k]];return a;};
+  const selection=a=>{a=[...a];for(let i=0;i<a.length;i++){let m=i;for(let k=i+1;k<a.length;k++)if(a[k]<a[m])m=k;[a[i],a[m]]=[a[m],a[i]];}return a;};
+  const insertion=a=>{a=[...a];for(let i=1;i<a.length;i++){const v=a[i];let k=i-1;while(k>=0&&a[k]>v){a[k+1]=a[k];k--;}a[k+1]=v;}return a;};
+  const merge=a=>{if(a.length<2)return [...a];const m=Math.floor(a.length/2);const l=merge(a.slice(0,m)),r=merge(a.slice(m)),out=[];while(l.length&&r.length)out.push(l[0]<=r[0]?l.shift():r.shift());return out.concat(l,r);};
+  const quick=a=>{if(a.length<2)return [...a];const pivot=a[Math.floor(a.length/2)],lo=a.filter((v,i)=>v<pivot),eq=a.filter(v=>v===pivot),hi=a.filter(v=>v>pivot);return quick(lo).concat(eq,quick(hi));};
+  const linear=(a,t)=>a.findIndex(v=>v===t);
+  const binary=(a,t)=>{let l=0,r=a.length-1;while(l<=r){const m=Math.floor((l+r)/2);if(a[m]===t)return m;if(a[m]<t)l=m+1;else r=m-1;}return -1;};
+  const bfs=(g,start)=>{const q=[start],seen=new Set([start]),out=[];while(q.length){const n=q.shift();out.push(n);(g[n]||[]).forEach(v=>{if(!seen.has(v)){seen.add(v);q.push(v);}});}return out;};
+  const dfs=(g,start)=>{const seen=new Set(),out=[];function visit(n){if(seen.has(n))return;seen.add(n);out.push(n);(g[n]||[]).forEach(visit);}visit(start);return out;};
+  const factorial=n=>n<=1?1:n*factorial(n-1);
+  const fibonacci=n=>n<=1?n:fibonacci(n-1)+fibonacci(n-2);
+  const bstInorder=root=>root?bstInorder(root.left).concat(root.value,bstInorder(root.right)):[];
+  const cases=[
+    ...[['Bubble Sort sorts mixed values',()=>same(bubble([5,1,4,2,8]),[1,2,4,5,8])],['Bubble Sort handles duplicates',()=>same(bubble([3,1,3,2]),[1,2,3,3])],['Selection Sort handles negative values',()=>same(selection([0,-4,7,2]),[-4,0,2,7])],['Insertion Sort handles an empty array',()=>same(insertion([]),[])],['Merge Sort handles repeated values',()=>same(merge([4,2,4,1,2]),[1,2,2,4,4])],['Quick Sort handles an already sorted array',()=>same(quick([1,2,3,4]),[1,2,3,4])]].map(([name,fn])=>({category:'sorting',name,detail:'Expected sorted output for the supplied input.',run:fn})),
+    {category:'searching',name:'Linear Search finds a present target',detail:'Find 7 in [3, 7, 9].',run:()=>linear([3,7,9],7)===1},
+    {category:'searching',name:'Linear Search reports a missing target',detail:'Return -1 when 5 is absent.',run:()=>linear([1,3,7],5)===-1},
+    {category:'searching',name:'Binary Search finds a middle target',detail:'Find 8 in [2,4,6,8,10].',run:()=>binary([2,4,6,8,10],8)===3},
+    {category:'searching',name:'Binary Search reports a missing target',detail:'Return -1 when 9 is absent.',run:()=>binary([2,4,6,8,10],9)===-1},
+    {category:'graphs',name:'BFS visits nodes level by level',detail:'Check traversal order from A.',run:()=>same(bfs({A:['B','C'],B:['D'],C:['E'],D:[],E:[]},'A'),['A','B','C','D','E'])},
+    {category:'graphs',name:'DFS follows the first available branch',detail:'Check depth-first traversal order from A.',run:()=>same(dfs({A:['B','C'],B:['D'],C:['E'],D:[],E:[]},'A'),['A','B','D','C','E'])},
+    {category:'recursion',name:'Factorial base case',detail:'factorial(0) should equal 1.',run:()=>factorial(0)===1},
+    {category:'recursion',name:'Factorial recursive result',detail:'factorial(5) should equal 120.',run:()=>factorial(5)===120},
+    {category:'recursion',name:'Fibonacci base case',detail:'fibonacci(1) should equal 1.',run:()=>fibonacci(1)===1},
+    {category:'recursion',name:'Fibonacci recursive result',detail:'fibonacci(8) should equal 21.',run:()=>fibonacci(8)===21},
+    {category:'structures',name:'BST inorder traversal is sorted',detail:'Visit a sample BST in ascending order.',run:()=>same(bstInorder({value:4,left:{value:2,left:{value:1},right:{value:3}},right:{value:6,left:{value:5},right:{value:7}}}),[1,2,3,4,5,6,7])}
+  ];
+  function render(items){
+    results.replaceChildren();
+    if(!items.length){const empty=document.createElement('div');empty.className='test-empty';empty.textContent='No tests in this category.';results.append(empty);return;}
+    items.forEach(item=>{const row=document.createElement('article');row.className='test-result '+(item.ok?'pass':'fail');const icon=document.createElement('span');icon.className='test-icon';icon.textContent=item.ok?'✓':'✕';const body=document.createElement('div');const title=document.createElement('b');title.textContent=item.name;const detail=document.createElement('small');detail.textContent=item.detail;body.append(title,detail);const state=document.createElement('span');state.className='test-state';state.textContent=item.ok?'PASS':'FAIL';row.append(icon,body,state);results.append(row);});
+  }
+  function clear(){['testTotal','testPassed','testFailed'].forEach(id=>$(id).textContent='0');$('testDuration').textContent='—';$('testProgressFill').style.width='0%';$('testStatus').textContent='Results cleared. Ready to run tests.';results.innerHTML='<div class="test-empty">Your test results will appear here.</div>';}
+  runButton.addEventListener('click',()=>{
+    const category=$('testCategory').value,selected=cases.filter(test=>category==='all'||test.category===category),start=performance.now();
+    const checked=selected.map(test=>{try{return {...test,ok:Boolean(test.run())};}catch(error){return {...test,ok:false,detail:test.detail+' Error: '+error.message};}});
+    const duration=performance.now()-start,passed=checked.filter(test=>test.ok).length,failed=checked.length-passed;
+    $('testTotal').textContent=checked.length;$('testPassed').textContent=passed;$('testFailed').textContent=failed;$('testDuration').textContent=duration.toFixed(2)+' ms';$('testProgressFill').style.width=(checked.length?passed/checked.length*100:0)+'%';$('testStatus').textContent=failed===0?'All selected tests passed. Great work!':failed+' test(s) need attention.';
+    render(checked);
+  });
+  $('clearTestResults').addEventListener('click',clear);
+})();

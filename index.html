@@ -12,7 +12,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" type="button" aria-label="Open navigation menu" aria-controls="nav" aria-expanded="false">☰</button>
-  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#about">About</a></nav>
+  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#about">About</a></nav>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☀ Light</button>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
@@ -455,6 +455,25 @@
       <label class="settings-motion"><span><b>Reduce motion</b><small>Minimize decorative transitions and animations.</small></span><input id="settingReducedMotion" type="checkbox"></label>
     </div>
     <div class="settings-actions"><button class="btn primary" id="saveSettings" type="button">Save preferences</button><button class="tool-button" id="resetSettings" type="button">Reset to defaults</button><span id="settingsStatus" role="status" aria-live="polite">Preferences are stored on this browser.</span></div>
+  </div>
+</section>
+
+
+<section class="section wrap" id="testLab" aria-labelledby="testLabTitle">
+  <div class="section-title"><div><div class="eyebrow">CHECK ALGORITHM CORRECTNESS</div><h2 id="testLabTitle">Automated <span>Testing Lab.</span></h2></div><p>Run built-in test cases against common algorithms. Each test checks an expected result and reports pass or fail, so you can practise validating logic—not just watching animations.</p></div>
+  <div class="lab test-lab-panel">
+    <div class="test-lab-toolbar">
+      <label class="settings-control" for="testCategory">Test category
+        <select id="testCategory"><option value="all">All categories</option><option value="sorting">Sorting</option><option value="searching">Searching</option><option value="graphs">Graph traversal</option><option value="recursion">Recursion</option><option value="structures">Data structures</option></select>
+      </label>
+      <button class="btn primary" id="runTests" type="button">▶ Run selected tests</button>
+      <button class="tool-button" id="clearTestResults" type="button">Clear results</button>
+    </div>
+    <div class="test-summary" aria-live="polite"><div><b id="testTotal">0</b><span>Total tests</span></div><div><b id="testPassed">0</b><span>Passed</span></div><div><b id="testFailed">0</b><span>Failed</span></div><div><b id="testDuration">—</b><span>Duration</span></div></div>
+    <div class="test-progress" aria-label="Test pass rate"><span id="testProgressFill"></span></div>
+    <p class="test-status" id="testStatus" role="status" aria-live="polite">Ready. Choose a category or run all test cases.</p>
+    <div class="test-results" id="testResults" aria-live="polite"><div class="test-empty">Your test results will appear here.</div></div>
+    <p class="playground-note">These are educational, in-browser checks for the included reference implementations. They do not automatically test every visualizer UI or replace manual browser testing.</p>
   </div>
 </section>
 
