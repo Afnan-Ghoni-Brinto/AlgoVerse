@@ -303,3 +303,21 @@ body.reduce-motion .test-progress span{transition:none}
 body.light-theme .roadmap-phase,body.light-theme .roadmap-item{background:#fff}body.light-theme .roadmap-overview{background:#fff;border-color:#dbe3ef}
 @media(max-width:650px){.roadmap-items{grid-template-columns:1fr}.roadmap-phase-head{grid-template-columns:auto 1fr}.roadmap-level{grid-column:2;justify-self:start}.roadmap-overview{padding:14px}}
 body.reduce-motion .roadmap-progress span{transition:none}
+
+/* Algorithm Comparison Lab v27 */
+.compare-panel{padding:clamp(17px,3vw,30px)}
+.compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:end}
+.compare-controls label,.compare-input label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:11px;font-weight:700}
+.compare-controls select,.compare-input input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:12px}
+.compare-controls .btn{min-height:40px;justify-content:center}
+.compare-input{display:grid;gap:8px;margin-top:18px}.compare-input small{font-size:10px;color:var(--muted)}
+.compare-status{margin:18px 0 12px;color:var(--muted);font-size:12px}
+.compare-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.compare-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.compare-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.compare-card-head h3{margin:0;font:600 16px var(--display);color:var(--text)}.compare-card-head span{font-size:8px;letter-spacing:1px;color:var(--cyan);font-weight:800}
+.compare-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.compare-metrics>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 9px;border-radius:9px;background:color-mix(in srgb,var(--cyan) 6%,transparent)}.compare-metrics small{font-size:9px;color:var(--muted)}.compare-metrics b{font:700 17px var(--display);color:var(--text);overflow-wrap:anywhere}
+.compare-card>p{margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.compare-verdict{margin-top:14px;padding:14px;border:1px solid color-mix(in srgb,var(--cyan) 35%,transparent);border-radius:10px;color:var(--text);font-size:12px;line-height:1.6}
+.compare-note{margin:13px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+body.light-theme .compare-card{background:#fff;border-color:#dbe3ef}body.light-theme .compare-controls select,body.light-theme .compare-input input{background:#fff;color:#172033;border-color:#dbe3ef}
+@media(max-width:650px){.compare-controls,.compare-results{grid-template-columns:1fr}.compare-card{padding:15px}.compare-metrics b{font-size:15px}}

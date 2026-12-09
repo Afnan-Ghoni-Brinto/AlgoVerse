@@ -1581,3 +1581,66 @@ renderHashTable();
   reset.addEventListener('click',()=>{boxes.forEach(box=>box.checked=false);try{localStorage.removeItem(key);}catch(error){}update(false);text.textContent='Progress reset. Start with the Foundation phase.';});
   update(false);
 })();
+
+// Algorithm Comparison Lab v27: compare two sorting implementations on identical input.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const run=$('runCompare');
+  if(!run)return;
+  const labels={bubble:'Bubble Sort',selection:'Selection Sort',insertion:'Insertion Sort',merge:'Merge Sort',quick:'Quick Sort'};
+  const complexity={bubble:'Time: O(n²) · Space: O(1)',selection:'Time: O(n²) · Space: O(1)',insertion:'Time: O(n²) · Space: O(1)',merge:'Time: O(n log n) · Space: O(n)',quick:'Time: O(n log n) average · Space: O(log n) average'};
+  function execute(kind,input){
+    const a=[...input];let comparisons=0,writes=0;
+    const cmp=(x,y)=>{comparisons++;return x-y;};
+    if(kind==='bubble'){
+      for(let i=0;i<a.length-1;i++){let changed=false;for(let j=0;j<a.length-i-1;j++)if(cmp(a[j],a[j+1])>0){[a[j],a[j+1]]=[a[j+1],a[j]];writes+=2;changed=true;}if(!changed)break;}
+    }else if(kind==='selection'){
+      for(let i=0;i<a.length-1;i++){let min=i;for(let j=i+1;j<a.length;j++)if(cmp(a[j],a[min])<0)min=j;if(min!==i){[a[i],a[min]]=[a[min],a[i]];writes+=2;}}
+    }else if(kind==='insertion'){
+      for(let i=1;i<a.length;i++){const value=a[i];let j=i-1;while(j>=0&&cmp(a[j],value)>0){a[j+1]=a[j];writes++;j--;}a[j+1]=value;writes++;}
+    }else if(kind==='merge'){
+      function sort(list){if(list.length<2)return list;const mid=Math.floor(list.length/2),left=sort(list.slice(0,mid)),right=sort(list.slice(mid)),out=[];let i=0,j=0;while(i<left.length&&j<right.length)out.push(cmp(left[i],right[j])<=0?left[i++]:right[j++]);while(i<left.length)out.push(left[i++]);while(j<right.length)out.push(right[j++]);writes+=out.length;return out;}
+      return finish(sort(a));
+    }else if(kind==='quick'){
+      function sort(list){if(list.length<2)return list;const pivot=list[Math.floor(list.length/2)],low=[],equal=[],high=[];for(const value of list){const order=cmp(value,pivot);if(order<0)low.push(value);else if(order>0)high.push(value);else equal.push(value);}return sort(low).concat(equal,sort(high));}
+      const sorted=sort(a);writes=sorted.length;return finish(sorted);
+    }
+    return finish(a);
+    function finish(sorted){return {sorted,comparisons,writes};}
+  }
+  function inputValues(){
+    const custom=$('compareCustom').value.trim();
+    if(custom){const parts=custom.split(',').map(value=>value.trim());if(parts.some(value=>value===''||!/^[-+]?\d+$/.test(value)))throw new Error('Enter whole numbers separated by commas.');if(parts.length<2||parts.length>500)throw new Error('Custom input must contain between 2 and 500 integers.');const values=parts.map(Number);if(values.some(value=>!Number.isSafeInteger(value)))throw new Error('Use integers within the JavaScript safe integer range.');return values;}
+    const size=Number($('compareSize').value),pattern=$('comparePattern').value;
+    const values=Array.from({length:size},()=>Math.floor(Math.random()*1000));
+    if(pattern==='sorted')values.sort((a,b)=>a-b);else if(pattern==='reverse')values.sort((a,b)=>b-a);
+    return values;
+  }
+  const fmt=value=>new Intl.NumberFormat().format(value);
+  function display(prefix,kind,result,elapsed){
+    $('compareName'+prefix).textContent=labels[kind];
+    $('compare'+prefix+'Comparisons').textContent=fmt(result.comparisons);
+    $('compare'+prefix+'Writes').textContent=fmt(result.writes);
+    $('compare'+prefix+'Time').textContent=elapsed.toFixed(3)+' ms';
+    $('compare'+prefix+'Complexity').textContent=complexity[kind];
+  }
+  run.addEventListener('click',()=>{
+    try{
+      const input=inputValues(),first=$('compareFirst').value,second=$('compareSecond').value;
+      $('compareStatus').textContent='Running both algorithms on the same '+input.length+' values…';
+      // Warm-up calls reduce first-run JIT effects; displayed metrics use a separate timed run.
+      execute(first,input);execute(second,input);
+      let start=performance.now(),a=execute(first,input),timeA=performance.now()-start;
+      start=performance.now();let b=execute(second,input),timeB=performance.now()-start;
+      const expected=[...input].sort((x,y)=>x-y),validA=JSON.stringify(a.sorted)===JSON.stringify(expected),validB=JSON.stringify(b.sorted)===JSON.stringify(expected);
+      display('A',first,a,timeA);display('B',second,b,timeB);
+      if(!validA||!validB)throw new Error('A sorting result failed validation. Please report this issue.');
+      const fewer=a.comparisons===b.comparisons?'Both used the same number of comparisons.':(a.comparisons<b.comparisons?labels[first]:labels[second])+' used fewer comparisons.';
+      const faster=timeA===timeB?'Their measured times were effectively tied.':(timeA<timeB?labels[first]:labels[second])+' was faster in this run.';
+      $('compareVerdict').textContent=fewer+' '+faster+' Both outputs passed sorted-order validation.';
+      $('compareStatus').textContent='Comparison complete · '+input.length+' input values · both outputs validated.';
+    }catch(error){$('compareStatus').textContent=error.message;}
+  });
+  $('compareFirst').addEventListener('change',()=>{$('compareNameA').textContent=labels[$('compareFirst').value];$('compareAComplexity').textContent=complexity[$('compareFirst').value];});
+  $('compareSecond').addEventListener('change',()=>{$('compareNameB').textContent=labels[$('compareSecond').value];$('compareBComplexity').textContent=complexity[$('compareSecond').value];});
+})();

@@ -91,3 +91,8 @@ AlgoVerse is an evolving educational portfolio project. The features listed abov
 ## Automated Testing Lab
 
 Run built-in correctness checks for sorting, searching, graph traversal, recursion, and BST inorder traversal. Results include pass/fail status, total counts, pass rate, and elapsed time. These are in-browser educational reference tests; they do not replace full UI or device testing.
+
+
+## Algorithm Comparison Lab (v27)
+
+Compare two sorting algorithms on identical random, sorted, reverse-sorted, or custom integer inputs. The lab reports comparisons, writes/moves, browser execution time, and validates both outputs against a sorted reference. Browser timings vary by device and load; operation counts are more stable for learning.
