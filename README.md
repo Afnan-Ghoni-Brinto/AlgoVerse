@@ -96,3 +96,8 @@ Run built-in correctness checks for sorting, searching, graph traversal, recursi
 ## Algorithm Comparison Lab (v27)
 
 Compare two sorting algorithms on identical random, sorted, reverse-sorted, or custom integer inputs. The lab reports comparisons, writes/moves, browser execution time, and validates both outputs against a sorted reference. Browser timings vary by device and load; operation counts are more stable for learning.
+
+
+## Export Center
+
+The Export Center downloads a browser-local learning progress report as JSON and the latest validated sorting comparison as CSV. Reports are generated on the user's device; no account or server upload is involved. A comparison CSV becomes available after a successful run in **Compare Algorithms**.

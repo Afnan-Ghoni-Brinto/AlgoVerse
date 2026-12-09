@@ -321,3 +321,16 @@ body.reduce-motion .roadmap-progress span{transition:none}
 .compare-note{margin:13px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
 body.light-theme .compare-card{background:#fff;border-color:#dbe3ef}body.light-theme .compare-controls select,body.light-theme .compare-input input{background:#fff;color:#172033;border-color:#dbe3ef}
 @media(max-width:650px){.compare-controls,.compare-results{grid-template-columns:1fr}.compare-card{padding:15px}.compare-metrics b{font-size:15px}}
+
+
+/* Export Center */
+.export-panel{padding:clamp(18px,3vw,30px)}
+.export-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.export-card{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0;padding:22px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.export-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--cyan) 12%,transparent);color:var(--cyan);font-size:22px}
+.export-card h3{margin:0;color:var(--text);font:600 17px var(--display)}
+.export-card p{margin:0 0 5px;color:var(--muted);font-size:12px;line-height:1.7;flex:1}
+.export-card small,.export-status{color:var(--muted);font-size:11px;line-height:1.6}
+.export-status{margin:16px 0 0}
+body.light-theme .export-card{background:#fff;border-color:#dbe3ef}
+@media(max-width:650px){.export-grid{grid-template-columns:1fr}.export-card{padding:17px}}

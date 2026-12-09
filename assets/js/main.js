@@ -1639,8 +1639,37 @@ renderHashTable();
       const faster=timeA===timeB?'Their measured times were effectively tied.':(timeA<timeB?labels[first]:labels[second])+' was faster in this run.';
       $('compareVerdict').textContent=fewer+' '+faster+' Both outputs passed sorted-order validation.';
       $('compareStatus').textContent='Comparison complete · '+input.length+' input values · both outputs validated.';
+      try{localStorage.setItem('algoVerseLastComparison',JSON.stringify({date:new Date().toISOString(),input,first:{key:first,name:labels[first],comparisons:a.comparisons,writes:a.writes,timeMs:Number(timeA.toFixed(4)),complexity:complexity[first]},second:{key:second,name:labels[second],comparisons:b.comparisons,writes:b.writes,timeMs:Number(timeB.toFixed(4)),complexity:complexity[second]},validated:true}));}catch(storageError){}
+      document.dispatchEvent(new Event('algoverse-comparison-saved'));
     }catch(error){$('compareStatus').textContent=error.message;}
   });
   $('compareFirst').addEventListener('change',()=>{$('compareNameA').textContent=labels[$('compareFirst').value];$('compareAComplexity').textContent=complexity[$('compareFirst').value];});
   $('compareSecond').addEventListener('change',()=>{$('compareNameB').textContent=labels[$('compareSecond').value];$('compareBComplexity').textContent=complexity[$('compareSecond').value];});
+})();
+
+
+// Export Center: downloads browser-local learning data without sending it anywhere.
+(()=>{
+  const $=id=>document.getElementById(id);
+  const safeRead=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch(error){return fallback;}};
+  const roadmap=()=>Array.from(document.querySelectorAll('[data-roadmap]')).map(box=>({milestone:box.dataset.roadmap,completed:Boolean(box.checked)}));
+  const download=(filename,content,type)=>{
+    const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const link=document.createElement('a');
+    link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  const state=$('exportStatus'),compareState=$('exportCompareState');
+  function updateComparisonState(){const report=safeRead('algoVerseLastComparison',null);compareState.textContent=report&&report.validated?'Latest comparison available · '+report.input.length+' values · '+new Date(report.date).toLocaleString():'No comparison report saved yet.';}
+  $('exportProgress').addEventListener('click',()=>{
+    const answered=Number(localStorage.getItem('algoVerseQuizAnswered')||0),correct=Number(localStorage.getItem('algoVerseQuizCorrect')||0);
+    const report={title:'AlgoVerse Learning Progress Report',exportedAt:new Date().toISOString(),storageNote:'This report contains data saved in this browser only.',practice:{points:Number(localStorage.getItem('algoVersePracticeScore')||0),completedChallenges:safeRead('algoVersePracticeCompleted',[])},quiz:{questionsAnswered:answered,correctAnswers:correct,accuracyPercent:answered?Number((correct/answered*100).toFixed(1)):0},roadmap:{milestones:roadmap()},preferences:safeRead('algoVersePreferences',{}),theme:localStorage.getItem('algoVerseTheme')||'dark'};
+    download('algoverse-learning-progress.json',JSON.stringify(report,null,2),'application/json');state.textContent='Learning progress report downloaded.';
+  });
+  $('exportComparison').addEventListener('click',()=>{
+    const report=safeRead('algoVerseLastComparison',null);
+    if(!report||!report.validated){state.textContent='Run a successful comparison in Compare Algorithms before exporting its report.';return;}
+    const rows=[['Date','Input size','Input values','Algorithm','Comparisons','Writes or moves','Execution time (ms)','Complexity','Output validated'],...['first','second'].map(key=>{const item=report[key];return [report.date,report.input.length,report.input.join(' '),item.name,item.comparisons,item.writes,item.timeMs,item.complexity,'Yes'];})];
+    const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    download('algoverse-algorithm-comparison.csv',csv,'text/csv;charset=utf-8');state.textContent='Latest comparison CSV downloaded.';
+  });
+  updateComparisonState();document.addEventListener('algoverse-comparison-saved',updateComparisonState);
 })();
