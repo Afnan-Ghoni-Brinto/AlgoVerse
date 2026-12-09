@@ -1553,3 +1553,31 @@ renderHashTable();
   });
   $('clearTestResults').addEventListener('click',clear);
 })();
+
+
+// Algorithm Roadmap v26: save milestone completion locally in this browser.
+(()=>{
+  const boxes=[...document.querySelectorAll('[data-roadmap]')];
+  const key='algoVerseRoadmapProgress';
+  const text=document.getElementById('roadmapProgressText');
+  const percent=document.getElementById('roadmapPercent');
+  const fill=document.getElementById('roadmapProgressFill');
+  const bar=document.getElementById('roadmapProgress');
+  const reset=document.getElementById('resetRoadmap');
+  if(!boxes.length||!text||!percent||!fill||!bar||!reset)return;
+  function read(){try{const value=JSON.parse(localStorage.getItem(key)||'{}');return value&&typeof value==='object'?value:{};}catch(error){return {};}}
+  function update(save=true){
+    const done=boxes.filter(box=>box.checked).length;
+    const total=boxes.length;
+    const rate=total?Math.round(done/total*100):0;
+    text.textContent=done+' of '+total+' milestones completed';
+    percent.textContent=rate+'%';
+    fill.style.width=rate+'%';
+    bar.setAttribute('aria-valuenow',String(rate));
+    boxes.forEach(box=>box.closest('.roadmap-item')?.classList.toggle('completed',box.checked));
+    if(save){const state={};boxes.forEach(box=>state[box.dataset.roadmap]=box.checked);try{localStorage.setItem(key,JSON.stringify(state));}catch(error){text.textContent=done+' of '+total+' completed (could not save in this browser)';}}
+  }
+  const saved=read();boxes.forEach(box=>{box.checked=saved[box.dataset.roadmap]===true;box.addEventListener('change',()=>update(true));});
+  reset.addEventListener('click',()=>{boxes.forEach(box=>box.checked=false);try{localStorage.removeItem(key);}catch(error){}update(false);text.textContent='Progress reset. Start with the Foundation phase.';});
+  update(false);
+})();

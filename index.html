@@ -12,7 +12,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" type="button" aria-label="Open navigation menu" aria-controls="nav" aria-expanded="false">☰</button>
-  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#about">About</a></nav>
+  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#roadmap">Roadmap</a><a href="#about">About</a></nav>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☀ Light</button>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
@@ -474,6 +474,58 @@
     <p class="test-status" id="testStatus" role="status" aria-live="polite">Ready. Choose a category or run all test cases.</p>
     <div class="test-results" id="testResults" aria-live="polite"><div class="test-empty">Your test results will appear here.</div></div>
     <p class="playground-note">These are educational, in-browser checks for the included reference implementations. They do not automatically test every visualizer UI or replace manual browser testing.</p>
+  </div>
+</section>
+
+
+<section class="section wrap" id="roadmap" aria-labelledby="roadmapTitle">
+  <div class="section-title"><div><div class="eyebrow">YOUR STEP-BY-STEP LEARNING PATH</div><h2 id="roadmapTitle">Algorithm <span>Roadmap.</span></h2></div><p>Follow a structured path from core programming ideas to advanced algorithms. Mark each milestone as complete and track your progress on this browser.</p></div>
+  <div class="lab roadmap-panel">
+    <div class="roadmap-overview">
+      <div><span class="roadmap-kicker">YOUR PROGRESS</span><strong id="roadmapProgressText">0 of 16 milestones completed</strong></div>
+      <div class="roadmap-percent" id="roadmapPercent">0%</div>
+      <div class="roadmap-progress" role="progressbar" aria-label="Roadmap completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="roadmapProgress"><span id="roadmapProgressFill"></span></div>
+      <button class="tool-button" id="resetRoadmap" type="button">Reset progress</button>
+    </div>
+    <div class="roadmap-phases">
+      <article class="roadmap-phase">
+        <div class="roadmap-phase-head"><span class="roadmap-step">01</span><div><h3>Foundation</h3><p>Build confidence with arrays, basic operations, and complexity.</p></div><span class="roadmap-level">BEGINNER</span></div>
+        <div class="roadmap-items">
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="arrays"><span><b>Arrays and basic operations</b><small>Understand indexing, traversal, insertion, and deletion.</small><a href="#playground">Open Array Playground ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="linear-search"><span><b>Linear and binary search</b><small>Learn how to find values and why sorted input matters.</small><a href="#searchLab">Open Searching Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="sorting"><span><b>Basic sorting algorithms</b><small>Compare Bubble, Selection, and Insertion Sort.</small><a href="#lab">Open Sorting Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="big-o"><span><b>Big O time and space complexity</b><small>Recognize constant, logarithmic, linear, and quadratic growth.</small><a href="#complexityLab">Open Big O Analyzer ↗</a></span></label>
+        </div>
+      </article>
+      <article class="roadmap-phase">
+        <div class="roadmap-phase-head"><span class="roadmap-step">02</span><div><h3>Core Data Structures</h3><p>Choose the right way to store and organize information.</p></div><span class="roadmap-level">BEGINNER → INTERMEDIATE</span></div>
+        <div class="roadmap-items">
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="stack-queue"><span><b>Stacks and queues</b><small>Understand LIFO and FIFO operations.</small><a href="#dataLab">Open Data Structures Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="linked-hashing"><span><b>Hash tables and collisions</b><small>Explore hashing, probing, insertion, and deletion.</small><a href="#hashLab">Open Hash Table Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="trees-heaps"><span><b>Trees, heaps, and traversals</b><small>Practise BST traversals and heap operations.</small><a href="#treeLab">Open Binary Tree Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="recursion"><span><b>Recursion and call stacks</b><small>Identify base cases and follow recursive calls.</small><a href="#codeStudio">Open Code Explanation Studio ↗</a></span></label>
+        </div>
+      </article>
+      <article class="roadmap-phase">
+        <div class="roadmap-phase-head"><span class="roadmap-step">03</span><div><h3>Algorithmic Thinking</h3><p>Learn to solve problems that involve choices, states, and connections.</p></div><span class="roadmap-level">INTERMEDIATE</span></div>
+        <div class="roadmap-items">
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="graph-traversal"><span><b>Graph traversal: BFS and DFS</b><small>Explore connected nodes and traversal order.</small><a href="#graphLab">Open Graph Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="shortest-path"><span><b>Shortest paths with Dijkstra</b><small>Find shortest distances in a weighted graph.</small><a href="#dijkstraLab">Open Dijkstra Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="dynamic-programming"><span><b>Dynamic programming</b><small>Practise Fibonacci, Knapsack, and LCS.</small><a href="#dpLab">Open Dynamic Programming Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="advanced-sorting"><span><b>Merge Sort and Quick Sort</b><small>Understand divide-and-conquer sorting.</small><a href="#performanceLab">Compare Sorting Performance ↗</a></span></label>
+        </div>
+      </article>
+      <article class="roadmap-phase">
+        <div class="roadmap-phase-head"><span class="roadmap-step">04</span><div><h3>Practice and Mastery</h3><p>Apply what you learned, validate your work, and explain your choices.</p></div><span class="roadmap-level">INTERMEDIATE → ADVANCED</span></div>
+        <div class="roadmap-items">
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="quiz"><span><b>Check your understanding</b><small>Answer topic-based questions and review explanations.</small><a href="#quizLab">Open Quiz Center ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="practice"><span><b>Solve practice challenges</b><small>Work through problems and test your solutions.</small><a href="#practiceLab">Open Practice Arena ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="testing"><span><b>Validate algorithm correctness</b><small>Run test cases and inspect any failed result.</small><a href="#testLab">Open Automated Testing Lab ↗</a></span></label>
+          <label class="roadmap-item"><input type="checkbox" data-roadmap="benchmark"><span><b>Compare performance and explain trade-offs</b><small>Benchmark algorithms and justify which one fits a problem.</small><a href="#performanceLab">Open Performance Lab ↗</a></span></label>
+        </div>
+      </article>
+    </div>
+    <p class="roadmap-note">This roadmap is a suggested learning sequence, not a graded course. Your checked milestones are saved locally in this browser; they are not synced between devices.</p>
   </div>
 </section>
 
