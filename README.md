@@ -101,3 +101,8 @@ Compare two sorting algorithms on identical random, sorted, reverse-sorted, or c
 ## Export Center
 
 The Export Center downloads a browser-local learning progress report as JSON and the latest validated sorting comparison as CSV. Reports are generated on the user's device; no account or server upload is involved. A comparison CSV becomes available after a successful run in **Compare Algorithms**.
+
+
+## Profile & Achievements
+
+The Profile section summarizes browser-local practice points, completed challenges, quiz activity, and roadmap milestones. It includes six progress-based achievements and an optional display name. This is a local learning profile, not an account system; data stays in the current browser and is not synced across devices.

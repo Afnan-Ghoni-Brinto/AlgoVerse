@@ -1673,3 +1673,38 @@ renderHashTable();
   });
   updateComparisonState();document.addEventListener('algoverse-comparison-saved',updateComparisonState);
 })();
+
+
+/* Profile & Achievements v29 */
+(()=>{
+  const $=id=>document.getElementById(id);const root=$('profile');if(!root)return;
+  const read=(key,fallback)=>{try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(error){return fallback;}};
+  const safeNumber=key=>{const value=Number(localStorage.getItem(key)||0);return Number.isFinite(value)&&value>0?value:0;};
+  const nameKey='algoVerseDisplayName';const nameInput=$('profileName');
+  const achievements=[
+    {id:'first-challenge',title:'First Challenge',icon:'✦',description:'Complete your first practice challenge.',test:s=>s.challenges>=1,progress:s=>Math.min(s.challenges,1),goal:1},
+    {id:'practice-set',title:'Practice Builder',icon:'⌘',description:'Complete all four practice challenges.',test:s=>s.challenges>=4,progress:s=>Math.min(s.challenges,4),goal:4},
+    {id:'quiz-curious',title:'Quiz Explorer',icon:'◇',description:'Answer at least five quiz questions.',test:s=>s.answered>=5,progress:s=>Math.min(s.answered,5),goal:5},
+    {id:'quiz-accuracy',title:'Careful Thinker',icon:'◎',description:'Reach 80% quiz accuracy after at least five answers.',test:s=>s.answered>=5&&s.accuracy>=80,progress:s=>s.answered<5?s.answered:Math.min(Math.round(s.accuracy/20),5),goal:5,progressText:s=>s.answered<5?(s.answered+'/5 answers'):(s.accuracy+'% accuracy')},
+    {id:'roadmap-starter',title:'Roadmap Starter',icon:'↗',description:'Complete four learning roadmap milestones.',test:s=>s.milestones>=4,progress:s=>Math.min(s.milestones,4),goal:4},
+    {id:'roadmap-master',title:'Roadmap Finisher',icon:'★',description:'Complete all 16 learning roadmap milestones.',test:s=>s.milestones>=16,progress:s=>Math.min(s.milestones,16),goal:16}
+  ];
+  function snapshot(){
+    const completed=read('algoVersePracticeCompleted',[]);const answered=safeNumber('algoVerseQuizAnswered');const correct=safeNumber('algoVerseQuizCorrect');
+    const roadmap=Array.from(document.querySelectorAll('[data-roadmap]')).filter(box=>box.checked).length;
+    return {points:safeNumber('algoVersePracticeScore'),challenges:Array.isArray(completed)?completed.length:0,answered,accuracy:answered?Math.round(correct/answered*100):0,milestones:roadmap};
+  }
+  function render(){
+    const s=snapshot();const name=(localStorage.getItem(nameKey)||'').trim();
+    $('profileGreeting').textContent=name?'Welcome, '+name:'Welcome, learner';
+    $('profileSummary').textContent=s.challenges||s.answered||s.milestones?'Your learning activity is adding up. Keep exploring and practising.':'Start a challenge, answer a quiz, or complete a roadmap milestone to unlock achievements.';
+    $('profilePoints').textContent=s.points.toLocaleString();$('profileChallenges').textContent=s.challenges;$('profileQuizAnswers').textContent=s.answered;$('profileMilestones').textContent=s.milestones+' / 16';
+    const unlocked=achievements.filter(item=>item.test(s)).length;$('achievementCount').textContent=unlocked+' / '+achievements.length+' unlocked';
+    $('achievementGrid').innerHTML=achievements.map(item=>{const earned=item.test(s);const progress=Math.max(0,Math.min(item.goal,item.progress(s)));const detail=item.progressText?item.progressText(s):(progress+' / '+item.goal);return `<article class="achievement-card ${earned?'earned':'locked'}"><div class="achievement-icon" aria-hidden="true">${item.icon}</div><div class="achievement-copy"><div class="achievement-title-row"><h4>${item.title}</h4><span>${earned?'UNLOCKED':'LOCKED'}</span></div><p>${item.description}</p><div class="achievement-progress" role="progressbar" aria-label="${item.title} progress" aria-valuemin="0" aria-valuemax="${item.goal}" aria-valuenow="${progress}"><i style="width:${Math.round(progress/item.goal*100)}%"></i></div><small>${detail}</small></div></article>`;}).join('');
+  }
+  nameInput.value=localStorage.getItem(nameKey)||'';
+  $('saveProfileName').addEventListener('click',()=>{const name=nameInput.value.trim().slice(0,32);try{if(name)localStorage.setItem(nameKey,name);else localStorage.removeItem(nameKey);$('profileNameStatus').textContent=name?'Display name saved on this browser.':'Display name cleared.';render();}catch(error){$('profileNameStatus').textContent='Could not save the name. Browser storage may be unavailable.';}});
+  window.addEventListener('storage',render);document.addEventListener('algoverse-progress',render);document.addEventListener('algoverse-roadmap-updated',render);
+  document.querySelectorAll('[data-roadmap]').forEach(box=>box.addEventListener('change',()=>setTimeout(render,0)));
+  render();
+})();
