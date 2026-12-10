@@ -113,3 +113,8 @@ The Profile section summarizes browser-local practice points, completed challeng
 AlgoVerse includes a browser-local Certificate Center for unlocked learning milestones. Choose an achievement in the Certificates section and open the print dialog; select **Save as PDF** to keep a copy. The certificate uses the display name saved in Profile & Achievements.
 
 These certificates are personal learning recognition only. They are not accredited qualifications, formal academic credentials, or independently verified awards. Progress is read from the current browser's local storage.
+
+
+## Notifications & Activity Center (v32)
+
+The Activity section summarizes practice, quiz, and roadmap progress and records selected learning actions in browser local storage. Use **Clear activity** to clear the activity feed; this does not reset learning progress.

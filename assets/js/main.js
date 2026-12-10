@@ -1806,3 +1806,39 @@ renderHashTable();
   dialog.addEventListener('click',event=>{if(event.target===dialog)close();});
   document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if(!dialog.classList.contains('open'))open();else input.focus();}else if(event.key==='Escape'&&dialog.classList.contains('open'))close();else if(event.key==='Tab'&&dialog.classList.contains('open')){const focusable=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled)')];if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
 })();
+
+
+/* Notifications & Activity Center v32 */
+(()=>{
+  const $=id=>document.getElementById(id);
+  const feed=$('activityFeed'),notices=$('activityNotifications');
+  if(!feed||!notices)return;
+  const KEY='algoVerseActivityLogV32';
+  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}};
+  const save=items=>{try{localStorage.setItem(KEY,JSON.stringify(items.slice(0,30)));}catch(e){}};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stamp=t=>{try{return new Date(t).toLocaleString();}catch(e){return 'Recently';}};
+  function add(title,detail,icon='✦'){const items=read();if(items[0]&&items[0].title===title&&Date.now()-items[0].time<4000)return;items.unshift({title,detail,icon,time:Date.now()});save(items);render();}
+  function render(){const items=read();$('activityCount').textContent=items.length+' event'+(items.length===1?'':'s');feed.innerHTML=items.length?items.map(x=>`<article class="activity-item"><span class="activity-icon" aria-hidden="true">${esc(x.icon||'✦')}</span><div><strong>${esc(x.title)}</strong><p>${esc(x.detail)}</p><time>${esc(stamp(x.time))}</time></div></article>`).join(''):'<div class="activity-empty">No recent activity yet. Try a quiz, complete a challenge, or update your roadmap.</div>';
+    const notifications=[];
+    let completed=0,answered=0,milestones=0;
+    try{completed=JSON.parse(localStorage.getItem('algoVersePracticeCompleted')||'[]').length;}catch(e){}
+    try{answered=Number(localStorage.getItem('algoVerseQuizAnswered')||0);}catch(e){}
+    try{const r=JSON.parse(localStorage.getItem('algoVerseRoadmapProgress')||'{}');milestones=Object.values(r).filter(Boolean).length;}catch(e){}
+    if(completed>0)notifications.push({title:'Practice progress',detail:`${completed} practice challenge${completed===1?'':'s'} completed. Keep building your problem-solving skills.`,icon:'✓'});
+    if(answered>=5)notifications.push({title:'Quiz milestone',detail:`You have answered ${answered} quiz questions. Check your profile for achievement progress.`,icon:'◇'});
+    if(milestones>=4)notifications.push({title:'Roadmap progress',detail:`${milestones} learning milestones completed. Your roadmap is moving forward.`,icon:'↗'});
+    if(!notifications.length)notifications.push({title:'Welcome to AlgoVerse',detail:'Your learning milestones will appear here as you use the labs, quizzes, and roadmap.',icon:'✦'});
+    notices.innerHTML=notifications.map(x=>`<article class="activity-item"><span class="activity-icon" aria-hidden="true">${esc(x.icon)}</span><div><strong>${esc(x.title)}</strong><p>${esc(x.detail)}</p></div></article>`).join('');
+  }
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const id=t.id||'',txt=(t.textContent||'').trim();
+    if(id==='runPractice'||id==='practiceRun'||/run tests/i.test(txt))add('Practice challenge attempted','You ran a practice challenge. Check the Practice Arena for your test results.','⌘');
+    else if(id==='submitQuiz'||id==='quizSubmit'||/check answer|submit answer/i.test(txt))add('Quiz answer submitted','You submitted an answer in the Quiz & Knowledge Center.','◇');
+    else if(id==='generateCertificate')add('Certificate generated','You generated a printable learning recognition certificate.','★');
+    else if(id==='resetRoadmap')add('Roadmap reset','The learning roadmap progress was reset.','↺');
+  });
+  document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-roadmap]')&&t.checked)add('Roadmap milestone completed',t.closest('.roadmap-item')?.innerText.trim().slice(0,110)||'A learning milestone was marked complete.','↗');});
+  const quizOptions=$('quizOptions');if(quizOptions)quizOptions.addEventListener('click',e=>{if(e.target.closest('button,[role="button"],label'))add('Quiz option selected','You interacted with a quiz question.','◇');});
+  $('clearNotifications').addEventListener('click',()=>{save([]);render();});
+  render();
+})();

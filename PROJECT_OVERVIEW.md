@@ -58,3 +58,8 @@ Potential improvements include automated browser tests, broader screen-reader te
 
 ## Global Search
 The header search opens a keyboard-accessible search dialog covering the learning labs, individual algorithm concepts, resources, and personal progress sections. It supports category filters, live results, arrow-key selection, Enter to navigate, Escape to close, and the Ctrl/Cmd+K shortcut.
+
+
+## Notifications & Activity Center (v32)
+
+The Activity section summarizes practice, quiz, and roadmap progress and records selected learning actions in browser local storage. Use **Clear activity** to clear the activity feed; this does not reset learning progress.
