@@ -106,3 +106,9 @@ The Export Center downloads a browser-local learning progress report as JSON and
 ## Profile & Achievements
 
 The Profile section summarizes browser-local practice points, completed challenges, quiz activity, and roadmap milestones. It includes six progress-based achievements and an optional display name. This is a local learning profile, not an account system; data stays in the current browser and is not synced across devices.
+
+## Certificate Center
+
+AlgoVerse includes a browser-local Certificate Center for unlocked learning milestones. Choose an achievement in the Certificates section and open the print dialog; select **Save as PDF** to keep a copy. The certificate uses the display name saved in Profile & Achievements.
+
+These certificates are personal learning recognition only. They are not accredited qualifications, formal academic credentials, or independently verified awards. Progress is read from the current browser's local storage.

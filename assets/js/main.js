@@ -1708,3 +1708,40 @@ renderHashTable();
   document.querySelectorAll('[data-roadmap]').forEach(box=>box.addEventListener('change',()=>setTimeout(render,0)));
   render();
 })();
+
+
+/* Certificate Center v30: printable browser-local milestone recognition. */
+(()=>{
+  const $=id=>document.getElementById(id);
+  const select=$('certificateAchievement'),button=$('generateCertificate'),status=$('certificateStatus'),preview=$('certificatePreview');
+  if(!select||!button||!status||!preview)return;
+  const items=[
+    {id:'first-challenge',title:'First Challenge',description:'Completed a first practice challenge.',test:s=>s.challenges>=1},
+    {id:'practice-set',title:'Practice Builder',description:'Completed all four practice challenges.',test:s=>s.challenges>=4},
+    {id:'quiz-curious',title:'Quiz Explorer',description:'Answered at least five quiz questions.',test:s=>s.answered>=5},
+    {id:'quiz-accuracy',title:'Careful Thinker',description:'Reached at least 80% quiz accuracy after five or more answers.',test:s=>s.answered>=5&&s.accuracy>=80},
+    {id:'roadmap-starter',title:'Roadmap Starter',description:'Completed four learning roadmap milestones.',test:s=>s.milestones>=4},
+    {id:'roadmap-master',title:'Roadmap Finisher',description:'Completed all sixteen learning roadmap milestones.',test:s=>s.milestones>=16}
+  ];
+  const number=key=>{const value=Number(localStorage.getItem(key)||0);return Number.isFinite(value)&&value>0?value:0;};
+  const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch(error){return fallback;}};
+  function snapshot(){const completed=read('algoVersePracticeCompleted',[]),answered=number('algoVerseQuizAnswered'),correct=number('algoVerseQuizCorrect');return {challenges:Array.isArray(completed)?completed.length:0,answered,accuracy:answered?correct/answered*100:0,milestones:[...document.querySelectorAll('[data-roadmap]')].filter(box=>box.checked).length};}
+  const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  function refresh(){const state=snapshot(),earned=items.filter(item=>item.test(state)),previous=select.value;select.innerHTML='';if(!earned.length){select.add(new Option('Complete a milestone to unlock a certificate',''));button.disabled=true;status.textContent='No certificates unlocked yet. Complete a challenge, quiz milestone, or roadmap goal first.';return;}
+    select.add(new Option('Choose an unlocked achievement',''));earned.forEach(item=>select.add(new Option(item.title,item.id)));if(earned.some(item=>item.id===previous))select.value=previous;button.disabled=!select.value;status.textContent=earned.length+' of '+items.length+' milestone certificates available.';
+  }
+  select.addEventListener('change',()=>{button.disabled=!select.value;});
+  button.addEventListener('click',()=>{
+    const item=items.find(entry=>entry.id===select.value),state=snapshot();if(!item||!item.test(state)){status.textContent='That milestone is not currently unlocked. Refresh your progress and try again.';refresh();return;}
+    const name=(localStorage.getItem('algoVerseDisplayName')||'').trim()||'AlgoVerse Learner';
+    const date=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+    preview.innerHTML=`<div class="certificate-placeholder"><span aria-hidden="true">✦</span><h3>${escapeHtml(item.title)}</h3><p>Prepared for ${escapeHtml(name)} · ${escapeHtml(date)}</p><p>Use the button above to open the print dialog and choose “Save as PDF”.</p></div>`;
+    const printWindow=window.open('','_blank','width=900,height=700');
+    if(!printWindow){status.textContent='Your browser blocked the print window. Allow pop-ups for this local page and try again.';return;}
+    const safeName=escapeHtml(name),safeTitle=escapeHtml(item.title),safeDescription=escapeHtml(item.description),safeDate=escapeHtml(date);
+    printWindow.document.open();
+    printWindow.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlgoVerse Certificate - ${safeTitle}</title><style>*{box-sizing:border-box}body{margin:0;padding:34px;background:#eef2f7;color:#15243a;font-family:Georgia,serif}.sheet{max-width:1000px;min-height:650px;margin:auto;padding:54px;border:12px double #168ca0;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.brand{font:700 17px Arial,sans-serif;letter-spacing:3px;color:#168ca0}.mark{font-size:42px;color:#168ca0;margin:24px 0 6px}.kicker{font:700 12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#617287}.sheet h1{font-size:48px;font-weight:400;margin:15px 0;color:#15243a}.name{font-size:38px;color:#168ca0;border-bottom:1px solid #b7c7d2;padding:10px 30px 15px;min-width:55%}.achievement{font-size:25px;margin:24px 0 8px}.description{font:15px/1.6 Arial,sans-serif;color:#526174;max-width:620px}.date{margin-top:38px;font:13px Arial,sans-serif;color:#526174}.foot{margin-top:45px;font:10px/1.5 Arial,sans-serif;color:#718096;max-width:650px}@media print{body{padding:0;background:#fff}.sheet{min-height:96vh;border-color:#168ca0;break-inside:avoid}@page{size:landscape;margin:10mm}}</style></head><body><main class="sheet"><div class="brand">A. ALGOVERSE</div><div class="mark">✦</div><div class="kicker">Learning Milestone Recognition</div><h1>Certificate of Achievement</h1><div class="name">${safeName}</div><div class="achievement">${safeTitle}</div><p class="description">${safeDescription}</p><div class="date">Recognized on ${safeDate}</div><p class="foot">Personal learning recognition generated from progress stored in this browser. This document is not an accredited qualification, formal academic credential, or independently verified award.</p></main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));<\/script></body></html>`);
+    printWindow.document.close();status.textContent='Certificate opened in a new window. In the print dialog, choose “Save as PDF” to keep a copy.';
+  });
+  window.addEventListener('storage',refresh);document.addEventListener('algoverse-progress',refresh);document.addEventListener('algoverse-roadmap-updated',refresh);document.querySelectorAll('[data-roadmap]').forEach(box=>box.addEventListener('change',()=>setTimeout(refresh,0)));refresh();
+})();

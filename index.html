@@ -12,7 +12,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" type="button" aria-label="Open navigation menu" aria-controls="nav" aria-expanded="false">☰</button>
-  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#roadmap">Roadmap</a><a href="#compareLab">Compare Algorithms</a><a href="#profile">Profile &amp; Achievements</a><a href="#exportCenter">Export Center</a><a href="#about">About</a></nav>
+  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#roadmap">Roadmap</a><a href="#compareLab">Compare Algorithms</a><a href="#profile">Profile &amp; Achievements</a><a href="#certificateCenter">Certificates</a><a href="#exportCenter">Export Center</a><a href="#about">About</a></nav>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☀ Light</button>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
 </header>
@@ -565,6 +565,23 @@
     <div class="achievement-heading"><div><span class="eyebrow">MILESTONES TO CELEBRATE</span><h3>Achievements</h3></div><span class="achievement-count" id="achievementCount">0 / 6 unlocked</span></div>
     <div class="achievement-grid" id="achievementGrid" aria-live="polite"></div>
     <p class="profile-note">Achievements update from progress saved in this browser. They are learning milestones, not official certificates or grades. Clearing browser storage may reset them.</p>
+  </div>
+</section>
+
+
+<section class="section wrap" id="certificateCenter" aria-labelledby="certificateTitle">
+  <div class="section-title"><div><div class="eyebrow">CELEBRATE YOUR PROGRESS</div><h2 id="certificateTitle">Certificate <span>Center.</span></h2></div><p>Create a printable certificate for an AlgoVerse learning milestone you have unlocked. Certificates are generated locally and are not formal academic credentials.</p></div>
+  <div class="lab certificate-panel">
+    <div class="certificate-controls">
+      <label for="certificateAchievement">Unlocked achievement</label>
+      <select id="certificateAchievement"><option value="">Complete a milestone to unlock a certificate</option></select>
+      <button class="btn primary" id="generateCertificate" type="button" disabled>Preview &amp; print certificate</button>
+    </div>
+    <p class="certificate-status" id="certificateStatus" role="status" aria-live="polite">Certificates become available when you unlock an achievement in your profile.</p>
+    <div class="certificate-preview" id="certificatePreview" aria-live="polite">
+      <div class="certificate-placeholder"><span aria-hidden="true">✦</span><h3>Your learning milestone belongs here.</h3><p>Unlock an achievement to prepare a printable certificate.</p></div>
+    </div>
+    <p class="certificate-note">This is a personal learning recognition generated from progress stored in this browser. It is not accredited, independently verified, or issued by an educational institution.</p>
   </div>
 </section>
 

@@ -347,3 +347,16 @@ body.light-theme .export-card{background:#fff;border-color:#dbe3ef}
 body.light-theme .profile-stats>div,body.light-theme .achievement-card,body.light-theme .profile-edit input{background:#fff;border-color:#dbe3ef}
 @media(max-width:760px){.profile-top{grid-template-columns:auto 1fr}.profile-edit{grid-column:1/-1}.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.achievement-grid{grid-template-columns:1fr}.profile-avatar{width:54px;height:54px;border-radius:16px}.profile-edit>div{flex-wrap:wrap}.profile-edit input{flex-basis:100%}.profile-edit .btn{width:100%;justify-content:center}.achievement-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Certificate Center v30 */
+.certificate-panel{padding:clamp(18px,3vw,30px)}
+.certificate-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;max-width:720px}
+.certificate-controls label{grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:700}
+.certificate-controls select{min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit}
+.certificate-controls button:disabled{opacity:.45;cursor:not-allowed}
+.certificate-status,.certificate-note{color:var(--muted);font-size:11px;line-height:1.65}
+.certificate-preview{margin-top:18px;min-height:190px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:13px;background:var(--panel);padding:16px}
+.certificate-placeholder{text-align:center;max-width:420px}.certificate-placeholder>span{font-size:30px;color:var(--cyan)}.certificate-placeholder h3{color:var(--text);font:600 18px var(--display);margin:8px 0}.certificate-placeholder p{color:var(--muted);font-size:11px;line-height:1.6}
+body.light-theme .certificate-controls select,body.light-theme .certificate-preview{background:#fff;border-color:#dbe3ef}
+@media(max-width:620px){.certificate-controls{grid-template-columns:1fr}.certificate-controls label{grid-column:auto}.certificate-controls button{width:100%;justify-content:center}}
