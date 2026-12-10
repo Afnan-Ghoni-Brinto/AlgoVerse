@@ -25,6 +25,7 @@ AlgoVerse is a browser-based algorithm and data-structure learning platform. It 
 - Searchable code snippet library with C++, Java, Python, and JavaScript examples.
 
 ### Personalization and usability
+- Global Search across labs, algorithm concepts, learning resources, settings, and progress sections, with category filters and keyboard controls.
 - Learning dashboard with practice and quiz statistics.
 - Dark and light themes.
 - Customizable sorting defaults and reduced-motion preference.

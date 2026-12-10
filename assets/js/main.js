@@ -1745,3 +1745,64 @@ renderHashTable();
   });
   window.addEventListener('storage',refresh);document.addEventListener('algoverse-progress',refresh);document.addEventListener('algoverse-roadmap-updated',refresh);document.querySelectorAll('[data-roadmap]').forEach(box=>box.addEventListener('change',()=>setTimeout(refresh,0)));refresh();
 })();
+
+
+/* Global Search v31: searchable navigation for the full learning workspace. */
+(()=>{
+  const $=id=>document.getElementById(id);
+  const dialog=$('globalSearchDialog'),openButton=$('openGlobalSearch'),closeButton=$('closeGlobalSearch'),input=$('globalSearchInput'),results=$('globalSearchResults');
+  if(!dialog||!openButton||!closeButton||!input||!results)return;
+  const entries=[
+    ['Home','Start page and introduction','resources','#home','⌂','home start welcome'],
+    ['Explore Algorithms','Browse the main learning topics','resources','#explore','✦','explore fundamentals topics'],
+    ['Sorting Lab','Visualize Bubble, Selection, Insertion, Merge, and Quick Sort','labs','#lab','↕','sorting sort bubble selection insertion merge quick'],
+    ['Searching Lab','Explore Linear Search and Binary Search','labs','#searchLab','⌕','searching linear binary target'],
+    ['Graph Traversal Lab','Visualize BFS and DFS on a graph','labs','#graphLab','⌘','graph bfs dfs traversal'],
+    ['Stack & Queue','Explore LIFO stacks and FIFO queues','labs','#dataLab','▤','stack queue push pop enqueue dequeue'],
+    ['Binary Tree Lab','Insert values and traverse a Binary Search Tree','labs','#treeLab','⑂','binary tree bst inorder preorder postorder'],
+    ['Dijkstra Lab','Find shortest paths in a weighted graph','labs','#dijkstraLab','⇢','dijkstra shortest path weighted graph'],
+    ['Dynamic Programming Lab','Explore Fibonacci, Knapsack, and LCS','labs','#dpLab','▦','dynamic programming fibonacci knapsack lcs'],
+    ['Hash Table Lab','Insert, search, delete, and handle collisions','labs','#hashLab','▦','hash table collision linear probing'],
+    ['Heap Lab','Explore Min Heap and Max Heap operations','labs','#heapLab','⌃','heap min max priority queue'],
+    ['Practice Arena','Solve sorting, searching, and array challenges','labs','#practiceLab','◎','practice challenge coding problems'],
+    ['Big O Analyzer','Compare time and space complexity classes','labs','#complexityLab','∑','big o complexity time space'],
+    ['Quiz Center','Test your algorithm and data structure knowledge','resources','#quizLab','?','quiz mcq questions knowledge'],
+    ['Code Explanation Studio','Follow pseudocode and algorithm steps','resources','#codeStudio','{ }','code explanation pseudocode walkthrough'],
+    ['Algorithm Playground','Experiment with custom arrays and graphs','labs','#playground','⚗','playground custom input experiment'],
+    ['Performance Lab','Benchmark sorting algorithms with different inputs','labs','#performanceLab','◷','performance benchmark execution time'],
+    ['Code Snippet Library','Browse C++, Java, Python, and JavaScript examples','resources','#snippetLibrary','</>','snippet library cpp c++ java python javascript code'],
+    ['Learning Dashboard','Review practice points and learning statistics','resources','#dashboard','▥','dashboard progress statistics points'],
+    ['User Settings','Customize visualization and animation preferences','resources','#settings','⚙','settings preferences speed motion'],
+    ['Automated Testing Lab','Run correctness tests for included algorithms','labs','#testLab','✓','testing validation test cases correctness'],
+    ['Algorithm Roadmap','Follow the learning path from basics to advanced topics','resources','#roadmap','➜','roadmap learning path milestones'],
+    ['Algorithm Comparison','Compare two sorting algorithms side by side','labs','#compareLab','⇄','compare algorithms operations comparisons'],
+    ['Profile & Achievements','View your learning profile and unlocked achievements','resources','#profile','☆','profile achievements badges'],
+    ['Certificate Center','Prepare printable learning milestone certificates','resources','#certificateCenter','✧','certificate print pdf award'],
+    ['Export Center','Export learning progress and comparison reports','resources','#exportCenter','⇩','export download csv json report'],
+    ['About AlgoVerse','Learn about the project and its technologies','resources','#about','ⓘ','about project technologies documentation'],
+    ['Bubble Sort','Compare adjacent values and swap them when they are out of order','topics','#lab','↕','bubble sort adjacent comparison swap'],
+    ['Binary Search','Find a target by repeatedly halving a sorted search range','topics','#searchLab','⌕','binary search sorted midpoint divide'],
+    ['Linear Search','Check collection elements one by one until a target is found','topics','#searchLab','⌕','linear search sequential scan'],
+    ['Breadth-First Search','Explore graph nodes level by level using a queue','topics','#graphLab','⌘','breadth first bfs queue levels'],
+    ['Depth-First Search','Explore a graph path deeply before backtracking','topics','#graphLab','⌘','depth first dfs stack backtracking'],
+    ['Dijkstra Shortest Path','Calculate shortest paths in a graph with non-negative edge weights','topics','#dijkstraLab','⇢','dijkstra shortest path weighted edges'],
+    ['Big O Notation','Describe how algorithm resource use grows with input size','topics','#complexityLab','∑','big o notation asymptotic growth'],
+    ['Recursion','Understand function calls, base cases, and return values','topics','#codeStudio','↻','recursion factorial fibonacci call stack'],
+    ['Dynamic Programming','Solve overlapping subproblems by reusing stored results','topics','#dpLab','▦','dynamic programming memoization tabulation'],
+    ['Binary Search Tree','Organize values so left and right subtrees follow ordering rules','topics','#treeLab','⑂','binary search tree bst nodes'],
+    ['Hash Collisions','Understand how hash tables handle keys mapped to occupied slots','topics','#hashLab','▦','hash collision probing tombstone']
+  ].map(([title,description,category,href,icon,keywords])=>({title,description,category,href,icon,keywords}));
+  let filter='all',activeIndex=-1,lastFocus=null,current=[];
+  function visible(){const q=input.value.trim().toLowerCase();return entries.filter(item=>(filter==='all'||item.category===filter)&&(!q||(item.title+' '+item.description+' '+item.keywords).toLowerCase().includes(q))).slice(0,30);}
+  function render(){current=visible();activeIndex=current.length?Math.min(Math.max(activeIndex,0),current.length-1):-1;if(!current.length){results.innerHTML='<p class="global-search-empty">No matches found. Try another keyword or category.</p>';return;}results.innerHTML=current.map((item,index)=>`<button class="global-search-result" type="button" role="option" aria-selected="${index===activeIndex}" data-search-index="${index}"><span class="global-search-result-icon" aria-hidden="true">${item.icon}</span><span class="global-search-result-copy"><b>${item.title}</b><small>${item.description}</small></span><span class="global-search-result-type">${item.category}</span></button>`).join('');}
+  function setActive(next){if(!current.length)return;activeIndex=(next+current.length)%current.length;results.querySelectorAll('[data-search-index]').forEach((node,index)=>{node.setAttribute('aria-selected',String(index===activeIndex));if(index===activeIndex)node.scrollIntoView({block:'nearest'});});}
+  function navigate(item){if(!item)return;close();location.hash=item.href;}
+  function open(){lastFocus=document.activeElement;dialog.classList.add('open');dialog.setAttribute('aria-hidden','false');document.body.classList.add('search-open');input.value='';filter='all';dialog.querySelectorAll('[data-search-filter]').forEach(button=>{const selected=button.dataset.searchFilter==='all';button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});activeIndex=-1;render();input.focus();}
+  function close(){dialog.classList.remove('open');dialog.setAttribute('aria-hidden','true');document.body.classList.remove('search-open');if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();}
+  openButton.addEventListener('click',open);closeButton.addEventListener('click',close);input.addEventListener('input',()=>{activeIndex=0;render();});
+  dialog.querySelectorAll('[data-search-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.searchFilter;dialog.querySelectorAll('[data-search-filter]').forEach(other=>{const selected=other===button;other.classList.toggle('active',selected);other.setAttribute('aria-pressed',String(selected));});activeIndex=0;render();input.focus();}));
+  results.addEventListener('click',event=>{const button=event.target.closest('[data-search-index]');if(button)navigate(current[Number(button.dataset.searchIndex)]);});
+  input.addEventListener('keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();setActive(activeIndex+1);}else if(event.key==='ArrowUp'){event.preventDefault();setActive(activeIndex<=0?current.length-1:activeIndex-1);}else if(event.key==='Enter'){event.preventDefault();if(activeIndex>=0)navigate(current[activeIndex]);else if(current.length===1)navigate(current[0]);}else if(event.key==='Escape'){event.preventDefault();close();}});
+  dialog.addEventListener('click',event=>{if(event.target===dialog)close();});
+  document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if(!dialog.classList.contains('open'))open();else input.focus();}else if(event.key==='Escape'&&dialog.classList.contains('open'))close();else if(event.key==='Tab'&&dialog.classList.contains('open')){const focusable=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled)')];if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
+})();
