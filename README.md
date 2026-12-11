@@ -122,3 +122,8 @@ The Activity section summarizes practice, quiz, and roadmap progress and records
 
 ## Learning Flashcards (v34)
 Review 15 seeded algorithm and data-structure flashcards, filter by topic, reveal answers, shuffle the deck, and mark cards as remembered or needing review. Review progress is stored locally in the current browser.
+
+
+## Challenge Arena
+
+The Challenge Arena provides short multiple-choice algorithm problems across searching, sorting, graphs, data structures, and Big O. Each problem includes a sample situation and an explanation after an answer is selected. Attempts are saved in the current browser using local storage. This is a learning/reasoning arena, not an online code compiler or automated judge.

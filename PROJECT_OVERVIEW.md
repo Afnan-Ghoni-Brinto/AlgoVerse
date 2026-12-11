@@ -67,3 +67,10 @@ The Activity section summarizes practice, quiz, and roadmap progress and records
 
 ## Learning Flashcards (v34)
 Review 15 seeded algorithm and data-structure flashcards, filter by topic, reveal answers, shuffle the deck, and mark cards as remembered or needing review. Review progress is stored locally in the current browser.
+
+
+### Challenge Arena
+- Ten short algorithm reasoning challenges across five topics.
+- Sample inputs/situations, answer feedback, and explanations.
+- Topic filtering and locally saved attempt/score progress.
+- Does not compile or execute submitted source code.
