@@ -12,7 +12,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" type="button" aria-label="Open navigation menu" aria-controls="nav" aria-expanded="false">☰</button>
-  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#roadmap">Roadmap</a><a href="#compareLab">Compare Algorithms</a><a href="#profile">Profile &amp; Achievements</a><a href="#certificateCenter">Certificates</a><a href="#exportCenter">Export Center</a><a href="#about">About</a><a href="#activity">Activity</a></nav>
+  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#roadmap">Roadmap</a><a href="#compareLab">Compare Algorithms</a><a href="#profile">Profile &amp; Achievements</a><a href="#certificateCenter">Certificates</a><a href="#exportCenter">Export Center</a><a href="#about">About</a><a href="#activity">Activity</a><a href="#notesCenter">Notes &amp; Bookmarks</a></nav>
   <button class="global-search-trigger" id="openGlobalSearch" type="button" aria-haspopup="dialog" aria-controls="globalSearchDialog"><span aria-hidden="true">⌕</span> Search <kbd>Ctrl K</kbd></button>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☀ Light</button>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
@@ -626,6 +626,28 @@
   <p class="about-note">Educational project note: visualizations are intended to support learning. Benchmark timings depend on the browser and device, and saved progress/settings remain in the current browser unless a future backend is added.</p>
 </section>
 
+<section class="section wrap" id="notesCenter" aria-labelledby="notesTitle">
+  <div class="section-title"><div><div class="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</div><h2 id="notesTitle">Learning Notes <span>&amp; Bookmarks.</span></h2></div><p>Save your own explanations and bookmark useful AlgoVerse topics. Your notes stay in this browser and can be searched or revisited anytime.</p></div>
+  <div class="notes-layout">
+    <div class="lab notes-editor">
+      <div class="notes-panel-heading"><div><span class="activity-kicker">WRITE IT DOWN</span><h3>Create a learning note</h3></div></div>
+      <label for="noteTitle">Note title</label><input id="noteTitle" type="text" maxlength="70" placeholder="Example: How Binary Search works">
+      <label for="noteTopic">Related topic</label><select id="noteTopic"><option value="Sorting">Sorting</option><option value="Searching">Searching</option><option value="Graphs">Graphs</option><option value="Data Structures">Data Structures</option><option value="Big O">Big O</option><option value="Other">Other</option></select>
+      <label for="noteBody">Your explanation</label><textarea id="noteBody" rows="5" maxlength="1600" placeholder="Write the key idea, steps, example, or something you want to remember..."></textarea>
+      <div class="notes-form-footer"><small id="noteStatus" role="status" aria-live="polite">Notes are saved only on this browser.</small><button class="btn primary" id="saveNote" type="button">Save note</button></div>
+    </div>
+    <div class="lab notes-library">
+      <div class="notes-panel-heading"><div><span class="activity-kicker">QUICK ACCESS</span><h3>Topic bookmarks</h3></div><span id="bookmarkCount" class="activity-count">0 saved</span></div>
+      <p class="notes-hint">Bookmark a topic to keep a shortcut here.</p>
+      <div class="bookmark-options">
+        <button type="button" data-bookmark="Bubble Sort" data-href="#lab">＋ Bubble Sort</button><button type="button" data-bookmark="Binary Search" data-href="#searchLab">＋ Binary Search</button><button type="button" data-bookmark="BFS &amp; DFS" data-href="#graphLab">＋ BFS &amp; DFS</button><button type="button" data-bookmark="Big O Notation" data-href="#complexityLab">＋ Big O Notation</button><button type="button" data-bookmark="Binary Search Tree" data-href="#treeLab">＋ Binary Search Tree</button><button type="button" data-bookmark="Dynamic Programming" data-href="#dpLab">＋ Dynamic Programming</button>
+      </div>
+      <div id="bookmarkList" class="bookmark-list" aria-live="polite"><p class="notes-empty">No bookmarks yet. Choose a topic above.</p></div>
+    </div>
+  </div>
+  <div class="notes-saved-panel"><div class="notes-panel-heading"><div><span class="activity-kicker">YOUR COLLECTION</span><h3>Saved notes</h3></div><input id="noteSearch" type="search" placeholder="Search your notes..." aria-label="Search saved notes"></div><div id="savedNotes" class="saved-notes-list" aria-live="polite"><p class="notes-empty">Your saved notes will appear here.</p></div></div>
+  <p class="notes-privacy">Notes and bookmarks are stored locally in this browser. They are not uploaded to a server. Use the Export Center to export your overall learning progress; notes are managed here.</p>
+</section>
 <section class="section activity-section" id="activity" aria-labelledby="activityTitle">
   <div class="section-title"><div><div class="eyebrow">YOUR RECENT LEARNING</div><h2 id="activityTitle">Notifications &amp; <span>Activity.</span></h2></div><p>Review your achievements, learning milestones, and recent activity saved in this browser.</p></div>
   <div class="activity-layout">

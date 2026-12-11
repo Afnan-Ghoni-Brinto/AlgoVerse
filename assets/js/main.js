@@ -1780,6 +1780,7 @@ renderHashTable();
     ['Certificate Center','Prepare printable learning milestone certificates','resources','#certificateCenter','✧','certificate print pdf award'],
     ['Export Center','Export learning progress and comparison reports','resources','#exportCenter','⇩','export download csv json report'],
     ['About AlgoVerse','Learn about the project and its technologies','resources','#about','ⓘ','about project technologies documentation'],
+    ['Learning Notes & Bookmarks','Save explanations and bookmark useful topics','resources','#notesCenter','✎','notes bookmarks personal knowledge base'],
     ['Bubble Sort','Compare adjacent values and swap them when they are out of order','topics','#lab','↕','bubble sort adjacent comparison swap'],
     ['Binary Search','Find a target by repeatedly halving a sorted search range','topics','#searchLab','⌕','binary search sorted midpoint divide'],
     ['Linear Search','Check collection elements one by one until a target is found','topics','#searchLab','⌕','linear search sequential scan'],
@@ -1841,4 +1842,25 @@ renderHashTable();
   const quizOptions=$('quizOptions');if(quizOptions)quizOptions.addEventListener('click',e=>{if(e.target.closest('button,[role="button"],label'))add('Quiz option selected','You interacted with a quiz question.','◇');});
   $('clearNotifications').addEventListener('click',()=>{save([]);render();});
   render();
+})();
+
+
+/* Learning Notes & Bookmarks v33 */
+(()=>{
+  const $=id=>document.getElementById(id);
+  const title=$('noteTitle'),topic=$('noteTopic'),body=$('noteBody'),list=$('savedNotes'),bookmarks=$('bookmarkList');
+  if(!title||!topic||!body||!list||!bookmarks)return;
+  const NOTE_KEY='algoVerseLearningNotesV33',BOOK_KEY='algoVerseTopicBookmarksV33';
+  const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}};
+  const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let editing=null;
+  function renderNotes(){const q=($('noteSearch').value||'').trim().toLowerCase();const notes=read(NOTE_KEY).filter(n=>(n.title+' '+n.topic+' '+n.body).toLowerCase().includes(q));list.innerHTML=notes.length?notes.map(n=>`<article class="saved-note"><div class="saved-note-head"><div><h4>${esc(n.title)}</h4><small>${esc(n.topic)} · ${new Date(n.updated).toLocaleDateString()}</small></div><div class="saved-note-actions"><button type="button" data-edit-note="${esc(n.id)}">Edit</button><button type="button" data-delete-note="${esc(n.id)}">Delete</button></div></div><p>${esc(n.body)}</p></article>`).join(''):'<p class="notes-empty">No matching notes. Save a note or try another search.</p>';}
+  function renderBookmarks(){const items=read(BOOK_KEY);$('bookmarkCount').textContent=items.length+' saved';bookmarks.innerHTML=items.length?items.map(b=>`<div class="bookmark-item"><a href="${esc(b.href)}">↗ ${esc(b.title)}</a><button class="bookmark-remove" type="button" data-remove-bookmark="${esc(b.title)}" aria-label="Remove ${esc(b.title)} bookmark">Remove</button></div>`).join(''):'<p class="notes-empty">No bookmarks yet. Choose a topic above.</p>';document.querySelectorAll('[data-bookmark]').forEach(btn=>{const saved=items.some(b=>b.title===btn.dataset.bookmark);btn.disabled=saved;btn.textContent=(saved?'✓ ':'＋ ')+btn.dataset.bookmark;btn.setAttribute('aria-pressed',String(saved));});}
+  $('saveNote').addEventListener('click',()=>{const t=title.value.trim(),b=body.value.trim();if(!t||!b){$('noteStatus').textContent='Please enter both a title and your explanation.';return;}const notes=read(NOTE_KEY);const item={id:editing||String(Date.now()),title:t,topic:topic.value,body:b,updated:Date.now()};const index=notes.findIndex(n=>n.id===item.id);if(index>=0)notes[index]=item;else notes.unshift(item);if(!write(NOTE_KEY,notes)){ $('noteStatus').textContent='Could not save. Check your browser storage settings.';return;}title.value='';body.value='';topic.value='Sorting';editing=null;$('saveNote').textContent='Save note';$('noteStatus').textContent='Your note was saved on this browser.';renderNotes();});
+  $('noteSearch').addEventListener('input',renderNotes);
+  list.addEventListener('click',e=>{const edit=e.target.closest('[data-edit-note]'),del=e.target.closest('[data-delete-note]');if(edit){const n=read(NOTE_KEY).find(x=>x.id===edit.dataset.editNote);if(!n)return;editing=n.id;title.value=n.title;topic.value=n.topic;body.value=n.body;$('saveNote').textContent='Update note';$('noteStatus').textContent='Editing a saved note.';title.focus();}if(del){write(NOTE_KEY,read(NOTE_KEY).filter(n=>n.id!==del.dataset.deleteNote));if(editing===del.dataset.deleteNote){editing=null;title.value='';body.value='';$('saveNote').textContent='Save note';}$('noteStatus').textContent='Note deleted.';renderNotes();}});
+  document.querySelectorAll('[data-bookmark]').forEach(btn=>btn.addEventListener('click',()=>{const items=read(BOOK_KEY);if(items.some(b=>b.title===btn.dataset.bookmark))return;items.push({title:btn.dataset.bookmark,href:btn.dataset.href});write(BOOK_KEY,items);renderBookmarks();}));
+  bookmarks.addEventListener('click',e=>{const btn=e.target.closest('[data-remove-bookmark]');if(!btn)return;write(BOOK_KEY,read(BOOK_KEY).filter(b=>b.title!==btn.dataset.removeBookmark));renderBookmarks();});
+  renderNotes();renderBookmarks();
 })();
