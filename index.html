@@ -12,7 +12,7 @@
 <header class="header">
   <a class="brand" href="#home"><b>A<span>.</span></b> Algo<span>Verse</span></a>
   <button class="menu" id="menu" type="button" aria-label="Open navigation menu" aria-controls="nav" aria-expanded="false">☰</button>
-  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#roadmap">Roadmap</a><a href="#compareLab">Compare Algorithms</a><a href="#profile">Profile &amp; Achievements</a><a href="#certificateCenter">Certificates</a><a href="#exportCenter">Export Center</a><a href="#about">About</a><a href="#activity">Activity</a><a href="#notesCenter">Notes &amp; Bookmarks</a></nav>
+  <nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#lab">Sorting Lab</a><a href="#searchLab">Searching Lab</a><a href="#graphLab">Graph Lab</a><a href="#dataLab">Data Structures</a><a href="#treeLab">Binary Tree</a><a href="#dijkstraLab">Dijkstra</a><a href="#dpLab">Dynamic Programming</a><a href="#hashLab">Hash Table</a><a href="#heapLab">Heap</a><a href="#practiceLab">Practice Arena</a><a href="#complexityLab">Big O Analyzer</a><a href="#quizLab">Quiz Center</a><a href="#codeStudio">Code Studio</a><a href="#playground">Playground</a><a href="#performanceLab">Performance Lab</a><a href="#snippetLibrary">Code Library</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#testLab">Testing Lab</a><a href="#roadmap">Roadmap</a><a href="#compareLab">Compare Algorithms</a><a href="#profile">Profile &amp; Achievements</a><a href="#certificateCenter">Certificates</a><a href="#exportCenter">Export Center</a><a href="#about">About</a><a href="#activity">Activity</a><a href="#notesCenter">Notes &amp; Bookmarks</a><a href="#flashcardLab">Flashcards</a></nav>
   <button class="global-search-trigger" id="openGlobalSearch" type="button" aria-haspopup="dialog" aria-controls="globalSearchDialog"><span aria-hidden="true">⌕</span> Search <kbd>Ctrl K</kbd></button>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☀ Light</button>
   <a class="top-cta" href="#explore">Start Learning ↗</a>
@@ -626,6 +626,22 @@
   <p class="about-note">Educational project note: visualizations are intended to support learning. Benchmark timings depend on the browser and device, and saved progress/settings remain in the current browser unless a future backend is added.</p>
 </section>
 
+
+<section class="section wrap" id="flashcardLab" aria-labelledby="flashcardTitle">
+  <div class="section-title"><div><div class="eyebrow">ACTIVE RECALL PRACTICE</div><h2 id="flashcardTitle">Learning <span>Flashcards.</span></h2></div><p>Review key algorithm and data-structure concepts with short question-and-answer cards. Your review progress is saved in this browser.</p></div>
+  <div class="flashcard-toolbar lab"><label for="flashcardCategory">Topic</label><select id="flashcardCategory"><option value="All">All topics</option><option value="Sorting">Sorting</option><option value="Searching">Searching</option><option value="Graphs">Graphs</option><option value="Data Structures">Data Structures</option><option value="Big O">Big O</option></select><span class="flashcard-progress" id="flashcardPosition">Card 1 of 15</span><span class="flashcard-progress" id="flashcardStats">0 remembered · 0 to review</span></div>
+  <div class="flashcard-stage lab">
+    <div class="flashcard-meta"><span id="flashcardTopic" class="activity-kicker">SORTING</span><span id="flashcardSide" class="activity-count">QUESTION</span></div>
+    <button id="flashcardCard" class="flashcard-card" type="button" aria-label="Reveal answer">
+      <span class="flashcard-prompt" id="flashcardPrompt">What is the main idea of Bubble Sort?</span>
+      <span class="flashcard-hint" id="flashcardHint">Select this card or press Space to reveal the answer.</span>
+    </button>
+    <div class="flashcard-controls"><button class="btn secondary" id="flashcardPrevious" type="button">← Previous</button><button class="btn primary" id="flashcardFlip" type="button">Reveal answer</button><button class="btn secondary" id="flashcardNext" type="button">Next →</button></div>
+    <div class="flashcard-rating"><span>After reviewing:</span><button class="flashcard-again" id="flashcardAgain" type="button" disabled>Review again</button><button class="flashcard-known" id="flashcardKnown" type="button" disabled>Got it ✓</button></div>
+    <p id="flashcardStatus" class="notes-privacy" role="status" aria-live="polite">Choose a card, reveal its answer, then mark your confidence.</p>
+  </div>
+  <div class="flashcard-footer"><button class="secondary-btn" id="flashcardShuffle" type="button">Shuffle cards</button><button class="secondary-btn" id="flashcardReset" type="button">Reset review progress</button></div>
+</section>
 <section class="section wrap" id="notesCenter" aria-labelledby="notesTitle">
   <div class="section-title"><div><div class="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</div><h2 id="notesTitle">Learning Notes <span>&amp; Bookmarks.</span></h2></div><p>Save your own explanations and bookmark useful AlgoVerse topics. Your notes stay in this browser and can be searched or revisited anytime.</p></div>
   <div class="notes-layout">

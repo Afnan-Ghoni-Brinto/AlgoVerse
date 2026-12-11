@@ -63,3 +63,7 @@ The header search opens a keyboard-accessible search dialog covering the learnin
 ## Notifications & Activity Center (v32)
 
 The Activity section summarizes practice, quiz, and roadmap progress and records selected learning actions in browser local storage. Use **Clear activity** to clear the activity feed; this does not reset learning progress.
+
+
+## Learning Flashcards (v34)
+Review 15 seeded algorithm and data-structure flashcards, filter by topic, reveal answers, shuffle the deck, and mark cards as remembered or needing review. Review progress is stored locally in the current browser.

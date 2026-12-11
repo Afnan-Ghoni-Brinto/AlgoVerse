@@ -1864,3 +1864,39 @@ renderHashTable();
   bookmarks.addEventListener('click',e=>{const btn=e.target.closest('[data-remove-bookmark]');if(!btn)return;write(BOOK_KEY,read(BOOK_KEY).filter(b=>b.title!==btn.dataset.removeBookmark));renderBookmarks();});
   renderNotes();renderBookmarks();
 })();
+
+
+/* Learning Flashcards v34 */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const card=$('flashcardCard');if(!card)return;
+ const cards=[
+  {topic:'Sorting',q:'What is the main idea of Bubble Sort?',a:'Repeatedly compare adjacent elements and swap them when they are in the wrong order. After each pass, a largest remaining value moves toward the end.'},
+  {topic:'Sorting',q:'What is the average time complexity of Merge Sort?',a:'O(n log n). It divides the array into smaller parts, sorts them, and merges the sorted parts. It generally needs O(n) extra space for arrays.'},
+  {topic:'Sorting',q:'How does Selection Sort work?',a:'It repeatedly finds the smallest element in the unsorted portion and places it at the beginning of that portion.'},
+  {topic:'Sorting',q:'When can Insertion Sort be a useful choice?',a:'It works well for small arrays or data that is already nearly sorted. Its worst-case time complexity is O(n²).'},
+  {topic:'Sorting',q:'What is Quick Sort’s average time complexity?',a:'O(n log n). It partitions values around a pivot and recursively sorts the partitions. Its worst case is O(n²).'},
+  {topic:'Searching',q:'What condition is required for Binary Search?',a:'The data must be sorted. Binary Search checks the middle element and repeatedly halves the remaining search range.'},
+  {topic:'Searching',q:'What is Binary Search’s time complexity?',a:'O(log n), because each comparison reduces the remaining search interval by about half.'},
+  {topic:'Searching',q:'How does Linear Search find a target?',a:'It checks elements one by one until it finds the target or reaches the end. Its time complexity is O(n).'},
+  {topic:'Graphs',q:'What does BFS use to explore a graph?',a:'Breadth-First Search uses a queue and explores vertices level by level from the starting vertex.'},
+  {topic:'Graphs',q:'What data structure is commonly used by iterative DFS?',a:'A stack. Depth-First Search follows one path as far as possible before backtracking.'},
+  {topic:'Graphs',q:'When is Dijkstra’s algorithm appropriate?',a:'For finding shortest paths from a source in a graph with non-negative edge weights.'},
+  {topic:'Data Structures',q:'What is the property of a Binary Search Tree?',a:'For each node, values in its left subtree are smaller and values in its right subtree are larger, according to the tree’s ordering rule.'},
+  {topic:'Data Structures',q:'What is a stack?',a:'A linear data structure that follows Last In, First Out (LIFO). The most recently added item is removed first.'},
+  {topic:'Data Structures',q:'What is a queue?',a:'A linear data structure that follows First In, First Out (FIFO). The earliest added item is removed first.'},
+  {topic:'Big O',q:'What does Big O notation describe?',a:'It describes how an algorithm’s resource use, commonly time or space, grows as the input size increases.'}
+ ];
+ const KEY='algoVerseFlashcardProgressV34';let category='All',deck=cards.map((_,i)=>i),position=0,flipped=false,progress={};
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object')progress=saved;}catch(e){}
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(progress));}catch(e){$('flashcardStatus').textContent='Progress could not be saved. Check browser storage settings.';}};
+ const current=()=>cards[deck[position]];
+ function update(){const c=current();if(!c)return;$('flashcardTopic').textContent=c.topic.toUpperCase();$('flashcardPosition').textContent=`Card ${position+1} of ${deck.length}`;$('flashcardPrompt').textContent=flipped?c.a:c.q;$('flashcardHint').textContent=flipped?'Answer':'Select this card or press Space to reveal the answer.';$('flashcardSide').textContent=flipped?'ANSWER':'QUESTION';$('flashcardFlip').textContent=flipped?'Show question':'Reveal answer';card.setAttribute('aria-label',flipped?'Show question':'Reveal answer');$('flashcardAgain').disabled=!flipped;$('flashcardKnown').disabled=!flipped;const values=Object.values(progress);$('flashcardStats').textContent=`${values.filter(x=>x==='known').length} remembered · ${values.filter(x=>x==='again').length} to review`;if(!flipped){$('flashcardStatus').textContent=progress[deck[position]]==='known'?'You marked this card as remembered. You can review it again anytime.':'Try to answer before revealing the explanation.';}}
+ function setCategory(){category=$('flashcardCategory').value;deck=cards.map((c,i)=>({c,i})).filter(x=>category==='All'||x.c.topic===category).map(x=>x.i);position=0;flipped=false;update();}
+ function flip(){flipped=!flipped;update();}
+ $('flashcardCategory').addEventListener('change',setCategory);card.addEventListener('click',flip);$('flashcardFlip').addEventListener('click',flip);$('flashcardPrevious').addEventListener('click',()=>{position=(position-1+deck.length)%deck.length;flipped=false;update();});$('flashcardNext').addEventListener('click',()=>{position=(position+1)%deck.length;flipped=false;update();});
+ $('flashcardAgain').addEventListener('click',()=>{progress[deck[position]]='again';persist();$('flashcardStatus').textContent='Added to your review list.';update();});$('flashcardKnown').addEventListener('click',()=>{progress[deck[position]]='known';persist();$('flashcardStatus').textContent='Marked as remembered. Nice work!';update();});
+ $('flashcardShuffle').addEventListener('click',()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}position=0;flipped=false;update();$('flashcardStatus').textContent='Cards shuffled.';});$('flashcardReset').addEventListener('click',()=>{if(!confirm('Reset all flashcard review progress?'))return;progress={};persist();update();$('flashcardStatus').textContent='Review progress reset.';});
+ document.addEventListener('keydown',e=>{if(!document.getElementById('flashcardLab'))return;const active=document.activeElement;if(!document.getElementById('flashcardLab').contains(active))return;if(e.code==='Space'&&active===card){e.preventDefault();flip();}});
+ update();
+})();
