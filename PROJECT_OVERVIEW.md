@@ -74,3 +74,8 @@ Review 15 seeded algorithm and data-structure flashcards, filter by topic, revea
 - Sample inputs/situations, answer feedback, and explanations.
 - Topic filtering and locally saved attempt/score progress.
 - Does not compile or execute submitted source code.
+
+
+## Navigation structure (v36)
+
+The header is intentionally compact. Destinations are grouped into Learn, Practice, Tools, and Progress, with Home, Explore, and About kept directly visible. Global Search remains available for direct navigation. This keeps the growing single-page project easier to browse without introducing another feature area.

@@ -127,3 +127,8 @@ Review 15 seeded algorithm and data-structure flashcards, filter by topic, revea
 ## Challenge Arena
 
 The Challenge Arena provides short multiple-choice algorithm problems across searching, sorting, graphs, data structures, and Big O. Each problem includes a sample situation and an explanation after an answer is selected. Attempts are saved in the current browser using local storage. This is a learning/reasoning arena, not an online code compiler or automated judge.
+
+
+## v36 — Simplified navigation
+
+AlgoVerse now groups its many destinations into five clear navigation areas: Learn, Practice, Tools, Progress, and About. This is a navigation and usability improvement; it does not add another learning module or remove existing functionality. On desktop, open a category dropdown. On mobile, open the menu and expand a category. The global search remains available for direct access to any section.
