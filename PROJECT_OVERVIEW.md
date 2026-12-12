@@ -79,3 +79,8 @@ Review 15 seeded algorithm and data-structure flashcards, filter by topic, revea
 ## Navigation structure (v36)
 
 The header is intentionally compact. Destinations are grouped into Learn, Practice, Tools, and Progress, with Home, Explore, and About kept directly visible. Global Search remains available for direct navigation. This keeps the growing single-page project easier to browse without introducing another feature area.
+
+
+## v37 — Portfolio readiness
+
+This update keeps the application itself unchanged and improves its supporting documentation. `TESTING_CHECKLIST.md` provides a manual browser QA plan; `PORTFOLIO_GUIDE.md` provides an accurate project summary, demo sequence, and viva/interview preparation prompts.
