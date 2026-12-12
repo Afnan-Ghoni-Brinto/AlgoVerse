@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://afnan-ghoni-brinto.github.io/AlgoVerse/sitemap.xml

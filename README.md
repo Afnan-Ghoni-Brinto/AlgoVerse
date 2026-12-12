@@ -70,3 +70,35 @@ The v38 refresh improves the visual hierarchy and day-to-day usability without a
 ## Visual refresh v39
 
 The v39 polish update improves visual clarity and personality with a brighter teal–violet–coral accent system, stronger text contrast, more distinct cards and controls, and a separately tuned light theme. It preserves the existing AlgoVerse labs and learning features.
+
+
+## Creator and portfolio
+
+**Created by:** Afnan Ghoni Brinto  
+**University:** American International University-Bangladesh (AIUB)  
+**GitHub:** https://github.com/Afnan-Ghoni-Brinto
+
+The v40 interface refresh uses a calmer, higher-contrast color palette, simpler typography, and a clearer creator introduction.
+
+## Usability and theme fix v41
+- Fixed the dark theme so the page, navigation, cards, labs, forms, menus, and profile panels switch to a consistent dark palette.
+- Improved text contrast and keyboard focus visibility in both themes.
+- Added matching browser control colors for dark and light mode.
+- Theme preference continues to be saved in the current browser.
+
+
+## Publish the website
+
+AlgoVerse is a static HTML/CSS/JavaScript project and can be hosted with GitHub Pages.
+
+1. Push the contents of this folder to the `main` branch of the `AlgoVerse` repository.
+2. Open the repository on GitHub and go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch **main** and folder **/(root)**, then save.
+5. After deployment, visit `https://afnan-ghoni-brinto.github.io/AlgoVerse/`.
+
+The site includes basic search metadata, `robots.txt`, and `sitemap.xml` for discovery. Google indexing is not immediate or guaranteed. Use Google Search Console to verify the site, submit the sitemap, and request indexing after the website is live.
+
+## Project support
+
+A Buy Me a Coffee support panel is included, but its button is intentionally inactive until the creator profile URL is supplied. No personal bKash number is stored in the website files.

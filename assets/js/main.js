@@ -1450,9 +1450,9 @@ renderHashTable();
     button.setAttribute('aria-pressed',String(light));
     button.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
   };
-  let saved='dark';
-  try{saved=localStorage.getItem(key)||'dark';}catch(error){}
-  apply(saved==='light'?'light':'dark');
+  let saved='light';
+  try{saved=localStorage.getItem(key)||'light';}catch(error){}
+  apply(saved==='dark'?'dark':'light');
   button.addEventListener('click',()=>{
     const next=document.body.classList.contains('light-theme')?'dark':'light';
     apply(next);
@@ -1695,14 +1695,14 @@ renderHashTable();
     return {points:safeNumber('algoVersePracticeScore'),challenges:Array.isArray(completed)?completed.length:0,answered,accuracy:answered?Math.round(correct/answered*100):0,milestones:roadmap};
   }
   function render(){
-    const s=snapshot();const name=(localStorage.getItem(nameKey)||'').trim();
+    const s=snapshot();const name=(localStorage.getItem(nameKey)||'Afnan Ghoni Brinto').trim();
     $('profileGreeting').textContent=name?'Welcome, '+name:'Welcome, learner';
     $('profileSummary').textContent=s.challenges||s.answered||s.milestones?'Your learning activity is adding up. Keep exploring and practising.':'Start a challenge, answer a quiz, or complete a roadmap milestone to unlock achievements.';
     $('profilePoints').textContent=s.points.toLocaleString();$('profileChallenges').textContent=s.challenges;$('profileQuizAnswers').textContent=s.answered;$('profileMilestones').textContent=s.milestones+' / 16';
     const unlocked=achievements.filter(item=>item.test(s)).length;$('achievementCount').textContent=unlocked+' / '+achievements.length+' unlocked';
     $('achievementGrid').innerHTML=achievements.map(item=>{const earned=item.test(s);const progress=Math.max(0,Math.min(item.goal,item.progress(s)));const detail=item.progressText?item.progressText(s):(progress+' / '+item.goal);return `<article class="achievement-card ${earned?'earned':'locked'}"><div class="achievement-icon" aria-hidden="true">${item.icon}</div><div class="achievement-copy"><div class="achievement-title-row"><h4>${item.title}</h4><span>${earned?'UNLOCKED':'LOCKED'}</span></div><p>${item.description}</p><div class="achievement-progress" role="progressbar" aria-label="${item.title} progress" aria-valuemin="0" aria-valuemax="${item.goal}" aria-valuenow="${progress}"><i style="width:${Math.round(progress/item.goal*100)}%"></i></div><small>${detail}</small></div></article>`;}).join('');
   }
-  nameInput.value=localStorage.getItem(nameKey)||'';
+  nameInput.value=localStorage.getItem(nameKey)||'Afnan Ghoni Brinto';
   $('saveProfileName').addEventListener('click',()=>{const name=nameInput.value.trim().slice(0,32);try{if(name)localStorage.setItem(nameKey,name);else localStorage.removeItem(nameKey);$('profileNameStatus').textContent=name?'Display name saved on this browser.':'Display name cleared.';render();}catch(error){$('profileNameStatus').textContent='Could not save the name. Browser storage may be unavailable.';}});
   window.addEventListener('storage',render);document.addEventListener('algoverse-progress',render);document.addEventListener('algoverse-roadmap-updated',render);
   document.querySelectorAll('[data-roadmap]').forEach(box=>box.addEventListener('change',()=>setTimeout(render,0)));
