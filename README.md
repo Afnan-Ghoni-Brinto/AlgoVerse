@@ -66,3 +66,7 @@ The v38 refresh improves the visual hierarchy and day-to-day usability without a
 ## Project status
 
 **v38 — User experience and visual refresh.** Existing learning tools and progress features are retained; this update focuses on making them easier and more pleasant to use.
+
+## Visual refresh v39
+
+The v39 polish update improves visual clarity and personality with a brighter teal–violet–coral accent system, stronger text contrast, more distinct cards and controls, and a separately tuned light theme. It preserves the existing AlgoVerse labs and learning features.
