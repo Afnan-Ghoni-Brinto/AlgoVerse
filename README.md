@@ -59,6 +59,10 @@ The current version has no user accounts, backend, or cloud synchronization. Pre
 - [Portfolio presentation guide](PORTFOLIO_GUIDE.md)
 - [Contribution guide](CONTRIBUTING.md)
 
+## User interface update
+
+The v38 refresh improves the visual hierarchy and day-to-day usability without adding another learning module. It includes a sticky translucent header, clearer navigation on tablet and mobile, more consistent cards and controls, stronger focus states, improved light-theme surfaces, and reduced-motion support.
+
 ## Project status
 
-**v37 — Portfolio readiness and quality-assurance documentation.** This update improves project documentation and provides a practical manual testing plan. It does not add another application module.
+**v38 — User experience and visual refresh.** Existing learning tools and progress features are retained; this update focuses on making them easier and more pleasant to use.
