@@ -6,7 +6,7 @@ A browser-based platform for learning algorithms and data structures through int
 
 **[Live demo](https://afnan-ghoni-brinto.github.io/AlgoVerse/)**
 
-![AlgoVerse home page](docs/screenshot.png)
+![AlgoVerse home page](screenshot.png)
 
 ## Features
 
